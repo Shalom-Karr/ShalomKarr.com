@@ -6,8 +6,8 @@ export const APPS = [
   {
     name: "Shalom Karr",
     package_name: "com.shalomkarr.appstore",
-    version: "1.4.1",
-    version_code: 21,
+    version: "2.0.0",
+    version_code: 22,
     apk_url: "https://shalomkarr.com/appstore/app.apk",
     description: "Shalom Karr App Store (this app)",
   },

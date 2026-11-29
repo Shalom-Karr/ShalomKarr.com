@@ -22,6 +22,9 @@ export async function onRequestGet({ request }) {
       }
     } catch (_) { /* fall through to all apps */ }
   }
-  const apps = allowed ? APPS.filter(a => allowed.includes(a.package_name)) : APPS;
+  // Shalom Karr itself is always available so the app keeps its self-update path.
+  const apps = allowed
+    ? APPS.filter(a => a.package_name === 'com.shalomkarr.appstore' || allowed.includes(a.package_name))
+    : APPS;
   return json({ apps });
 }
