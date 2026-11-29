@@ -19,7 +19,7 @@ const APPS = [
     package_name: "com.jtech.zemer",
     version: "41",
     version_code: 41,
-    apk_url: "https://shalomkarr.com/apks/zemer.apk",
+    apk_url: "https://shalomkarr.com/appstore/zemer.apk",
     description: "Jewish Music Player",
   },
 ];
