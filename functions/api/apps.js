@@ -22,6 +22,14 @@ const APPS = [
     apk_url: "https://shalomkarr.com/appstore/zemer.apk",
     description: "Jewish Music Player",
   },
+  {
+    name: "WhatsApp",
+    package_name: "com.whatsapp",
+    version: "2.26.20.72",
+    version_code: 262007201,
+    apk_url: "https://www.whatsapp.com/android/current/WhatsApp.apk",
+    description: "WhatsApp Messenger (official download)",
+  },
 ];
 
 export function onRequestGet() {
