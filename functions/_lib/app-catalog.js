@@ -6,9 +6,10 @@ export const APPS = [
   {
     name: "Shalom Karr",
     package_name: "com.shalomkarr.appstore",
-    version: "2.0.0",
-    version_code: 22,
+    version: "2.0.1",
+    version_code: 23,
     apk_url: "https://shalomkarr.com/appstore/app.apk",
+    icon_url: "https://shalomkarr.com/appstore/icons/com.shalomkarr.appstore.png",
     description: "Shalom Karr App Store (this app)",
   },
   {
@@ -17,6 +18,7 @@ export const APPS = [
     version: "2.6",
     version_code: 8,
     apk_url: "https://shalomkarr.com/appstore/jtech.apk",
+    icon_url: "https://shalomkarr.com/appstore/icons/com.android.cts.jtech.png",
     description: "JTech D-Pad",
   },
   {
@@ -25,6 +27,7 @@ export const APPS = [
     version: "41",
     version_code: 41,
     apk_url: "https://shalomkarr.com/appstore/zemer.apk",
+    icon_url: "https://shalomkarr.com/appstore/icons/com.jtech.zemer.png",
     description: "Jewish Music Player",
   },
   {
@@ -33,6 +36,7 @@ export const APPS = [
     version: "2026.11.08.1021232647",
     version_code: 4051257,
     apk_url: "https://shalomkarr.com/appstore/googlevoice.apk",
+    icon_url: "https://shalomkarr.com/appstore/icons/com.google.android.apps.googlevoice.png",
     description: "Google Voice (needs Google Play Services)",
   },
   {
@@ -41,6 +45,7 @@ export const APPS = [
     version: "2.26.20.72",
     version_code: 262007201,
     apk_url: "https://www.whatsapp.com/android/current/WhatsApp.apk",
+    icon_url: "https://shalomkarr.com/appstore/icons/com.whatsapp.png",
     description: "WhatsApp Messenger (official download)",
   },
 ];
