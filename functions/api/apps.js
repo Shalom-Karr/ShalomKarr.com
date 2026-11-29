@@ -1,37 +1,27 @@
 /**
- * GET /api/apps
- * Returns the list of apps available in the SK-AppStore.
- * Edit the APPS array below to add/remove apps.
+ * GET /api/apps[?device=<id>]
+ * Returns the apps available to this device. If the device has an allow-list set
+ * (via /api/devices), only those apps are returned; otherwise all apps are returned.
  */
 import { json } from '../_lib/launcher.js';
+import { APPS } from '../_lib/app-catalog.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../_lib/supabase-config.js';
 
-const APPS = [
-  {
-    name: "JTech",
-    package_name: "com.android.cts.jtech",
-    version: "2.6",
-    version_code: 8,
-    apk_url: "https://shalomkarr.com/appstore/jtech.apk",
-    description: "JTech D-Pad",
-  },
-  {
-    name: "Zemer",
-    package_name: "com.jtech.zemer",
-    version: "41",
-    version_code: 41,
-    apk_url: "https://shalomkarr.com/appstore/zemer.apk",
-    description: "Jewish Music Player",
-  },
-  {
-    name: "WhatsApp",
-    package_name: "com.whatsapp",
-    version: "2.26.20.72",
-    version_code: 262007201,
-    apk_url: "https://www.whatsapp.com/android/current/WhatsApp.apk",
-    description: "WhatsApp Messenger (official download)",
-  },
-];
-
-export function onRequestGet() {
-  return json({ apps: APPS });
+export async function onRequestGet({ request }) {
+  const device = new URL(request.url).searchParams.get('device');
+  let allowed = null;
+  if (device) {
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/devices?device_id=eq.${encodeURIComponent(device)}&select=allowed_apps`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
+      );
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].allowed_apps)) {
+        allowed = rows[0].allowed_apps;
+      }
+    } catch (_) { /* fall through to all apps */ }
+  }
+  const apps = allowed ? APPS.filter(a => allowed.includes(a.package_name)) : APPS;
+  return json({ apps });
 }
