@@ -4,6 +4,14 @@
  */
 export const APPS = [
   {
+    name: "Shalom Karr",
+    package_name: "com.shalomkarr.appstore",
+    version: "1.4.1",
+    version_code: 21,
+    apk_url: "https://shalomkarr.com/appstore/app.apk",
+    description: "Shalom Karr App Store (this app)",
+  },
+  {
     name: "JTech",
     package_name: "com.android.cts.jtech",
     version: "2.6",
