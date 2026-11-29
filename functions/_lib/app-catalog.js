@@ -28,6 +28,14 @@ export const APPS = [
     description: "Jewish Music Player",
   },
   {
+    name: "Google Voice",
+    package_name: "com.google.android.apps.googlevoice",
+    version: "2026.11.08.1021232647",
+    version_code: 4051257,
+    apk_url: "https://shalomkarr.com/appstore/googlevoice.apk",
+    description: "Google Voice (needs Google Play Services)",
+  },
+  {
     name: "WhatsApp",
     package_name: "com.whatsapp",
     version: "2.26.20.72",
