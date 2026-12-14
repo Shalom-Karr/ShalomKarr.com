@@ -182,7 +182,7 @@
       const list = [...names].sort((x, y) => x[1].localeCompare(y[1]));
       const enabled = checklist(panel, 'Enabled apps',
         list.length ? 'Untick to block an app on the phone; tick to unblock. Users can block on the phone; only you can unblock.'
-                    : 'The phone hasn't sent its apps yet (it does when Remote apps is ON).',
+                    : "The phone hasn't sent its apps yet (it does when Remote apps is ON).",
         list.map(([p, n]) => ({ value: p, label: n, checked: !d.blocked.includes(p) })));
       const save = document.createElement('button');
       save.textContent = 'Save';
