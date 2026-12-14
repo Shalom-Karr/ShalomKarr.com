@@ -6,7 +6,8 @@
  *         Read-only, so it needs no login; it also records the phone so the admin page lists it.
  * GET  /api/launcher/apps?device=<id>&admin=1     (admin login)
  *      -> { catalog: [{ package_name, name }], apps: [pkg...] }
- * POST /api/launcher/apps  { device, apps: [pkg...] }   (admin login) -> saves the choice.
+ * POST /api/launcher/apps  { device, apps?: [pkg...], blocked?: [pkg...] }  (admin login) -> saves.
+ *      blocked = apps hidden on the phone; the phone applies it on its next sync.
  *
  * Apps come only from the server-side catalog (_lib/app-catalog.js).
  */
@@ -16,11 +17,13 @@ import { APPS } from '../../_lib/app-catalog.js';
 // The F30 store app is not for the launcher.
 const CATALOG = APPS.filter(a => a.package_name !== 'com.shalomkarr.appstore');
 
+async function row(env, device, cols) {
+  const r = await db(env, `launcher_devices?select=${cols}&device_id=eq.${device}&limit=1`);
+  return r.ok ? ((await r.json())[0] || {}) : {};
+}
 async function chosen(env, device) {
-  const r = await db(env, `launcher_devices?select=apps&device_id=eq.${device}&limit=1`);
-  if (!r.ok) return [];
-  const rows = await r.json();
-  return Array.isArray(rows[0]?.apps) ? rows[0].apps : [];
+  const r = await row(env, device, 'apps');
+  return Array.isArray(r.apps) ? r.apps : [];
 }
 
 export async function onRequestGet({ request, env }) {
@@ -31,9 +34,13 @@ export async function onRequestGet({ request, env }) {
 
   if (url.searchParams.get('admin')) {
     if (!(await adminEmail(env, request))) return json({ error: 'Not authorized' }, 401);
+    const r = await row(env, device, 'apps,blocked,installed,phone');
     return json({
       catalog: CATALOG.map(a => ({ package_name: a.package_name, name: a.name })),
-      apps: await chosen(env, device),
+      apps: Array.isArray(r.apps) ? r.apps : [],
+      blocked: Array.isArray(r.blocked) ? r.blocked : [],
+      installed: Array.isArray(r.installed) ? r.installed : [],
+      phone: r.phone || null,
     });
   }
 
@@ -56,14 +63,20 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
   const device = cleanDevice(body?.device);
-  if (!device || !Array.isArray(body?.apps)) return json({ error: 'Bad request' }, 400);
-  const known = new Set(CATALOG.map(a => a.package_name));
-  const apps = [...new Set(body.apps.filter(p => known.has(p)))];
+  if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked))) return json({ error: 'Bad request' }, 400);
+  const patch = {};
+  if (Array.isArray(body.apps)) {
+    const known = new Set(CATALOG.map(a => a.package_name));
+    patch.apps = [...new Set(body.apps.filter(p => known.has(p)))];
+  }
+  if (Array.isArray(body.blocked)) {
+    patch.blocked = [...new Set(body.blocked.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)))];
+  }
   const r = await db(env, `launcher_devices?device_id=eq.${device}`, {
     method: 'PATCH',
     headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({ apps }),
+    body: JSON.stringify(patch),
   });
   if (!r.ok) return json({ error: await r.text() }, 500);
-  return json({ ok: true, apps });
+  return json({ ok: true, ...patch });
 }

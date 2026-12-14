@@ -19,7 +19,7 @@ export async function onRequestGet({ request, env }) {
   const raw = url.searchParams.get('device');
 
   if (!raw) {
-    const res = await db(env, 'launcher_devices?select=device_id,model,label,last_seen&order=last_seen.desc&limit=200');
+    const res = await db(env, 'launcher_devices?select=*&order=last_seen.desc&limit=200');
     return json({ devices: res.ok ? await res.json() : [] });
   }
 

@@ -66,6 +66,7 @@
 
     <div class="card">
       <div class="top"><strong>Phones</strong><button id="refresh" class="ghost">Refresh</button></div>
+      <input id="search" placeholder="Search by phone number, model or ID" autocomplete="off">
       <div id="devices"><p class="sub">No phones yet. A phone appears here after its first unlock attempt.</p></div>
     </div>
   </section>
@@ -116,7 +117,8 @@
       const info = document.createElement('div');
       const name = document.createElement('div');
       name.className = 'name';
-      name.textContent = d.label || d.model || 'Phone';
+      name.textContent = [fmtPhone(d.phone), d.label || d.model || 'Phone'].filter(Boolean).join(' · ');
+      row.dataset.search = `${d.phone || ''} ${d.model || ''} ${d.label || ''} ${d.device_id}`.toLowerCase().replace(/[^\w ]/g, '');
       const meta = document.createElement('div');
       meta.className = 'meta';
       meta.textContent = `${d.device_id} · last seen ${new Date(d.last_seen).toLocaleString()}`;
@@ -136,40 +138,65 @@
       btns.style.display = 'flex'; btns.style.gap = '6px';
       btns.append(appsBtn, btn);
       row.append(info, btns);
+      panel.dataset.search = row.dataset.search;
       box.append(row, panel);
     }
   }
 
-  // Remote apps: tick the apps this phone installs (phone needs Admin → Remote apps ON).
+  const fmtPhone = (p) => {
+    const d = String(p || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : (p || '');
+  };
+
+  function checklist(panel, title, note, items) {
+    const h = document.createElement('div');
+    h.className = 'name'; h.style.marginTop = '10px'; h.textContent = title;
+    const n = document.createElement('p');
+    n.className = 'sub'; n.textContent = note;
+    panel.append(h, n);
+    return items.map(({ value, label, checked }) => {
+      const l = document.createElement('label');
+      l.className = 'app';
+      const c = document.createElement('input');
+      c.type = 'checkbox'; c.value = value; c.checked = checked;
+      l.append(c, ' ' + label);
+      panel.append(l);
+      return c;
+    });
+  }
+
+  // Per phone: App store apps (install) and Enabled apps (untick = blocked; only admin unblocks).
   async function toggleApps(device, panel) {
     if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
     panel.classList.remove('hidden');
     panel.textContent = 'Loading…';
     try {
-      const { catalog, apps } = await api(`/api/launcher/apps?admin=1&device=${encodeURIComponent(device)}`);
+      const d = await api(`/api/launcher/apps?admin=1&device=${encodeURIComponent(device)}`);
       panel.innerHTML = '';
-      const note = document.createElement('p');
-      note.className = 'sub';
-      note.textContent = 'Ticked apps install on the phone by themselves (Admin → Remote apps must be ON). Unticked apps get hidden.';
-      panel.append(note);
-      const boxes = catalog.map((a) => {
-        const l = document.createElement('label');
-        l.className = 'app';
-        const c = document.createElement('input');
-        c.type = 'checkbox'; c.value = a.package_name; c.checked = apps.includes(a.package_name);
-        l.append(c, ' ' + a.name);
-        panel.append(l);
-        return c;
-      });
+      const store = checklist(panel, 'App store',
+        'Ticked apps install on the phone by themselves (phone: Admin → Remote apps ON).',
+        d.catalog.map(a => ({ value: a.package_name, label: a.name, checked: d.apps.includes(a.package_name) })));
+      // Every app the phone reported, plus anything blocked (blocked apps are hidden, so may not be reported).
+      const names = new Map(d.installed.map(x => [x.p, x.n || x.p]));
+      d.blocked.forEach(p => { if (!names.has(p)) names.set(p, p); });
+      const list = [...names].sort((x, y) => x[1].localeCompare(y[1]));
+      const enabled = checklist(panel, 'Enabled apps',
+        list.length ? 'Untick to block an app on the phone; tick to unblock. Users can block on the phone; only you can unblock.'
+                    : 'The phone hasn't sent its apps yet (it does when Remote apps is ON).',
+        list.map(([p, n]) => ({ value: p, label: n, checked: !d.blocked.includes(p) })));
       const save = document.createElement('button');
-      save.textContent = 'Save apps';
+      save.textContent = 'Save';
       const st = document.createElement('span');
       st.className = 'sub'; st.style.marginLeft = '8px';
       save.onclick = async () => {
         st.textContent = 'Saving…';
         try {
-          await api('/api/launcher/apps', { device, apps: boxes.filter(c => c.checked).map(c => c.value) });
-          st.textContent = 'Saved. The phone picks it up within 3 hours, or at once with Admin → Remote apps → Check now.';
+          await api('/api/launcher/apps', {
+            device,
+            apps: store.filter(c => c.checked).map(c => c.value),
+            blocked: enabled.filter(c => !c.checked).map(c => c.value),
+          });
+          st.textContent = 'Saved. The phone applies it within 3 hours, or at once with Admin → Remote apps → Check now.';
         } catch (e) { st.textContent = e.message; }
       };
       panel.append(document.createElement('br'), save, st);
@@ -207,6 +234,14 @@
   });
   $('get').onclick = getCode;
   $('device').addEventListener('keydown', (e) => { if (e.key === 'Enter') getCode(); });
+  $('search').addEventListener('input', () => {
+    const q = $('search').value.toLowerCase().replace(/[^\w ]/g, '');
+    document.querySelectorAll('#devices .row').forEach((r) => {
+      const hide = q && !r.dataset.search.includes(q);
+      r.style.display = hide ? 'none' : '';
+      if (hide) r.nextElementSibling?.classList.add('hidden');
+    });
+  });
   $('refresh').onclick = () => loadDevices().catch((e) => { $('app-error').textContent = e.message; });
   $('logout').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
 
