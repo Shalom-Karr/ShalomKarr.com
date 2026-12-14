@@ -26,6 +26,8 @@
     .code { font-family: ui-monospace, Consolas, monospace; font-size: 40px; letter-spacing: 6px; color: var(--gold); text-align:center; margin: 8px 0 4px; }
     .timer { text-align:center; color: var(--dim); font-size: 13px; }
     .hidden { display:none; }
+    .apps { padding: 4px 0 12px; }
+    .apps .app { display:inline-flex; align-items:center; gap:4px; margin: 4px 12px 4px 0; font-size: 14px; }
     .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   </style>
 </head>
@@ -80,9 +82,11 @@
     return session?.access_token || null;
   }
 
-  async function api(path) {
+  async function api(path, post) {
     const t = await token();
-    const res = await fetch(path, { headers: { Authorization: `Bearer ${t}` }, cache: 'no-store' });
+    const init = { headers: { Authorization: `Bearer ${t}` }, cache: 'no-store' };
+    if (post) Object.assign(init, { method: 'POST', body: JSON.stringify(post) }, { headers: { ...init.headers, 'Content-Type': 'application/json' } });
+    const res = await fetch(path, init);
     const body = await res.json().catch(() => ({}));
     if (res.status === 401) throw new Error('Access denied: you are not an authorized admin.');
     if (!res.ok) throw new Error(body.error || `Error ${res.status}`);
@@ -121,9 +125,55 @@
       btn.textContent = 'Code';
       btn.style.marginTop = '0';
       btn.onclick = () => { $('device').value = d.device_id; getCode(); };
-      row.append(info, btn);
-      box.append(row);
+      const appsBtn = document.createElement('button');
+      appsBtn.textContent = 'Apps';
+      appsBtn.className = 'ghost';
+      appsBtn.style.marginTop = '0';
+      const panel = document.createElement('div');
+      panel.className = 'apps hidden';
+      appsBtn.onclick = () => toggleApps(d.device_id, panel);
+      const btns = document.createElement('div');
+      btns.style.display = 'flex'; btns.style.gap = '6px';
+      btns.append(appsBtn, btn);
+      row.append(info, btns);
+      box.append(row, panel);
     }
+  }
+
+  // Remote apps: tick the apps this phone installs (phone needs Admin → Remote apps ON).
+  async function toggleApps(device, panel) {
+    if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
+    panel.classList.remove('hidden');
+    panel.textContent = 'Loading…';
+    try {
+      const { catalog, apps } = await api(`/api/launcher/apps?admin=1&device=${encodeURIComponent(device)}`);
+      panel.innerHTML = '';
+      const note = document.createElement('p');
+      note.className = 'sub';
+      note.textContent = 'Ticked apps install on the phone by themselves (Admin → Remote apps must be ON). Unticked apps get hidden.';
+      panel.append(note);
+      const boxes = catalog.map((a) => {
+        const l = document.createElement('label');
+        l.className = 'app';
+        const c = document.createElement('input');
+        c.type = 'checkbox'; c.value = a.package_name; c.checked = apps.includes(a.package_name);
+        l.append(c, ' ' + a.name);
+        panel.append(l);
+        return c;
+      });
+      const save = document.createElement('button');
+      save.textContent = 'Save apps';
+      const st = document.createElement('span');
+      st.className = 'sub'; st.style.marginLeft = '8px';
+      save.onclick = async () => {
+        st.textContent = 'Saving…';
+        try {
+          await api('/api/launcher/apps', { device, apps: boxes.filter(c => c.checked).map(c => c.value) });
+          st.textContent = 'Saved. The phone picks it up within 3 hours, or at once with Admin → Remote apps → Check now.';
+        } catch (e) { st.textContent = e.message; }
+      };
+      panel.append(document.createElement('br'), save, st);
+    } catch (e) { panel.textContent = e.message; }
   }
 
   async function getCode() {
