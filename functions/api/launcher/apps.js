@@ -6,7 +6,7 @@
  *         Read-only, so it needs no login; it also records the phone so the admin page lists it.
  * GET  /api/launcher/apps?device=<id>&admin=1     (admin login)
  *      -> { catalog: [{ package_name, name }], apps: [pkg...] }
- * POST /api/launcher/apps  { device, apps?: [pkg...], blocked?: [pkg...] }  (admin login) -> saves.
+ * POST /api/launcher/apps  { device, apps?, blocked?, uninstall? } (pkg lists; admin login) -> saves.
  *      blocked = apps hidden on the phone; the phone applies it on its next sync.
  *
  * Apps come only from the server-side catalog (_lib/app-catalog.js).
@@ -34,13 +34,15 @@ export async function onRequestGet({ request, env }) {
 
   if (url.searchParams.get('admin')) {
     if (!(await adminEmail(env, request))) return json({ error: 'Not authorized' }, 401);
-    const r = await row(env, device, 'apps,blocked,installed,phone');
+    const r = await row(env, device, 'apps,blocked,installed,phone,uninstall,details');
     return json({
       catalog: CATALOG.map(a => ({ package_name: a.package_name, name: a.name })),
       apps: Array.isArray(r.apps) ? r.apps : [],
       blocked: Array.isArray(r.blocked) ? r.blocked : [],
       installed: Array.isArray(r.installed) ? r.installed : [],
       phone: r.phone || null,
+      uninstall: Array.isArray(r.uninstall) ? r.uninstall : [],
+      details: r.details || {},
     });
   }
 
@@ -63,7 +65,7 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
   const device = cleanDevice(body?.device);
-  if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked))) return json({ error: 'Bad request' }, 400);
+  if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked) && !Array.isArray(body?.uninstall))) return json({ error: 'Bad request' }, 400);
   const patch = {};
   if (Array.isArray(body.apps)) {
     const known = new Set(CATALOG.map(a => a.package_name));
@@ -71,6 +73,9 @@ export async function onRequestPost({ request, env }) {
   }
   if (Array.isArray(body.blocked)) {
     patch.blocked = [...new Set(body.blocked.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)))];
+  }
+  if (Array.isArray(body.uninstall)) {
+    patch.uninstall = [...new Set(body.uninstall.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)))];
   }
   const r = await db(env, `launcher_devices?device_id=eq.${device}`, {
     method: 'PATCH',

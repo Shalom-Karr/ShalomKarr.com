@@ -1,7 +1,8 @@
 /**
  * POST /api/launcher/sync   (phone, no login)
  * { device, model, phone, version, installed: [{p, n}], user_blocked?: [pkg], blocked_set?: [pkg] }
- * -> { apps: [...App store apps for this phone], blocked: [pkg...] }
+ * -> { apps: [...App store apps for this phone], blocked: [pkg...], uninstall: [pkg...] }
+ * Also stores `details` (IMEI, serial, battery…) for the dashboard.
  *
  * Blocks: users can block on the phone (user_blocked is ADDED to the list here); only an
  * admin unblocks - on the website, or on the phone with the online code (blocked_set replaces).
@@ -20,7 +21,9 @@ export async function onRequestPost({ request, env }) {
   const device = cleanDevice(b?.device);
   if (!device) return json({ error: 'Bad device id' }, 400);
 
-  const r = await db(env, `launcher_devices?select=apps,blocked&device_id=eq.${device}&limit=1`);
+  // Falls back to the older columns until add_launcher_uninstall_details.sql has been run.
+  let r = await db(env, `launcher_devices?select=apps,blocked,uninstall&device_id=eq.${device}&limit=1`);
+  if (!r.ok) r = await db(env, `launcher_devices?select=apps,blocked&device_id=eq.${device}&limit=1`);
   const row = r.ok ? (await r.json())[0] : null;
   let blocked = Array.isArray(row?.blocked) ? row.blocked : [];
   const set = pkgList(b.blocked_set);
@@ -29,24 +32,34 @@ export async function onRequestPost({ request, env }) {
 
   const installed = Array.isArray(b.installed)
     ? b.installed.slice(0, 400).filter(x => x && typeof x.p === 'string')
-        .map(x => ({ p: x.p.slice(0, 200), n: String(x.n || '').slice(0, 80) }))
+        .map(x => ({ p: x.p.slice(0, 200), n: String(x.n || '').slice(0, 80), s: !!x.s }))
     : [];
-  const up = await db(env, 'launcher_devices?on_conflict=device_id', {
+  // Uninstall requests stay until the phone no longer reports the app.
+  const have = new Set(installed.map(x => x.p));
+  const uninstall = (Array.isArray(row?.uninstall) ? row.uninstall : []).filter(p => have.has(p));
+  const details = {};
+  if (b.details && typeof b.details === 'object') {
+    for (const [k, v] of Object.entries(b.details).slice(0, 40)) details[String(k).slice(0, 40)] = String(v).slice(0, 120);
+  }
+  const base = {
+    device_id: device,
+    model: String(b.model || '').slice(0, 60) || null,
+    phone: String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 20) || null,
+    installed, blocked,
+    last_seen: new Date().toISOString(),
+  };
+  const upsert = (rowData) => db(env, 'launcher_devices?on_conflict=device_id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({
-      device_id: device,
-      model: String(b.model || '').slice(0, 60) || null,
-      phone: String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 20) || null,
-      installed, blocked,
-      last_seen: new Date().toISOString(),
-    }),
+    body: JSON.stringify(rowData),
   });
+  let up = await upsert({ ...base, uninstall, details });
+  if (!up.ok) up = await upsert(base);
   if (!up.ok) return json({ error: 'Could not save' }, 500);
 
   const want = new Set(Array.isArray(row?.apps) ? row.apps : []);
   const apps = CATALOG.filter(a => want.has(a.package_name)).map(a => ({
     package_name: a.package_name, name: a.name, version_code: a.version_code, apk_url: a.apk_url,
   }));
-  return json({ apps, blocked });
+  return json({ apps, blocked, uninstall });
 }

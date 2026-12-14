@@ -4,71 +4,145 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Launcher Unlock Codes</title>
+  <title>SK Launcher Dashboard</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --dim:#94a3b8; --acc:#3b82f6; --gold:#eab308; --err:#f87171; }
+    /* Material 3 (light, with dark when the device prefers it) */
+    :root {
+      --bg:#f6f8fc; --card:#ffffff; --card2:#f1f4f9; --line:#e1e5ee; --text:#1f1f1f; --dim:#5f6368;
+      --acc:#0b57d0; --acc-on:#ffffff; --acc-soft:#d3e3fd; --gold:#0b57d0; --ok:#146c2e; --ok-soft:#c4eed0;
+      --warn:#8a5300; --warn-soft:#ffdfa6; --err:#b3261e; --err-soft:#f9dedc; --shadow: 0 1px 2px rgba(60,64,67,.15), 0 1px 3px 1px rgba(60,64,67,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:#111318; --card:#1d2026; --card2:#262a31; --line:#353a44; --text:#e3e3e3; --dim:#a8adb7;
+        --acc:#a8c7fa; --acc-on:#062e6f; --acc-soft:#284777; --gold:#a8c7fa; --ok:#6dd58c; --ok-soft:#0f5223;
+        --warn:#ffb951; --warn-soft:#5c3c00; --err:#f2b8b5; --err-soft:#601410; --shadow: 0 1px 3px rgba(0,0,0,.5);
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
-    main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
-    h1 { font-size: 22px; margin: 0 0 4px; }
-    p.sub { color: var(--dim); margin: 0 0 20px; font-size: 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    label { display:block; font-size: 13px; color: var(--dim); margin: 10px 0 4px; }
-    input { width:100%; padding: 11px 12px; border-radius: 10px; border:1px solid var(--line); background:#0b1222; color:var(--text); font-size:15px; }
-    button { margin-top: 14px; padding: 11px 16px; border:0; border-radius:10px; background:var(--acc); color:#fff; font-weight:600; font-size:15px; cursor:pointer; }
-    button.ghost { background: transparent; border:1px solid var(--line); color: var(--dim); margin-top: 0; }
+    body { margin:0; font-family: Roboto, system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 24px; font-weight: 500; margin: 0; }
+    .sub { color: var(--dim); font-size: 14px; margin: 4px 0 0; }
+    .small { color: var(--dim); font-size: 12px; }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    label.f { display:block; font-size: 13px; color: var(--dim); margin: 12px 0 4px; }
+    input[type=text], input[type=email], input[type=password], input[type=search] {
+      width:100%; padding: 12px 14px; border-radius: 8px; border:1px solid var(--line); background:var(--card); color:var(--text); font: inherit; font-size:15px; outline: none;
+    }
+    input:focus { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+    input[type=search] { border-radius: 999px; background: var(--card2); border-color: transparent; }
+    button { padding: 10px 20px; border:0; border-radius:999px; background:var(--acc); color:var(--acc-on); font: inherit; font-weight:500; font-size:14px; cursor:pointer; white-space:nowrap; letter-spacing:.1px; }
+    button:hover { filter: brightness(1.06); box-shadow: var(--shadow); }
+    button:disabled { opacity:.38; cursor:default; box-shadow:none; filter:none; }
+    button.ghost { background: transparent; border:1px solid var(--line); color: var(--acc); }
+    button.ghost:hover { background: var(--card2); box-shadow:none; }
+    button.danger { background: transparent; border:1px solid var(--line); color: var(--err); padding: 6px 14px; font-size: 13px; }
+    button.danger:hover { background: var(--err-soft); box-shadow:none; }
+    button.danger.on { background: var(--err-soft); border-color: transparent; }
     .err { color: var(--err); font-size: 14px; min-height: 18px; margin-top: 8px; }
-    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 12px 0; border-top:1px solid var(--line); }
-    .row:first-child { border-top: 0; }
-    .row .name { font-weight: 600; }
-    .row .meta { color: var(--dim); font-size: 12px; }
-    .code { font-family: ui-monospace, Consolas, monospace; font-size: 40px; letter-spacing: 6px; color: var(--gold); text-align:center; margin: 8px 0 4px; }
-    .timer { text-align:center; color: var(--dim); font-size: 13px; }
-    .hidden { display:none; }
-    .apps { padding: 4px 0 12px; }
-    .apps .app { display:inline-flex; align-items:center; gap:4px; margin: 4px 12px 4px 0; font-size: 14px; }
-    .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .hidden { display:none !important; }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom: 20px; }
+    .bar { display:flex; gap:8px; align-items:center; }
+    .bar input { flex:1; }
+    details summary { color: var(--acc) !important; }
+
+    /* phone cards */
+    .phone { padding: 0; overflow:hidden; }
+    .phone-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding: 16px; flex-wrap: wrap; }
+    .num { font-size: 18px; font-weight: 500; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px; background: var(--card2); color: var(--dim); }
+    .chip.ok { color: var(--ok); background: var(--ok-soft); }
+    .chip.warn { color: var(--warn); background: var(--warn-soft); }
+    .codebox { padding: 16px; text-align:center; background: var(--acc-soft); }
+    .code { font-family: "Roboto Mono", ui-monospace, Consolas, monospace; font-size: 36px; font-weight: 500; letter-spacing: 6px; color: var(--text); }
+
+    /* manage panel */
+    .panel { border-top:1px solid var(--line); }
+    .sec { padding: 16px; border-bottom:1px solid var(--line); }
+    .sec h3 { margin:0 0 2px; font-size: 16px; font-weight: 500; }
+    .list { margin-top: 10px; display:flex; flex-direction:column; max-height: 440px; overflow:auto; }
+    .app { display:flex; align-items:center; gap:12px; padding: 10px 8px; border-radius: 12px; }
+    .app:hover { background: var(--card2); }
+    .app .t { flex:1; min-width:0; }
+    .app .n { font-size: 14px; font-weight: 500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .app .p { font-size: 12px; color: var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .app.blocked .n { color: var(--dim); }
+    .app.gone { opacity: .55; }
+    .tag { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: var(--card2); color: var(--dim); }
+    .tag.warn { color: var(--warn); background: var(--warn-soft); }
+    .tag.err { color: var(--err); background: var(--err-soft); }
+
+    /* Material 3 switch */
+    .sw { position:relative; width: 52px; height: 32px; flex: none; }
+    .sw input { opacity:0; width:0; height:0; }
+    .sw span { position:absolute; inset:0; background: var(--card2); border: 2px solid var(--dim); border-radius:999px; transition:.15s; cursor:pointer; }
+    .sw span::before { content:""; position:absolute; width:16px; height:16px; left:6px; top:6px; background: var(--dim); border-radius:50%; transition:.15s; }
+    .sw input:checked + span { background: var(--acc); border-color: var(--acc); }
+    .sw input:checked + span::before { width:24px; height:24px; left:2px; top:2px; transform: translateX(20px); background: var(--acc-on); }
+    .sw input:disabled + span { opacity:.38; cursor:default; }
+
+    .details { border-top:1px solid var(--line); padding: 12px 16px; display:grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
+    .details .kv { display:flex; justify-content:space-between; gap:12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .details .k { color: var(--dim); }
+    .details .v { font-weight: 500; text-align:right; word-break: break-all; cursor: copy; }
+    .details > .small, .details > .empty { grid-column: 1 / -1; padding-top: 8px; }
+    @media (max-width: 600px) { .details { grid-template-columns: 1fr; } }
+    .savebar { position: sticky; bottom: 0; display:flex; align-items:center; gap:12px; padding: 12px 16px; background: var(--card); border-top:1px solid var(--line); }
+    .savebar .msg { font-size: 13px; color: var(--dim); }
+    .empty { color: var(--dim); font-size: 14px; padding: 8px 2px; }
+
+    @media (max-width: 480px) {
+      .num { font-size: 16px; }
+      .code { font-size: 28px; letter-spacing: 4px; }
+      .phone-top .bar { width: 100%; }
+      .phone-top .bar button { flex: 1; }
+    }
   </style>
 </head>
 <body>
 <main>
-  <div class="top">
+  <div class="head">
     <div>
-      <h1>Launcher unlock codes</h1>
-      <p class="sub">Codes for the flip-phone launcher's admin screen. Each code works for one phone for 10 minutes.</p>
+      <h1>SK Launcher dashboard</h1>
+      <p class="sub">Unlock codes, apps and blocking for each filtered phone.</p>
     </div>
     <button id="logout" class="ghost hidden">Log out</button>
   </div>
 
   <section id="login" class="card">
     <form id="login-form">
-      <label for="email">Email</label>
+      <label class="f" for="email">Email</label>
       <input id="email" type="email" autocomplete="username" required>
-      <label for="password">Password</label>
+      <label class="f" for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required>
-      <button type="submit">Log in</button>
+      <button type="submit" style="margin-top:14px">Log in</button>
       <div id="login-error" class="err"></div>
     </form>
   </section>
 
   <section id="app" class="hidden">
     <div class="card">
-      <label for="device">Device ID (shown on the phone's unlock screen)</label>
-      <input id="device" placeholder="e.g. 558800117696" autocomplete="off">
-      <button id="get">Show code</button>
-      <div id="code-box" class="hidden">
-        <div id="code" class="code"></div>
-        <div id="timer" class="timer"></div>
+      <div class="bar">
+        <input id="search" type="search" placeholder="Search phone number, model or device ID" autocomplete="off">
+        <button id="refresh" class="ghost">Refresh</button>
       </div>
+      <details style="margin-top:10px">
+        <summary class="small" style="cursor:pointer">Phone not listed? Get a code by Device ID</summary>
+        <div class="bar" style="margin-top:8px">
+          <input id="device" type="text" placeholder="Device ID from the phone's unlock screen" autocomplete="off">
+          <button id="get">Show code</button>
+        </div>
+        <div id="manual-code" class="codebox hidden" style="margin-top:10px;border-radius:10px"></div>
+      </details>
       <div id="app-error" class="err"></div>
     </div>
 
-    <div class="card">
-      <div class="top"><strong>Phones</strong><button id="refresh" class="ghost">Refresh</button></div>
-      <input id="search" placeholder="Search by phone number, model or ID" autocomplete="off">
-      <div id="devices"><p class="sub">No phones yet. A phone appears here after its first unlock attempt.</p></div>
-    </div>
+    <div id="devices"><p class="empty">No phones yet. A phone shows up after it syncs or tries an unlock code.</p></div>
   </section>
 </main>
 
@@ -76,7 +150,13 @@
   import { supabase } from './supabase-client.js';
 
   const $ = (id) => document.getElementById(id);
-  let timerHandle = null;
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const codeTimers = new Map();
 
   async function token() {
     const { data: { session } } = await supabase.auth.getSession();
@@ -85,14 +165,29 @@
 
   async function api(path, post) {
     const t = await token();
-    const init = { headers: { Authorization: `Bearer ${t}` }, cache: 'no-store' };
-    if (post) Object.assign(init, { method: 'POST', body: JSON.stringify(post) }, { headers: { ...init.headers, 'Content-Type': 'application/json' } });
+    const headers = { Authorization: `Bearer ${t}` };
+    const init = { headers, cache: 'no-store' };
+    if (post) { init.method = 'POST'; init.body = JSON.stringify(post); headers['Content-Type'] = 'application/json'; }
     const res = await fetch(path, init);
     const body = await res.json().catch(() => ({}));
     if (res.status === 401) throw new Error('Access denied: you are not an authorized admin.');
     if (!res.ok) throw new Error(body.error || `Error ${res.status}`);
     return body;
   }
+
+  const fmtPhone = (p) => {
+    const d = String(p || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : (p || '');
+  };
+  const ago = (iso) => {
+    if (!iso) return 'never';
+    const s = Math.max(0, (Date.now() - new Date(iso)) / 1000);
+    if (s < 90) return 'just now';
+    if (s < 3600) return `${Math.round(s / 60)} min ago`;
+    if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+    return new Date(iso).toLocaleDateString();
+  };
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^\w ]/g, '');
 
   async function showApp() {
     try {
@@ -111,118 +206,199 @@
     const box = $('devices');
     if (!devices.length) return;
     box.innerHTML = '';
-    for (const d of devices) {
-      const row = document.createElement('div');
-      row.className = 'row';
-      const info = document.createElement('div');
-      const name = document.createElement('div');
-      name.className = 'name';
-      name.textContent = [fmtPhone(d.phone), d.label || d.model || 'Phone'].filter(Boolean).join(' · ');
-      row.dataset.search = `${d.phone || ''} ${d.model || ''} ${d.label || ''} ${d.device_id}`.toLowerCase().replace(/[^\w ]/g, '');
-      const meta = document.createElement('div');
-      meta.className = 'meta';
-      meta.textContent = `${d.device_id} · last seen ${new Date(d.last_seen).toLocaleString()}`;
-      info.append(name, meta);
-      const btn = document.createElement('button');
-      btn.textContent = 'Code';
-      btn.style.marginTop = '0';
-      btn.onclick = () => { $('device').value = d.device_id; getCode(); };
-      const appsBtn = document.createElement('button');
-      appsBtn.textContent = 'Apps';
-      appsBtn.className = 'ghost';
-      appsBtn.style.marginTop = '0';
-      const panel = document.createElement('div');
-      panel.className = 'apps hidden';
-      appsBtn.onclick = () => toggleApps(d.device_id, panel);
-      const btns = document.createElement('div');
-      btns.style.display = 'flex'; btns.style.gap = '6px';
-      btns.append(appsBtn, btn);
-      row.append(info, btns);
-      panel.dataset.search = row.dataset.search;
-      box.append(row, panel);
+    for (const d of devices) box.append(phoneCard(d));
+    filter();
+  }
+
+  function phoneCard(d) {
+    const card = el('div', 'card phone');
+    card.dataset.search = norm(`${d.phone} ${fmtPhone(d.phone)} ${d.model} ${d.label} ${d.device_id}`);
+
+    const top = el('div', 'phone-top');
+    const info = el('div');
+    info.append(el('div', 'num', fmtPhone(d.phone) || d.label || d.model || 'Phone'));
+    info.append(el('div', 'small', [d.phone ? (d.label || d.model) : null, `ID ${d.device_id}`, `seen ${ago(d.last_seen)}`].filter(Boolean).join(' · ')));
+    const chips = el('div', 'chips');
+    const inst = Array.isArray(d.installed) ? d.installed.length : 0;
+    const blk = Array.isArray(d.blocked) ? d.blocked.length : 0;
+    const store = Array.isArray(d.apps) ? d.apps.length : 0;
+    const un = Array.isArray(d.uninstall) ? d.uninstall.length : 0;
+    if (inst) chips.append(el('span', 'chip', `${inst} apps`));
+    if (store) chips.append(el('span', 'chip ok', `${store} from store`));
+    if (blk) chips.append(el('span', 'chip warn', `${blk} blocked`));
+    if (un) chips.append(el('span', 'chip warn', `${un} uninstalling`));
+    if (chips.childNodes.length) info.append(chips);
+
+    const btns = el('div', 'bar');
+    const detBtn = el('button', 'ghost', 'Details');
+    const manage = el('button', 'ghost', 'Manage apps');
+    const codeBtn = el('button', null, 'Unlock code');
+    btns.append(detBtn, manage, codeBtn);
+    top.append(info, btns);
+
+    const det = el('div', 'details hidden');
+    const info2 = d.details && typeof d.details === 'object' ? d.details : {};
+    const keys = Object.keys(info2);
+    if (keys.length) {
+      for (const k of keys) {
+        const r = el('div', 'kv');
+        const v = el('div', 'v', info2[k]);
+        v.title = 'Click to copy';
+        v.onclick = () => navigator.clipboard?.writeText(info2[k]);
+        r.append(el('div', 'k', k), v);
+        det.append(r);
+      }
+      det.append(el('div', 'small', `Device ID ${d.device_id} · updated ${ago(d.last_seen)} · click a value to copy`));
+    } else {
+      det.append(el('div', 'empty', 'No details yet. The phone sends them on its next sync (Refresh on the phone).'));
     }
+    detBtn.onclick = () => det.classList.toggle('hidden');
+    const codeBox = el('div', 'codebox hidden');
+    const panel = el('div', 'panel hidden');
+    codeBtn.onclick = () => toggleCode(d.device_id, codeBox);
+    manage.onclick = () => togglePanel(d.device_id, panel, manage);
+    card.append(top, det, codeBox, panel);
+    return card;
   }
 
-  const fmtPhone = (p) => {
-    const d = String(p || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-    return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : (p || '');
-  };
-
-  function checklist(panel, title, note, items) {
-    const h = document.createElement('div');
-    h.className = 'name'; h.style.marginTop = '10px'; h.textContent = title;
-    const n = document.createElement('p');
-    n.className = 'sub'; n.textContent = note;
-    panel.append(h, n);
-    return items.map(({ value, label, checked }) => {
-      const l = document.createElement('label');
-      l.className = 'app';
-      const c = document.createElement('input');
-      c.type = 'checkbox'; c.value = value; c.checked = checked;
-      l.append(c, ' ' + label);
-      panel.append(l);
-      return c;
-    });
-  }
-
-  // Per phone: App store apps (install) and Enabled apps (untick = blocked; only admin unblocks).
-  async function toggleApps(device, panel) {
-    if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
-    panel.classList.remove('hidden');
-    panel.textContent = 'Loading…';
-    try {
-      const d = await api(`/api/launcher/apps?admin=1&device=${encodeURIComponent(device)}`);
-      panel.innerHTML = '';
-      const store = checklist(panel, 'App store',
-        'Ticked apps install on the phone by themselves (phone: Admin → Remote apps ON).',
-        d.catalog.map(a => ({ value: a.package_name, label: a.name, checked: d.apps.includes(a.package_name) })));
-      // Every app the phone reported, plus anything blocked (blocked apps are hidden, so may not be reported).
-      const names = new Map(d.installed.map(x => [x.p, x.n || x.p]));
-      d.blocked.forEach(p => { if (!names.has(p)) names.set(p, p); });
-      const list = [...names].sort((x, y) => x[1].localeCompare(y[1]));
-      const enabled = checklist(panel, 'Enabled apps',
-        list.length ? 'Untick to block an app on the phone; tick to unblock. Users can block on the phone; only you can unblock.'
-                    : "The phone hasn't sent its apps yet (it does when Remote apps is ON).",
-        list.map(([p, n]) => ({ value: p, label: n, checked: !d.blocked.includes(p) })));
-      const save = document.createElement('button');
-      save.textContent = 'Save';
-      const st = document.createElement('span');
-      st.className = 'sub'; st.style.marginLeft = '8px';
-      save.onclick = async () => {
-        st.textContent = 'Saving…';
-        try {
-          await api('/api/launcher/apps', {
-            device,
-            apps: store.filter(c => c.checked).map(c => c.value),
-            blocked: enabled.filter(c => !c.checked).map(c => c.value),
-          });
-          st.textContent = 'Saved. The phone applies it within 3 hours, or at once with Admin → Remote apps → Check now.';
-        } catch (e) { st.textContent = e.message; }
-      };
-      panel.append(document.createElement('br'), save, st);
-    } catch (e) { panel.textContent = e.message; }
-  }
-
-  async function getCode() {
-    $('app-error').textContent = '';
-    const device = $('device').value.trim();
-    if (!device) { $('app-error').textContent = 'Enter the device ID.'; return; }
+  // ---- unlock codes -------------------------------------------------------
+  async function showCode(device, box) {
+    box.classList.remove('hidden');
+    box.textContent = 'Loading…';
     try {
       const { code, secondsLeft } = await api(`/api/launcher/code?device=${encodeURIComponent(device)}`);
-      $('code').textContent = code.replace(/(\d{4})(\d{4})/, '$1 $2');
-      $('code-box').classList.remove('hidden');
+      box.innerHTML = '';
+      const c = el('div', 'code', code.replace(/(\d{4})(\d{4})/, '$1 $2'));
+      const t = el('div', 'small');
+      box.append(c, t);
       let left = secondsLeft;
-      clearInterval(timerHandle);
+      clearInterval(codeTimers.get(box));
       const tick = () => {
-        if (left <= 0) { clearInterval(timerHandle); getCode(); return; }
-        $('timer').textContent = `New code in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} (previous code still accepted 10 more minutes)`;
+        if (left <= 0) { clearInterval(codeTimers.get(box)); showCode(device, box); return; }
+        t.textContent = `Type it on the phone's unlock screen · new code in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
         left--;
       };
       tick();
-      timerHandle = setInterval(tick, 1000);
-    } catch (e) {
-      $('app-error').textContent = e.message;
+      codeTimers.set(box, setInterval(tick, 1000));
+    } catch (e) { box.textContent = e.message; }
+  }
+  function toggleCode(device, box) {
+    if (!box.classList.contains('hidden')) { box.classList.add('hidden'); clearInterval(codeTimers.get(box)); return; }
+    showCode(device, box);
+  }
+
+  // ---- apps panel ---------------------------------------------------------
+  function sw(checked, onChange) {
+    const l = el('label', 'sw');
+    const i = el('input'); i.type = 'checkbox'; i.checked = checked;
+    i.onchange = () => onChange(i.checked);
+    l.append(i, el('span'));
+    return l;
+  }
+
+  async function togglePanel(device, panel, btn) {
+    if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); btn.textContent = 'Manage apps'; return; }
+    panel.classList.remove('hidden');
+    btn.textContent = 'Close';
+    panel.innerHTML = '<div class="sec empty">Loading…</div>';
+    try {
+      const d = await api(`/api/launcher/apps?admin=1&device=${encodeURIComponent(device)}`);
+      renderPanel(device, panel, d);
+    } catch (e) { panel.innerHTML = ''; panel.append(el('div', 'sec err', e.message)); }
+  }
+
+  function renderPanel(device, panel, d) {
+    // Working copy of the phone's settings; saved together.
+    const st = {
+      apps: new Set(d.apps),
+      blocked: new Set(d.blocked),
+      uninstall: new Set(d.uninstall || []),
+    };
+    panel.innerHTML = '';
+
+    // App store
+    const s1 = el('div', 'sec');
+    s1.append(el('h3', null, 'App store'));
+    s1.append(el('div', 'small', 'Switched on = installs on the phone by itself and shows in its App store.'));
+    const l1 = el('div', 'list');
+    for (const a of d.catalog) {
+      const row = el('div', 'app');
+      const t = el('div', 't');
+      t.append(el('div', 'n', a.name), el('div', 'p', a.package_name));
+      row.append(t, sw(st.apps.has(a.package_name), (on) => { on ? st.apps.add(a.package_name) : st.apps.delete(a.package_name); dirty(); }));
+      l1.append(row);
     }
+    s1.append(l1);
+
+    // Apps on the phone
+    const s2 = el('div', 'sec');
+    s2.append(el('h3', null, 'Apps on this phone'));
+    s2.append(el('div', 'small', 'Switch off to block (hidden everywhere). Users can block on the phone; only you can unblock. Uninstall removes the app and its data.'));
+    const names = new Map((d.installed || []).map(x => [x.p, { n: x.n || x.p, sys: !!x.s }]));
+    for (const p of [...st.blocked, ...st.uninstall]) if (!names.has(p)) names.set(p, { n: p, sys: false });
+    const apps = [...names].sort((x, y) => x[1].n.localeCompare(y[1].n));
+    const q = el('input'); q.type = 'search'; q.placeholder = 'Filter apps'; q.style.marginTop = '10px';
+    const l2 = el('div', 'list');
+    const rows = [];
+    for (const [p, info] of apps) {
+      const row = el('div', 'app');
+      row.dataset.q = norm(`${info.n} ${p}`);
+      const t = el('div', 't');
+      t.append(el('div', 'n', info.n), el('div', 'p', p));
+      const tag = el('span', 'tag hidden');
+      const toggle = sw(!st.blocked.has(p), (on) => { on ? st.blocked.delete(p) : st.blocked.add(p); paint(); dirty(); });
+      const un = info.sys ? el('span', 'tag', 'built-in') : el('button', 'danger', 'Uninstall');
+      if (!info.sys) un.onclick = () => {
+        if (st.uninstall.has(p)) { st.uninstall.delete(p); }
+        else {
+          if (!confirm(`Uninstall ${info.n} from this phone?\nIts data is deleted. You can reinstall it from the App store if it's there.`)) return;
+          st.uninstall.add(p);
+          st.apps.delete(p); // or the store would put it right back
+          l1.querySelectorAll('.app').forEach(r => { if (r.querySelector('.p').textContent === p) r.querySelector('input').checked = false; });
+        }
+        paint(); dirty();
+      };
+      function paint() {
+        const gone = st.uninstall.has(p);
+        row.classList.toggle('blocked', st.blocked.has(p) && !gone);
+        row.classList.toggle('gone', gone);
+        toggle.querySelector('input').disabled = gone;
+        tag.classList.toggle('hidden', !gone && !st.blocked.has(p));
+        tag.className = gone ? 'tag err' : 'tag warn';
+        tag.textContent = gone ? 'will uninstall' : 'blocked';
+        if (!info.sys) { un.textContent = gone ? 'Undo' : 'Uninstall'; un.classList.toggle('on', gone); }
+      }
+      paint();
+      row.append(t, tag, toggle, un);
+      rows.push(row);
+      l2.append(row);
+    }
+    if (!apps.length) l2.append(el('div', 'empty', "The phone hasn't sent its apps yet. It does on its next sync (Refresh on the phone)."));
+    q.oninput = () => { const v = norm(q.value); rows.forEach(r => r.classList.toggle('hidden', !!v && !r.dataset.q.includes(v))); };
+    s2.append(q, l2);
+
+    // Save
+    const bar = el('div', 'savebar');
+    const save = el('button', null, 'Save changes');
+    const msg = el('span', 'msg', 'No changes');
+    save.disabled = true;
+    function dirty() { save.disabled = false; msg.textContent = 'Unsaved changes'; }
+    save.onclick = async () => {
+      save.disabled = true; msg.textContent = 'Saving…';
+      try {
+        await api('/api/launcher/apps', { device, apps: [...st.apps], blocked: [...st.blocked], uninstall: [...st.uninstall] });
+        msg.textContent = 'Saved. The phone applies it on its next sync (or press Refresh on the phone).';
+      } catch (e) { msg.textContent = e.message; save.disabled = false; }
+    };
+    bar.append(save, msg);
+
+    panel.append(s1, s2, bar);
+  }
+
+  // ---- misc ---------------------------------------------------------------
+  function filter() {
+    const q = norm($('search').value);
+    document.querySelectorAll('#devices .phone').forEach((c) => c.classList.toggle('hidden', !!q && !c.dataset.search.includes(q)));
   }
 
   $('login-form').addEventListener('submit', async (ev) => {
@@ -232,16 +408,10 @@
     if (error) { $('login-error').textContent = error.message; return; }
     showApp();
   });
-  $('get').onclick = getCode;
-  $('device').addEventListener('keydown', (e) => { if (e.key === 'Enter') getCode(); });
-  $('search').addEventListener('input', () => {
-    const q = $('search').value.toLowerCase().replace(/[^\w ]/g, '');
-    document.querySelectorAll('#devices .row').forEach((r) => {
-      const hide = q && !r.dataset.search.includes(q);
-      r.style.display = hide ? 'none' : '';
-      if (hide) r.nextElementSibling?.classList.add('hidden');
-    });
-  });
+  const manual = () => { const v = $('device').value.trim(); if (v) showCode(v, $('manual-code')); };
+  $('get').onclick = manual;
+  $('device').addEventListener('keydown', (e) => { if (e.key === 'Enter') manual(); });
+  $('search').addEventListener('input', filter);
   $('refresh').onclick = () => loadDevices().catch((e) => { $('app-error').textContent = e.message; });
   $('logout').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
 
