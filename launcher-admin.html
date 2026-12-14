@@ -100,6 +100,11 @@
     input[type=file] { width:100%; padding: 10px; border-radius: 8px; border: 1px dashed var(--line); background: var(--card2); color: var(--text); font: inherit; }
     .progress { height: 4px; background: var(--card2); border-radius: 999px; margin-top: 12px; overflow:hidden; }
     .progress > div { height: 100%; width: 0; background: var(--acc); transition: width .2s; }
+    .toggle { background: transparent; color: var(--dim); border: 1px dashed var(--line); padding: 3px 10px; font-size: 12px; border-radius: 8px; box-shadow:none; }
+    .toggle:hover { background: var(--card2); box-shadow:none; }
+    .toggle.on { background: var(--acc-soft); color: var(--acc); border: 1px solid transparent; }
+    .shortcuts { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin: 8px 0 4px; font-size: 13px; }
+    .shortcuts .k { color: var(--dim); margin-right: 4px; }
     .menuline { font-size: 13px; padding: 10px 12px; border-radius: 12px; background: var(--acc-soft); margin: 8px 0 10px; line-height: 1.5; }
     .menuline .k { font-weight: 500; }
     .filters { display:flex; gap:6px; flex-wrap:wrap; margin-top: 12px; }
@@ -392,7 +397,10 @@
       apps: new Set(d.apps),
       blocked: new Set(d.blocked),
       uninstall: new Set(d.uninstall || []),
+      menu: new Set(),
+      all: new Set(),
     };
+    let layoutTouched = false;
     panel.innerHTML = '';
 
     // App store
@@ -419,12 +427,27 @@
       s2.append(mm);
     }
     const legend = el('div', 'small');
-    legend.textContent = 'Allowed = the user can open it. Blocked = hidden everywhere on the phone. Users can block apps on the phone; only you can unblock. Uninstall removes the app and its data.';
+    legend.textContent = 'Home menu / All apps: click to add or remove the app there. Allowed = the user can open it. Blocked = hidden everywhere on the phone. Users can block apps on the phone; only you can unblock. Uninstall removes the app and its data.';
     s2.append(legend);
 
     const names = new Map((d.installed || []).map(x => [x.p, { n: x.n || x.p, sys: !!x.s, m: !!x.m, a: !!x.a, u: !!x.u }]));
     for (const p of [...st.blocked, ...st.uninstall]) if (!names.has(p)) names.set(p, { n: p, sys: false });
     const apps = [...names].sort((x, y) => x[1].n.localeCompare(y[1].n));
+    for (const [p, i] of apps) { if (i.m) st.menu.add(p); if (i.a) st.all.add(p); }
+    // Built-in shortcuts on the home menu (Settings, App store and All apps are always there).
+    const menuNow = String((d.details && d.details['Main menu']) || '');
+    const SHORT = [['#call_history', 'Call history'], ['#messages', 'Message'], ['#contacts', 'Contacts']];
+    const sc = el('div', 'shortcuts');
+    sc.append(el('span', 'k', 'Home menu shortcuts:'));
+    for (const [key, label] of SHORT) {
+      if (!menuNow || menuNow.includes(label)) st.menu.add(key);
+      const b = el('button', 'toggle', label); b.type = 'button';
+      const paintS = () => b.classList.toggle('on', st.menu.has(key));
+      b.onclick = () => { st.menu.has(key) ? st.menu.delete(key) : st.menu.add(key); layoutTouched = true; paintS(); dirty(); };
+      paintS();
+      sc.append(b);
+    }
+    s2.append(sc);
 
     const counts = { all: apps.length, m: 0, a: 0, b: 0 };
     for (const [p, i] of apps) { if (i.m) counts.m++; if (i.a) counts.a++; if (st.blocked.has(p)) counts.b++; }
@@ -447,8 +470,16 @@
       const t = el('div', 't');
       t.append(el('div', 'n', info.n), el('div', 'p', p));
       const where = el('div', 'where');
-      if (info.m) where.append(el('span', 'tag info', 'On home menu'));
-      if (info.a) where.append(el('span', 'tag info', 'In All apps'));
+      const mk = (set, label) => {
+        const b = el('button', 'toggle', label); b.type = 'button';
+        b._paint = () => { b.classList.toggle('on', set.has(p)); b.textContent = (set.has(p) ? '✓ ' : '+ ') + label; };
+        b.onclick = () => { set.has(p) ? set.delete(p) : set.add(p); layoutTouched = true; b._paint(); dirty(); };
+        b._paint();
+        return b;
+      };
+      const tMenu = mk(st.menu, 'Home menu');
+      const tAll = mk(st.all, 'All apps');
+      where.append(tMenu, tAll);
       if (info.sys) where.append(el('span', 'tag', 'Built-in'));
       t.append(where);
 
@@ -495,7 +526,7 @@
     function apply() {
       const v = norm(q.value);
       rows.forEach(r => {
-        const okView = view === 'all' || (view === 'm' && r._i.m) || (view === 'a' && r._i.a) || (view === 'b' && st.blocked.has(r._p));
+        const okView = view === 'all' || (view === 'm' && st.menu.has(r._p)) || (view === 'a' && st.all.has(r._p)) || (view === 'b' && st.blocked.has(r._p));
         r.classList.toggle('hidden', !okView || (!!v && !r.dataset.q.includes(v)));
       });
     }
@@ -512,7 +543,9 @@
     save.onclick = async () => {
       save.disabled = true; msg.textContent = 'Saving…';
       try {
-        await api('/api/launcher/apps', { device, apps: [...st.apps], blocked: [...st.blocked], uninstall: [...st.uninstall] });
+        const body = { device, apps: [...st.apps], blocked: [...st.blocked], uninstall: [...st.uninstall] };
+        if (layoutTouched) { body.menu = [...st.menu]; body.all = [...st.all]; }
+        await api('/api/launcher/apps', body);
         msg.textContent = 'Saved. The phone applies it on its next sync (or press Refresh on the phone).';
       } catch (e) { msg.textContent = e.message; save.disabled = false; }
     };

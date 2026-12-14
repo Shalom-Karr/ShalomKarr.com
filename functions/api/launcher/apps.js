@@ -32,7 +32,8 @@ export async function onRequestGet({ request, env }) {
 
   if (url.searchParams.get('admin')) {
     if (!(await adminEmail(env, request))) return json({ error: 'Not authorized' }, 401);
-    const r = await row(env, device, 'apps,blocked,installed,phone,uninstall,details');
+    let r = await row(env, device, 'apps,blocked,installed,phone,uninstall,details,layout');
+    if (!Object.keys(r).length) r = await row(env, device, 'apps,blocked,installed,phone,uninstall,details');
     const CATALOG = await launcherCatalog(env);
     return json({
       catalog: CATALOG.map(a => ({ package_name: a.package_name, name: a.name })),
@@ -42,6 +43,7 @@ export async function onRequestGet({ request, env }) {
       phone: r.phone || null,
       uninstall: Array.isArray(r.uninstall) ? r.uninstall : [],
       details: r.details || {},
+      layout: r.layout || null,
     });
   }
 
@@ -65,7 +67,7 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
   const device = cleanDevice(body?.device);
-  if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked) && !Array.isArray(body?.uninstall))) return json({ error: 'Bad request' }, 400);
+  if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked) && !Array.isArray(body?.uninstall) && !Array.isArray(body?.menu))) return json({ error: 'Bad request' }, 400);
   const patch = {};
   if (Array.isArray(body.apps)) {
     const known = new Set((await launcherCatalog(env)).map(a => a.package_name));
@@ -73,6 +75,11 @@ export async function onRequestPost({ request, env }) {
   }
   if (Array.isArray(body.blocked)) {
     patch.blocked = [...new Set(body.blocked.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)))];
+  }
+  // Home menu + "All apps" page. Shortcuts are #call_history / #messages / #contacts.
+  if (Array.isArray(body.menu) && Array.isArray(body.all)) {
+    const ok = p => typeof p === 'string' && /^#?[\w.]{2,200}$/.test(p);
+    patch.layout = { menu: [...new Set(body.menu.filter(ok))], all: [...new Set(body.all.filter(ok))], v: Date.now() };
   }
   if (Array.isArray(body.uninstall)) {
     patch.uninstall = [...new Set(body.uninstall.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)))];

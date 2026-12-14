@@ -21,7 +21,8 @@ export async function onRequestPost({ request, env }) {
   if (!device) return json({ error: 'Bad device id' }, 400);
 
   // Falls back to the older columns until add_launcher_uninstall_details.sql has been run.
-  let r = await db(env, `launcher_devices?select=apps,blocked,uninstall&device_id=eq.${device}&limit=1`);
+  let r = await db(env, `launcher_devices?select=apps,blocked,uninstall,layout&device_id=eq.${device}&limit=1`);
+  if (!r.ok) r = await db(env, `launcher_devices?select=apps,blocked,uninstall&device_id=eq.${device}&limit=1`);
   if (!r.ok) r = await db(env, `launcher_devices?select=apps,blocked&device_id=eq.${device}&limit=1`);
   const row = r.ok ? (await r.json())[0] : null;
   let blocked = Array.isArray(row?.blocked) ? row.blocked : [];
@@ -63,5 +64,6 @@ export async function onRequestPost({ request, env }) {
   const apps = CATALOG.filter(a => want.has(a.package_name)).map(a => ({
     package_name: a.package_name, name: a.name, version_code: a.version_code, apk_url: a.apk_url,
   }));
-  return json({ apps, blocked, uninstall });
+  // layout = home menu + "All apps" set on the dashboard; the phone applies it once per version.
+  return json({ apps, blocked, uninstall, layout: row?.layout || null });
 }
