@@ -92,6 +92,30 @@
     .details .v { font-weight: 500; text-align:right; word-break: break-all; cursor: copy; }
     .details > .small, .details > .empty { grid-column: 1 / -1; padding-top: 8px; }
     @media (max-width: 600px) { .details { grid-template-columns: 1fr; } }
+    .tabs { display:inline-flex; background: var(--card2); border-radius: 999px; padding: 3px; gap: 2px; }
+    .tab { background: transparent; color: var(--dim); padding: 7px 16px; box-shadow:none; }
+    .tab.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+    input[type=file] { width:100%; padding: 10px; border-radius: 8px; border: 1px dashed var(--line); background: var(--card2); color: var(--text); font: inherit; }
+    .progress { height: 4px; background: var(--card2); border-radius: 999px; margin-top: 12px; overflow:hidden; }
+    .progress > div { height: 100%; width: 0; background: var(--acc); transition: width .2s; }
+    .menuline { font-size: 13px; padding: 10px 12px; border-radius: 12px; background: var(--acc-soft); margin: 8px 0 10px; line-height: 1.5; }
+    .menuline .k { font-weight: 500; }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; margin-top: 12px; }
+    .fchip { background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .fchip:hover { background: var(--card2); box-shadow:none; }
+    .fchip.on { background: var(--acc-soft); color: var(--text); border-color: transparent; }
+    .where { display:flex; gap:4px; flex-wrap:wrap; margin-top: 4px; }
+    .tag.info { color: var(--acc); background: var(--acc-soft); }
+    .ctr { display:flex; align-items:center; gap:8px; flex-wrap: wrap; justify-content:flex-end; }
+    .seg { display:inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow:hidden; }
+    .seg button { background: transparent; color: var(--dim); border-radius: 0; padding: 6px 12px; font-size: 13px; box-shadow:none; }
+    .seg button:hover { background: var(--card2); }
+    .seg button.on:first-child { background: var(--ok-soft); color: var(--ok); }
+    .seg button.on:last-child { background: var(--warn-soft); color: var(--warn); }
+    .app { align-items: flex-start; }
+    @media (max-width: 600px) { .app { flex-direction: column; } .ctr { justify-content:flex-start; } }
     .savebar { position: sticky; bottom: 0; display:flex; align-items:center; gap:12px; padding: 12px 16px; background: var(--card); border-top:1px solid var(--line); }
     .savebar .msg { font-size: 13px; color: var(--dim); }
     .empty { color: var(--dim); font-size: 14px; padding: 8px 2px; }
@@ -142,6 +166,60 @@
       <div id="app-error" class="err"></div>
     </div>
 
+    <div class="card" id="catalog-card">
+      <div class="phone-top" style="padding:0">
+        <div>
+          <div class="num">Apps catalog</div>
+          <div class="small">Apps you can switch on for any phone under Manage apps.</div>
+        </div>
+        <div class="bar">
+          <button id="cat-toggle" class="ghost">Show apps</button>
+          <button id="add-toggle">Add app</button>
+        </div>
+      </div>
+
+      <form id="add-form" class="hidden" style="margin-top:14px">
+        <div class="tabs">
+          <button type="button" class="tab on" data-mode="file">Upload APK</button>
+          <button type="button" class="tab" data-mode="url">Download link</button>
+        </div>
+        <div data-for="file">
+          <label class="f" for="apk-file">APK file</label>
+          <input id="apk-file" type="file" accept=".apk,application/vnd.android.package-archive">
+          <div id="apk-info" class="small" style="margin-top:6px"></div>
+        </div>
+        <div data-for="url" class="hidden">
+          <label class="f" for="apk-url">APK link (https)</label>
+          <input id="apk-url" type="text" placeholder="https://github.com/.../app-release.apk">
+        </div>
+        <div class="grid2">
+          <div>
+            <label class="f" for="app-name">Name shown on the phone</label>
+            <input id="app-name" type="text" placeholder="e.g. Zemer" required>
+          </div>
+          <div>
+            <label class="f" for="app-pkg">Package name</label>
+            <input id="app-pkg" type="text" placeholder="com.example.app" required>
+          </div>
+          <div>
+            <label class="f" for="app-vc">Version code</label>
+            <input id="app-vc" type="text" inputmode="numeric" placeholder="e.g. 41">
+          </div>
+          <div>
+            <label class="f" for="app-desc">Note (optional)</label>
+            <input id="app-desc" type="text" placeholder="What it is">
+          </div>
+        </div>
+        <div class="bar" style="margin-top:14px">
+          <button type="submit" id="add-save">Add to catalog</button>
+          <span id="add-msg" class="small"></span>
+        </div>
+        <div id="add-progress" class="progress hidden"><div></div></div>
+      </form>
+
+      <div id="cat-list" class="list hidden" style="max-height:none"></div>
+    </div>
+
     <div id="devices"><p class="empty">No phones yet. A phone shows up after it syncs or tries an unlock code.</p></div>
   </section>
 </main>
@@ -163,11 +241,12 @@
     return session?.access_token || null;
   }
 
-  async function api(path, post) {
+  async function api(path, post, method) {
     const t = await token();
     const headers = { Authorization: `Bearer ${t}` };
     const init = { headers, cache: 'no-store' };
     if (post) { init.method = 'POST'; init.body = JSON.stringify(post); headers['Content-Type'] = 'application/json'; }
+    if (method) init.method = method;
     const res = await fetch(path, init);
     const body = await res.json().catch(() => ({}));
     if (res.status === 401) throw new Error('Access denied: you are not an authorized admin.');
@@ -330,14 +409,36 @@
     }
     s1.append(l1);
 
-    // Apps on the phone
+    // Apps on the phone: where each app shows, who blocked it, and controls.
     const s2 = el('div', 'sec');
     s2.append(el('h3', null, 'Apps on this phone'));
-    s2.append(el('div', 'small', 'Switch off to block (hidden everywhere). Users can block on the phone; only you can unblock. Uninstall removes the app and its data.'));
-    const names = new Map((d.installed || []).map(x => [x.p, { n: x.n || x.p, sys: !!x.s }]));
+    const menuLine = d.details && d.details['Main menu'];
+    if (menuLine) {
+      const mm = el('div', 'menuline');
+      mm.append(el('span', 'k', 'Home menu: '), el('span', null, menuLine));
+      s2.append(mm);
+    }
+    const legend = el('div', 'small');
+    legend.textContent = 'Allowed = the user can open it. Blocked = hidden everywhere on the phone. Users can block apps on the phone; only you can unblock. Uninstall removes the app and its data.';
+    s2.append(legend);
+
+    const names = new Map((d.installed || []).map(x => [x.p, { n: x.n || x.p, sys: !!x.s, m: !!x.m, a: !!x.a, u: !!x.u }]));
     for (const p of [...st.blocked, ...st.uninstall]) if (!names.has(p)) names.set(p, { n: p, sys: false });
     const apps = [...names].sort((x, y) => x[1].n.localeCompare(y[1].n));
-    const q = el('input'); q.type = 'search'; q.placeholder = 'Filter apps'; q.style.marginTop = '10px';
+
+    const counts = { all: apps.length, m: 0, a: 0, b: 0 };
+    for (const [p, i] of apps) { if (i.m) counts.m++; if (i.a) counts.a++; if (st.blocked.has(p)) counts.b++; }
+    const filters = el('div', 'filters');
+    let view = 'all';
+    const fdefs = [['all', `All (${counts.all})`], ['m', `On home menu (${counts.m})`], ['a', `In All apps (${counts.a})`], ['b', `Blocked (${counts.b})`]];
+    const fbtns = fdefs.map(([k, label]) => {
+      const f = el('button', 'fchip' + (k === 'all' ? ' on' : ''), label);
+      f.type = 'button';
+      f.onclick = () => { view = k; fbtns.forEach(x => x.classList.toggle('on', x === f)); apply(); };
+      filters.append(f);
+      return f;
+    });
+    const q = el('input'); q.type = 'search'; q.placeholder = 'Search apps'; q.style.marginTop = '10px';
     const l2 = el('div', 'list');
     const rows = [];
     for (const [p, info] of apps) {
@@ -345,11 +446,22 @@
       row.dataset.q = norm(`${info.n} ${p}`);
       const t = el('div', 't');
       t.append(el('div', 'n', info.n), el('div', 'p', p));
-      const tag = el('span', 'tag hidden');
-      const toggle = sw(!st.blocked.has(p), (on) => { on ? st.blocked.delete(p) : st.blocked.add(p); paint(); dirty(); });
-      const un = info.sys ? el('span', 'tag', 'built-in') : el('button', 'danger', 'Uninstall');
-      if (!info.sys) un.onclick = () => {
-        if (st.uninstall.has(p)) { st.uninstall.delete(p); }
+      const where = el('div', 'where');
+      if (info.m) where.append(el('span', 'tag info', 'On home menu'));
+      if (info.a) where.append(el('span', 'tag info', 'In All apps'));
+      if (info.sys) where.append(el('span', 'tag', 'Built-in'));
+      t.append(where);
+
+      const state = el('span', 'tag hidden');
+      const seg = el('div', 'seg');
+      const allow = el('button', null, 'Allowed'); allow.type = 'button';
+      const block = el('button', null, 'Blocked'); block.type = 'button';
+      seg.append(allow, block);
+      allow.onclick = () => { st.blocked.delete(p); paint(); dirty(); };
+      block.onclick = () => { st.blocked.add(p); paint(); dirty(); };
+      const un = info.sys ? null : el('button', 'danger', 'Uninstall');
+      if (un) un.onclick = () => {
+        if (st.uninstall.has(p)) st.uninstall.delete(p);
         else {
           if (!confirm(`Uninstall ${info.n} from this phone?\nIts data is deleted. You can reinstall it from the App store if it's there.`)) return;
           st.uninstall.add(p);
@@ -359,23 +471,37 @@
         paint(); dirty();
       };
       function paint() {
-        const gone = st.uninstall.has(p);
-        row.classList.toggle('blocked', st.blocked.has(p) && !gone);
+        const gone = st.uninstall.has(p), blocked = st.blocked.has(p);
+        row.classList.toggle('blocked', blocked && !gone);
         row.classList.toggle('gone', gone);
-        toggle.querySelector('input').disabled = gone;
-        tag.classList.toggle('hidden', !gone && !st.blocked.has(p));
-        tag.className = gone ? 'tag err' : 'tag warn';
-        tag.textContent = gone ? 'will uninstall' : 'blocked';
-        if (!info.sys) { un.textContent = gone ? 'Undo' : 'Uninstall'; un.classList.toggle('on', gone); }
+        allow.classList.toggle('on', !blocked); block.classList.toggle('on', blocked);
+        allow.disabled = block.disabled = gone;
+        let text = '', cls = 'tag hidden';
+        if (gone) { text = 'Will be uninstalled'; cls = 'tag err'; }
+        else if (blocked && info.u && d.blocked.includes(p)) { text = 'Blocked by user'; cls = 'tag warn'; }
+        else if (blocked) { text = 'Blocked by you'; cls = 'tag warn'; }
+        state.className = cls; state.textContent = text;
+        if (un) { un.textContent = gone ? 'Undo' : 'Uninstall'; un.classList.toggle('on', gone); }
       }
       paint();
-      row.append(t, tag, toggle, un);
+      const ctr = el('div', 'ctr');
+      ctr.append(state, seg);
+      if (un) ctr.append(un);
+      row.append(t, ctr);
+      row._p = p; row._i = info;
       rows.push(row);
       l2.append(row);
     }
+    function apply() {
+      const v = norm(q.value);
+      rows.forEach(r => {
+        const okView = view === 'all' || (view === 'm' && r._i.m) || (view === 'a' && r._i.a) || (view === 'b' && st.blocked.has(r._p));
+        r.classList.toggle('hidden', !okView || (!!v && !r.dataset.q.includes(v)));
+      });
+    }
     if (!apps.length) l2.append(el('div', 'empty', "The phone hasn't sent its apps yet. It does on its next sync (Refresh on the phone)."));
-    q.oninput = () => { const v = norm(q.value); rows.forEach(r => r.classList.toggle('hidden', !!v && !r.dataset.q.includes(v))); };
-    s2.append(q, l2);
+    q.oninput = apply;
+    s2.append(filters, q, l2);
 
     // Save
     const bar = el('div', 'savebar');
@@ -394,6 +520,173 @@
 
     panel.append(s1, s2, bar);
   }
+
+  // ---- apps catalog ---------------------------------------------------------
+  async function loadCatalog() {
+    const box = $('cat-list');
+    box.innerHTML = '<div class="empty">Loading…</div>';
+    try {
+      const { apps } = await api('/api/launcher/catalog');
+      box.innerHTML = '';
+      for (const a of apps) {
+        const row = el('div', 'app');
+        const t = el('div', 't');
+        t.append(el('div', 'n', a.name), el('div', 'p', `${a.package_name} · version ${a.version_code || '?'}`));
+        row.append(t);
+        if (a.custom) {
+          const rm = el('button', 'danger', 'Remove');
+          rm.onclick = async () => {
+            if (!confirm(`Remove ${a.name} from the catalog?\nPhones that already have it keep it.`)) return;
+            try { await api(`/api/launcher/catalog?pkg=${encodeURIComponent(a.package_name)}`, null, 'DELETE'); loadCatalog(); }
+            catch (e) { alert(e.message); }
+          };
+          row.append(el('span', 'tag', 'added'), rm);
+        } else {
+          row.append(el('span', 'tag', 'built-in'));
+        }
+        box.append(row);
+      }
+    } catch (e) { box.innerHTML = ''; box.append(el('div', 'err', e.message)); }
+  }
+
+  // Reads package name + versionCode (+ label if it's plain text) from an APK's binary manifest.
+  async function readApk(file) {
+    const buf = await file.arrayBuffer();
+    const dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('Not an APK (zip) file');
+    let off = dv.getUint32(eocd + 16, true);
+    const count = dv.getUint16(eocd + 10, true);
+    const dec = new TextDecoder();
+    let entry = null;
+    for (let i = 0; i < count; i++) {
+      const nameLen = dv.getUint16(off + 28, true), extra = dv.getUint16(off + 30, true), comment = dv.getUint16(off + 32, true);
+      const name = dec.decode(new Uint8Array(buf, off + 46, nameLen));
+      if (name === 'AndroidManifest.xml') {
+        entry = { method: dv.getUint16(off + 10, true), size: dv.getUint32(off + 20, true), local: dv.getUint32(off + 42, true) };
+        break;
+      }
+      off += 46 + nameLen + extra + comment;
+    }
+    if (!entry) throw new Error('No AndroidManifest.xml in this file');
+    const lo = entry.local;
+    const dataStart = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+    let raw = new Uint8Array(buf, dataStart, entry.size);
+    if (entry.method === 8) {
+      const ds = new DecompressionStream('deflate-raw');
+      raw = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
+    }
+    const x = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    let strings = [];
+    let p = 8, pkg = null, vc = null, label = null;
+    while (p < raw.byteLength - 8) {
+      const type = x.getUint16(p, true), size = x.getUint32(p + 4, true);
+      if (!size) break;
+      if (type === 0x0001) {
+        const n = x.getUint32(p + 8, true), flags = x.getUint32(p + 16, true), sStart = x.getUint32(p + 20, true);
+        const utf8 = (flags & 0x100) !== 0, hdr = x.getUint16(p + 2, true);
+        strings = [];
+        for (let i = 0; i < n; i++) {
+          let q = p + sStart + x.getUint32(p + hdr + i * 4, true);
+          if (utf8) {
+            q += (raw[q] & 0x80) ? 2 : 1;
+            let len = raw[q]; if (len & 0x80) { len = ((len & 0x7f) << 8) | raw[q + 1]; q += 2; } else q += 1;
+            strings.push(dec.decode(raw.subarray(q, q + len)));
+          } else {
+            let len = x.getUint16(q, true); q += 2;
+            if (len & 0x8000) { len = ((len & 0x7fff) << 16) | x.getUint16(q, true); q += 2; }
+            let out = ''; for (let k = 0; k < len; k++) out += String.fromCharCode(x.getUint16(q + k * 2, true));
+            strings.push(out);
+          }
+        }
+      } else if (type === 0x0102) {
+        const tag = strings[x.getUint32(p + 20, true)];
+        const aStart = x.getUint16(p + 24, true), aSize = x.getUint16(p + 26, true), aCount = x.getUint16(p + 28, true);
+        for (let i = 0; i < aCount; i++) {
+          const a = p + 16 + aStart + i * aSize;
+          const an = strings[x.getUint32(a + 4, true)];
+          const rawIdx = x.getUint32(a + 8, true), dtype = raw[a + 15], data = x.getUint32(a + 16, true);
+          const str = rawIdx !== 0xffffffff ? strings[rawIdx] : (dtype === 3 ? strings[data] : null);
+          if (tag === 'manifest' && an === 'package') pkg = str;
+          if (tag === 'manifest' && an === 'versionCode') vc = dtype === 0x10 || dtype === 0x11 ? data : Number.parseInt(str, 10);
+          if (tag === 'application' && an === 'label' && str) label = str;
+        }
+        if (tag === 'application') break;
+      }
+      p += size;
+    }
+    if (!pkg) throw new Error("Couldn't read the package name; fill it in by hand");
+    return { pkg, vc, label };
+  }
+
+  function addMode(m) {
+    document.querySelectorAll('#add-form .tab').forEach(t => t.classList.toggle('on', t.dataset.mode === m));
+    document.querySelectorAll('#add-form [data-for]').forEach(d => d.classList.toggle('hidden', d.dataset.for !== m));
+    $('add-form').dataset.mode = m;
+  }
+
+  function uploadApk(file, pkg, vc, onPct) {
+    return new Promise(async (resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', `/api/launcher/catalog?pkg=${encodeURIComponent(pkg)}&vc=${encodeURIComponent(vc || 0)}`);
+      xhr.setRequestHeader('Authorization', `Bearer ${await token()}`);
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) onPct(Math.round(e.loaded * 100 / e.total)); };
+      xhr.onload = () => {
+        let b = {}; try { b = JSON.parse(xhr.responseText); } catch (_) {}
+        xhr.status >= 200 && xhr.status < 300 ? resolve(b.apk_url) : reject(new Error(b.error || `Upload failed (${xhr.status})`));
+      };
+      xhr.onerror = () => reject(new Error('Upload failed (network)'));
+      xhr.send(file);
+    });
+  }
+
+  $('cat-toggle').onclick = () => {
+    const box = $('cat-list');
+    const show = box.classList.contains('hidden');
+    box.classList.toggle('hidden', !show);
+    $('cat-toggle').textContent = show ? 'Hide apps' : 'Show apps';
+    if (show) loadCatalog();
+  };
+  $('add-toggle').onclick = () => { $('add-form').classList.toggle('hidden'); addMode($('add-form').dataset.mode || 'file'); };
+  document.querySelectorAll('#add-form .tab').forEach(t => t.onclick = () => addMode(t.dataset.mode));
+  $('apk-file').onchange = async () => {
+    const f = $('apk-file').files[0];
+    $('apk-info').textContent = '';
+    if (!f) return;
+    try {
+      const { pkg, vc, label } = await readApk(f);
+      $('app-pkg').value = pkg;
+      if (vc != null && !Number.isNaN(vc)) $('app-vc').value = vc;
+      if (label && !$('app-name').value) $('app-name').value = label;
+      $('apk-info').textContent = `${(f.size / 1e6).toFixed(1)} MB · ${pkg} · version ${vc ?? '?'}`;
+      if (!$('app-name').value) $('app-name').focus();
+    } catch (e) { $('apk-info').textContent = e.message; }
+  };
+  $('add-form').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const mode = $('add-form').dataset.mode || 'file';
+    const pkg = $('app-pkg').value.trim(), vc = $('app-vc').value.trim(), name = $('app-name').value.trim();
+    const bar = $('add-progress'), fill = bar.firstElementChild, msg = $('add-msg');
+    $('add-save').disabled = true;
+    try {
+      let url = $('apk-url').value.trim();
+      if (mode === 'file') {
+        const f = $('apk-file').files[0];
+        if (!f) throw new Error('Choose an APK file');
+        bar.classList.remove('hidden');
+        url = await uploadApk(f, pkg, vc, (n) => { fill.style.width = n + '%'; msg.textContent = `Uploading ${n}%`; });
+      }
+      msg.textContent = 'Saving…';
+      await api('/api/launcher/catalog', { name, package_name: pkg, version_code: vc, apk_url: url, description: $('app-desc').value.trim() });
+      msg.textContent = `${name} added. Switch it on for a phone under Manage apps.`;
+      $('add-form').reset(); $('apk-info').textContent = ''; bar.classList.add('hidden'); fill.style.width = '0';
+      if (!$('cat-list').classList.contains('hidden')) loadCatalog();
+    } catch (e) { msg.textContent = e.message; }
+    $('add-save').disabled = false;
+  };
 
   // ---- misc ---------------------------------------------------------------
   function filter() {

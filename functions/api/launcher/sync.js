@@ -9,9 +9,8 @@
  * NB blocked_set comes from the phone's Admin screen, which needs the online unlock code.
  */
 import { cleanDevice, db, json } from '../../_lib/launcher.js';
-import { APPS } from '../../_lib/app-catalog.js';
+import { launcherCatalog } from '../../_lib/launcher-catalog.js';
 
-const CATALOG = APPS.filter(a => a.package_name !== 'com.shalomkarr.appstore');
 const pkgList = v => Array.isArray(v) ? v.filter(p => typeof p === 'string' && /^[\w.]{2,200}$/.test(p)) : null;
 
 export async function onRequestPost({ request, env }) {
@@ -32,7 +31,7 @@ export async function onRequestPost({ request, env }) {
 
   const installed = Array.isArray(b.installed)
     ? b.installed.slice(0, 400).filter(x => x && typeof x.p === 'string')
-        .map(x => ({ p: x.p.slice(0, 200), n: String(x.n || '').slice(0, 80), s: !!x.s }))
+        .map(x => ({ p: x.p.slice(0, 200), n: String(x.n || '').slice(0, 80), s: !!x.s, m: !!x.m, a: !!x.a, u: !!x.u }))
     : [];
   // Uninstall requests stay until the phone no longer reports the app.
   const have = new Set(installed.map(x => x.p));
@@ -41,6 +40,8 @@ export async function onRequestPost({ request, env }) {
   if (b.details && typeof b.details === 'object') {
     for (const [k, v] of Object.entries(b.details).slice(0, 40)) details[String(k).slice(0, 40)] = String(v).slice(0, 120);
   }
+  // The phone's main menu, in order (shown on the dashboard).
+  if (Array.isArray(b.menu)) details['Main menu'] = b.menu.slice(0, 40).map(x => String(x).slice(0, 40)).join(' · ').slice(0, 600);
   const base = {
     device_id: device,
     model: String(b.model || '').slice(0, 60) || null,
@@ -58,6 +59,7 @@ export async function onRequestPost({ request, env }) {
   if (!up.ok) return json({ error: 'Could not save' }, 500);
 
   const want = new Set(Array.isArray(row?.apps) ? row.apps : []);
+  const CATALOG = await launcherCatalog(env);
   const apps = CATALOG.filter(a => want.has(a.package_name)).map(a => ({
     package_name: a.package_name, name: a.name, version_code: a.version_code, apk_url: a.apk_url,
   }));

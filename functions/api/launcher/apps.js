@@ -12,10 +12,8 @@
  * Apps come only from the server-side catalog (_lib/app-catalog.js).
  */
 import { adminEmail, cleanDevice, db, json } from '../../_lib/launcher.js';
-import { APPS } from '../../_lib/app-catalog.js';
+import { launcherCatalog } from '../../_lib/launcher-catalog.js';
 
-// The F30 store app is not for the launcher.
-const CATALOG = APPS.filter(a => a.package_name !== 'com.shalomkarr.appstore');
 
 async function row(env, device, cols) {
   const r = await db(env, `launcher_devices?select=${cols}&device_id=eq.${device}&limit=1`);
@@ -35,6 +33,7 @@ export async function onRequestGet({ request, env }) {
   if (url.searchParams.get('admin')) {
     if (!(await adminEmail(env, request))) return json({ error: 'Not authorized' }, 401);
     const r = await row(env, device, 'apps,blocked,installed,phone,uninstall,details');
+    const CATALOG = await launcherCatalog(env);
     return json({
       catalog: CATALOG.map(a => ({ package_name: a.package_name, name: a.name })),
       apps: Array.isArray(r.apps) ? r.apps : [],
@@ -53,6 +52,7 @@ export async function onRequestGet({ request, env }) {
     body: JSON.stringify({ device_id: device, model, last_seen: new Date().toISOString() }),
   });
   const want = new Set(await chosen(env, device));
+  const CATALOG = await launcherCatalog(env);
   const apps = CATALOG.filter(a => want.has(a.package_name)).map(a => ({
     package_name: a.package_name, name: a.name, version_code: a.version_code, apk_url: a.apk_url,
   }));
@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env }) {
   if (!device || (!Array.isArray(body?.apps) && !Array.isArray(body?.blocked) && !Array.isArray(body?.uninstall))) return json({ error: 'Bad request' }, 400);
   const patch = {};
   if (Array.isArray(body.apps)) {
-    const known = new Set(CATALOG.map(a => a.package_name));
+    const known = new Set((await launcherCatalog(env)).map(a => a.package_name));
     patch.apps = [...new Set(body.apps.filter(p => known.has(p)))];
   }
   if (Array.isArray(body.blocked)) {
