@@ -1,177 +1,39 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Blog · Shalom Karr</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- ─── SEO meta tags for the blog index ──────────────────────────── -->
-  <meta name="description"        content="Writing on code, life, and the web by Shalom Karr — full-stack developer building cool things on the internet.">
-  <link rel="canonical"           href="https://shalomkarr.com/blog/">
-  <meta property="og:type"        content="website">
-  <meta property="og:site_name"   content="Shalom Karr">
-  <meta property="og:title"       content="Blog · Shalom Karr">
-  <meta property="og:description" content="Writing on code, life, and the web by Shalom Karr — full-stack developer building cool things on the internet.">
-  <meta property="og:url"         content="https://shalomkarr.com/blog/">
-  <meta property="og:image"       content="https://shalomkarr.com/img/ShalomProfessional.jpg">
-  <meta name="twitter:card"       content="summary_large_image">
-  <meta name="twitter:title"      content="Blog · Shalom Karr">
-  <meta name="twitter:description" content="Writing on code, life, and the web by Shalom Karr.">
-  <meta name="twitter:image"      content="https://shalomkarr.com/img/ShalomProfessional.jpg">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "Shalom Karr — Blog",
-    "url": "https://shalomkarr.com/blog/",
-    "description": "Writing on code, life, and the web by Shalom Karr.",
-    "author": {
-      "@type": "Person",
-      "name": "Shalom Karr",
-      "url": "https://shalomkarr.com/"
-    }
-  }
-  </script>
-
-  <!-- URL Redirect Check -->
-  <script>
-    // Check if current hostname is netlify.app and redirect to the canonical domain
-    if (window.location.hostname === 'shalomkarr.netlify.app') {
-      window.location.replace(window.location.href.replace('shalomkarr.netlify.app', 'shalomkarr.com'));
-    }
-  </script>
-
-  <link rel="stylesheet" href="/blog-output.css">
-  <style>
-    ::selection { background-color: rgba(139, 92, 246, 0.3); color: inherit; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .dark ::-webkit-scrollbar-thumb { background: #475569; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    .dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
-    
-    /* Premium Glassmorphism */
-    .glass-panel { 
-      background: rgba(255, 255, 255, 0.6); 
-      backdrop-filter: blur(16px); 
-      -webkit-backdrop-filter: blur(16px); 
-      border-right: 1px solid rgba(255, 255, 255, 0.5); 
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
-    }
-    .dark .glass-panel { 
-      background: rgba(15, 23, 42, 0.7); 
-      border-right: 1px solid rgba(255, 255, 255, 0.08); 
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-    }
-    
-    .animation-delay-2000 { animation-delay: 2s; }
-    .animation-delay-4000 { animation-delay: 4s; }
-
-          /* Elegant Post Card Hover Effects */
-      .post-card {
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        z-index: 1;
-      }
-      .post-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.25);
-        border-color: rgba(99, 102, 241, 0.3);
-        background-color: rgba(255, 255, 255, 0.98) !important;
-      }
-      .dark .post-card:hover {
-        box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.25);
-        border-color: rgba(139, 92, 246, 0.4);
-        background-color: rgba(30, 41, 59, 0.98) !important;
-      }
-
-    /* Empty State SVG Pattern */
-    .pattern-dots {
-      background-image: radial-gradient(rgba(156, 163, 175, 0.4) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    /* Slide In Animation Utilities */
-    .slide-in-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .slide-in-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .is-visible { opacity: 1 !important; transform: translate(0,0) !important; }
-
-    /* Gradient Mesh Background */
-    .gradient-mesh {
-      background: 
-        radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
-        radial-gradient(at 80% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
-        radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.1) 0px, transparent 50%),
-        radial-gradient(at 80% 50%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.12) 0px, transparent 50%);
-      animation: meshShift 15s ease-in-out infinite alternate;
-    }
-    @keyframes meshShift {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(30deg); }
-    }
-
-    /* Keyboard-focused post card */
-    .post-card.kb-focus {
-      outline: 2px solid rgba(139, 92, 246, 0.8);
-      outline-offset: 4px;
-      box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.4) !important;
-    }
-
-    /* Floating keyboard hint */
-    #blog-hint {
-      position: fixed; bottom: 20px; left: 20px; z-index: 60;
-      display: none; align-items: center; gap: 10px;
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(17, 24, 39, 0.92); color: #cbd5e1;
-      font-family: ui-monospace, "Fira Code", monospace; font-size: 12px;
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-    }
-    #blog-hint kbd {
-      padding: 2px 6px; border-radius: 4px;
-      background: rgba(55, 65, 81, 0.8);
-      border: 1px solid rgba(75, 85, 99, 0.6);
-      font: inherit; color: #fff;
-    }
-    @media (min-width: 768px) { #blog-hint { display: inline-flex; } }
-
-    /* Mobile floating theme toggle */
-    #mobile-theme-toggle {
-      position: fixed; bottom: 20px; right: 20px; z-index: 60;
-      width: 44px; height: 44px; border-radius: 999px;
-      background: rgba(17, 24, 39, 0.92); color: #fff;
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      display: flex; align-items: center; justify-content: center;
-    }
-    @media (min-width: 1024px) { #mobile-theme-toggle { display: none; } }
-
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid #8b5cf6; outline-offset: 3px; border-radius: 4px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-      .gradient-mesh, .animate-blob { animation: none !important; }
-    }
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Shalom Karr">
+<title>Blog: Bots, Websites, AI and Security | Shalom Karr</title>
+<meta name="description" content="Guides and notes by Shalom Karr on GroupMe bots, websites, AI, security and Jewish tech, from a first web page to a security audit.">
+<link rel="canonical" href="https://shalomkarr.com/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shalom Karr">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Blog: Bots, Websites, AI and Security | Shalom Karr">
+<meta property="og:description" content="Guides and notes by Shalom Karr on GroupMe bots, websites, AI, security and Jewish tech, from a first web page to a security audit.">
+<meta property="og:url" content="https://shalomkarr.com/blog/">
+<meta property="og:image" content="https://shalomkarr.com/blog/g/share/blog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glossy drawings of a robot, a rocket, a lock and other things from Shalom Karr’s blog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog: Bots, Websites, AI and Security | Shalom Karr">
+<meta name="twitter:description" content="Guides and notes by Shalom Karr on GroupMe bots, websites, AI, security and Jewish tech, from a first web page to a security audit.">
+<meta name="twitter:image" content="https://shalomkarr.com/blog/g/share/blog.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://shalomkarr.com/blog/#blog", "name": "Shalom Karr’s blog", "url": "https://shalomkarr.com/blog/", "description": "Guides and notes by Shalom Karr on GroupMe bots, websites, AI, security and Jewish tech, from a first web page to a security audit.", "inLanguage": "en", "author": {"@id": "https://shalomkarr.com/#person"}, "publisher": {"@id": "https://shalomkarr.com/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shalomkarr.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://shalomkarr.com/blog/"}]}]}</script>
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+<script>if (location.hostname === 'shalomkarr.netlify.app') location.replace(location.href.replace('shalomkarr.netlify.app', 'shalomkarr.com'));</script>
+<script src="/blog/shared/look.js" data-page="index"></script>
+<noscript><link rel="stylesheet" href="/blog/g/g.css"></noscript>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 antialiased relative overflow-x-hidden">
-
-  <!-- Animated Background -->
+<body>
+<!-- The Professional look. It stays inert unless a visitor chooses it; blogLook.body() then shows it in place of everything after it. -->
+<template id="pro" data-class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 antialiased relative overflow-x-hidden">
+<a class="pro-skip" href="#main">Skip to the page</a>
+<!-- Animated Background -->
   <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none gradient-mesh">
     <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob dark:bg-purple-900 dark:opacity-20 dark:mix-blend-screen"></div>
     <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000 dark:bg-blue-900 dark:opacity-20 dark:mix-blend-screen"></div>
@@ -182,55 +44,69 @@
     
     <!-- Left Sidebar -->
     <aside class="glass-panel p-8 flex flex-col items-center lg:items-start text-center lg:text-left lg:sticky lg:top-0 h-auto lg:h-screen lg:overflow-y-auto">
-      <img src="https://shalomkarr.com/img/ShalomProfessional.jpg" alt="Avatar" class="w-24 h-24 rounded-full object-cover shadow-lg border-2 border-white dark:border-gray-800 mb-6 slide-in-left site-avatar hover:scale-110 transition-transform duration-500 cursor-pointer">
+      <img src="/img/opt/avatar-160.webp" alt="Shalom Karr" width="160" height="160" class="w-24 h-24 rounded-full object-cover shadow-lg border-2 border-white dark:border-gray-800 mb-6 slide-in-left site-avatar hover:scale-110 transition-transform duration-500 cursor-pointer">
       <h1 class="text-xl font-extrabold tracking-tight mb-2 slide-in-left site-name" style="transition-delay: 100ms;">Shalom Karr</h1>
 
-      <nav class="flex flex-col gap-4 w-full mb-8 mt-6 slide-in-left" style="transition-delay: 200ms;">        <a href="/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+      <nav aria-label="Main" class="pro-nav flex flex-col gap-4 w-full mb-8 mt-6 slide-in-left" style="transition-delay: 200ms;">
+        <a href="/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11l9-8 9 8M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg>
           </span>
-          Profile
+          Home
         </a>
-        <a href="/blog/index.html" class="group flex items-center font-semibold text-blue-600 dark:text-blue-400">
+        <a href="/services/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.4-6.4l-2.1 2.1M7.7 16.3l-2.1 2.1m12.8 0l-2.1-2.1M7.7 7.7L5.6 5.6M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </span>
+          Services
+        </a>
+        <a href="/work/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7H4a1 1 0 00-1 1v11a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+          </span>
+          Work
+        </a>
+        <a href="/blog/" aria-current="page" class="group flex items-center font-semibold text-blue-600 dark:text-blue-400">
           <span class="bg-blue-100 dark:bg-blue-900/50 p-2 rounded-lg mr-3 group-hover:bg-blue-200 dark:group-hover:bg-blue-800 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
           </span>
           Blog
         </a>
         <a href="/blog/about/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </span>
           About
         </a>
         <a href="/blog/contact/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
           </span>
           Contact
         </a>
       </nav>
       
-      <button id="theme-toggle" class="mt-auto w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all slide-in-left hover:scale-105" style="transition-delay: 300ms;">        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-        Theme
-      </button>
+      <div class="pro-tools mt-auto w-full">
+        <div class="look"><button type="button" data-look-button aria-expanded="false" class="w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.7-2-.5-1.7.3-3 2-3h1.8c1.9 0 3-1.2 3-3.2 0-5-3.8-8.8-8.5-8.8z"/><path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg>Look</button></div>
+        <button type="button" data-theme-button class="w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>Theme</button>
+      </div>
     </aside>
 
     <!-- Mobile Search & Filter Bar -->
     <div class="lg:hidden px-4 py-3 sticky top-0 z-30 bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800">
       <div class="flex gap-2">
-        <input type="text" id="mobile-search" placeholder="Search..." 
+        <input type="text" id="mobile-search" aria-label="Search posts" placeholder="Search..." 
                class="flex-1 text-sm border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 outline-none">
-        <button id="mobile-filter-toggle" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-sm font-bold">
+        <button type="button" id="mobile-filter-toggle" aria-expanded="false" aria-controls="mobile-filters-panel" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-sm font-bold">
           Filters
         </button>
       </div>
       <div id="mobile-filters-panel" class="hidden mt-3 space-y-3">
-        <select id="mobile-sort-filter" class="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 bg-white/50 dark:bg-gray-800/50">
+        <select id="mobile-sort-filter" aria-label="Sort by" class="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 bg-white/50 dark:bg-gray-800/50">
           <option value="recent">Most Recent</option>
           <option value="liked">Most Liked</option>
         </select>
-        <select id="mobile-date-filter" class="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 bg-white/50 dark:bg-gray-800/50">
+        <select id="mobile-date-filter" aria-label="Month" class="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 bg-white/50 dark:bg-gray-800/50">
           <option value="">All Time</option>
         </select>
         <div id="mobile-tag-cloud" class="flex flex-wrap gap-2"></div>
@@ -238,7 +114,7 @@
     </div>
 
     <!-- Main Content -->
-    <main class="p-8 lg:p-14 relative z-10">
+    <main id="main" class="p-8 lg:p-14 relative z-10">
       <header id="blog-header" class="mb-10 reveal">
         <h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Writing</h1>
         <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium">Thoughts, tutorials, and deep dives.</p>
@@ -268,14 +144,14 @@
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
             <svg class="h-4 w-4 group-focus-within:text-purple-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
           </div>
-          <input type="text" id="search-input" placeholder="Search articles..." class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-10 pr-4 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all group-hover:bg-white dark:group-hover:bg-gray-800">
+          <input type="text" id="search-input" aria-label="Search posts" placeholder="Search articles..." class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-10 pr-4 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all group-hover:bg-white dark:group-hover:bg-gray-800">
         </div>
       </div>
 
       <div class="mb-8 slide-in-right" style="transition-delay: 100ms;">
         <h3 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-400">Sort By</h3>
         <div class="relative">
-          <select id="sort-filter" class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-4 pr-10 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all cursor-pointer appearance-none group-hover:bg-white dark:group-hover:bg-gray-800">
+          <select id="sort-filter" aria-label="Sort by" class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-4 pr-10 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all cursor-pointer appearance-none group-hover:bg-white dark:group-hover:bg-gray-800">
             <option value="recent">Most Recent</option>
             <option value="liked">Most Liked</option>
           </select>
@@ -288,7 +164,7 @@
       <div class="mb-8 slide-in-right" style="transition-delay: 150ms;">
         <h3 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-400">Archives</h3>
         <div class="relative">
-          <select id="date-filter" class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-4 pr-10 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all cursor-pointer appearance-none group-hover:bg-white dark:group-hover:bg-gray-800">
+          <select id="date-filter" aria-label="Month" class="w-full border border-gray-200 dark:border-gray-700 rounded-xl pl-4 pr-10 py-2.5 bg-white/50 dark:bg-gray-800/50 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm transition-all cursor-pointer appearance-none group-hover:bg-white dark:group-hover:bg-gray-800">
             <option value="">All Time</option>
             <!-- Options dynamically injected here -->
           </select>
@@ -304,415 +180,103 @@
           <!-- Tags dynamically injected here -->
         </div>
       </div>    </aside>  </div>
-
-
-  
-  <script type="module">import { supabase } from "/supabase-client.js"; window.supabaseClient = supabase;</script><script src="/blog/js/app.js"></script>
-  <script>
-    let allPosts = [];
-    let likeCountsByPost = {};
-    let viewCountsByPost = {};
-    let currentSort = 'recent';
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const container = document.getElementById('posts-container');
-      const searchInput = document.getElementById('search-input');
-      const mobileSearchInput = document.getElementById('mobile-search');
-      const tagCloudContainer = document.getElementById('tag-cloud');
-      const mobileTagCloud = document.getElementById('mobile-tag-cloud');
-      const headerBlock = document.getElementById('blog-header');
-      const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
-      const mobileFiltersPanel = document.getElementById('mobile-filters-panel');
-      const sortFilter = document.getElementById('sort-filter');
-      const mobileSortFilter = document.getElementById('mobile-sort-filter');
-
-      // Mobile filter toggle
-      if (mobileFilterToggle && mobileFiltersPanel) {
-        mobileFilterToggle.addEventListener('click', () => {
-          mobileFiltersPanel.classList.toggle('hidden');
-        });
-      }
-
-      if (!window.supabaseClient) {
-          container.innerHTML = '<div class="p-6 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl border border-red-200 dark:border-red-800"><b>Supabase Configuration Error:</b> The environment variables SUPABASE_URL and SUPABASE_ANON_KEY are missing. Please set them in your Cloudflare Pages dashboard and trigger a new build.</div>';
-          return;
-      }
-
-      try {
-        const { data: posts, error } = await window.supabaseClient
-          .from('posts')
-          .select('*')
-          .eq('is_published', true)
-          .order('created_at', { ascending: false });
-
-        if (error) throw error;
-        allPosts = posts || [];
-
-        // Fetch like counts for all posts
-        if (allPosts.length > 0) {
-          const postIds = allPosts.map(p => p.id);
-          const { data: likeCounts } = await window.supabaseClient
-            .from('post_likes')
-            .select('post_id')
-            .in('post_id', postIds);
-          if (likeCounts) {
-            likeCounts.forEach(row => {
-              likeCountsByPost[row.post_id] = (likeCountsByPost[row.post_id] || 0) + 1;
-            });
-          }
-
-          // Fetch view counts from blog_post_analytics view
-          const { data: analytics } = await window.supabaseClient
-            .from('blog_post_analytics')
-            .select('id, total_views')
-            .in('id', postIds);
-          if (analytics) {
-            analytics.forEach(row => {
-              viewCountsByPost[row.id] = row.total_views || 0;
-            });
-          }
-        }
-
-        // Build Tag Cloud
-        const tagCounts = {};
-        allPosts.forEach(p => {
-            if(p.tags) p.tags.forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
-        });
-
-        const sortedTags = Object.keys(tagCounts).sort((a,b) => tagCounts[b] - tagCounts[a]);
-        const tagCloudHtml = sortedTags.map(t => 
-            `<a href="?tag=${encodeURIComponent(t)}" class="text-xs font-semibold bg-gray-200 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full hover:bg-purple-500 hover:border-purple-400 hover:text-white dark:hover:bg-purple-500 dark:hover:border-purple-400 dark:hover:text-white transition-all transform hover:scale-105 inline-flex items-center gap-2">${t} <span class="opacity-50 text-[10px]">${tagCounts[t]}</span></a>`
-        ).join('');
-
-        if(tagCloudContainer) tagCloudContainer.innerHTML = tagCloudHtml;
-        if(mobileTagCloud) mobileTagCloud.innerHTML = tagCloudHtml;
-
-        // Build Date Archives
-        const dateFilter = document.getElementById('date-filter');
-        const mobileDateFilter = document.getElementById('mobile-date-filter');
-        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        const uniqueMonths = new Set();
-        allPosts.forEach(p => {
-            const d = new Date(p.created_at);
-            uniqueMonths.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
-        });
-
-        const sortedMonths = Array.from(uniqueMonths).sort().reverse();
-
-        const populateDateFilter = (filterEl) => {
-          if (!filterEl) return;
-          sortedMonths.forEach(m => {
-            const [year, month] = m.split('-');
-            const option = document.createElement('option');
-            option.value = m;
-            option.textContent = `${monthNames[parseInt(month)-1]} ${year}`;
-            filterEl.appendChild(option);
-          });
-          const activeDate = new URLSearchParams(window.location.search).get('date');
-          if (activeDate) filterEl.value = activeDate;
-          filterEl.addEventListener('change', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (filterEl.value) {
-              urlParams.set('date', filterEl.value);
-            } else {
-              urlParams.delete('date');
-            }
-            // Sync the other date filter
-            if (filterEl === dateFilter && mobileDateFilter) mobileDateFilter.value = filterEl.value;
-            if (filterEl === mobileDateFilter && dateFilter) dateFilter.value = filterEl.value;
-            window.history.replaceState({}, '', `${window.location.pathname}?${urlParams}`);
-            applyFilters();
-          });
-        };
-
-        populateDateFilter(dateFilter);
-        populateDateFilter(mobileDateFilter);
-
-        // Sort filter event listeners
-        if (sortFilter) {
-          const urlParams = new URLSearchParams(window.location.search);
-          const sortParam = urlParams.get('sort');
-          if (sortParam && (sortParam === 'recent' || sortParam === 'liked')) {
-            sortFilter.value = sortParam;
-            currentSort = sortParam;
-          }
-          sortFilter.addEventListener('change', () => {
-            currentSort = sortFilter.value;
-            const urlParams = new URLSearchParams(window.location.search);
-            if (currentSort && currentSort !== 'recent') {
-              urlParams.set('sort', currentSort);
-            } else {
-              urlParams.delete('sort');
-            }
-            // Sync the mobile sort filter
-            if (mobileSortFilter) mobileSortFilter.value = currentSort;
-            window.history.replaceState({}, '', `${window.location.pathname}?${urlParams}`);
-            applyFilters();
-          });
-        }
-
-        if (mobileSortFilter) {
-          const urlParams = new URLSearchParams(window.location.search);
-          const sortParam = urlParams.get('sort');
-          if (sortParam && (sortParam === 'recent' || sortParam === 'liked')) {
-            mobileSortFilter.value = sortParam;
-            currentSort = sortParam;
-          }
-          mobileSortFilter.addEventListener('change', () => {
-            currentSort = mobileSortFilter.value;
-            const urlParams = new URLSearchParams(window.location.search);
-            if (currentSort && currentSort !== 'recent') {
-              urlParams.set('sort', currentSort);
-            } else {
-              urlParams.delete('sort');
-            }
-            // Sync the desktop sort filter
-            if (sortFilter) sortFilter.value = currentSort;
-            window.history.replaceState({}, '', `${window.location.pathname}?${urlParams}`);
-            applyFilters();
-          });
-        }
-
-        // Apply filters based on search input and URL query params
-        function applyFilters() {
-           const urlParams = new URLSearchParams(window.location.search);
-           const activeTag = urlParams.get('tag');
-           const activeDate = urlParams.get('date');
-           const desktopQuery = searchInput ? searchInput.value.toLowerCase() : '';
-           const mobileQuery = mobileSearchInput ? mobileSearchInput.value.toLowerCase() : '';
-           const query = desktopQuery || mobileQuery;
-
-           let filtered = allPosts;
-
-           if (activeTag) {
-               filtered = filtered.filter(p => p.tags && p.tags.includes(activeTag));
-               if(headerBlock) {
-                 headerBlock.innerHTML = `
-                   <h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">#${activeTag}</h1>
-                   <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium">Showing articles tagged with "${activeTag}". <a href="/blog/" class="text-purple-500 hover:underline ml-2 font-bold">Clear filter &times;</a></p>
-                 `;
-               }
-           } else if (headerBlock) {
-               headerBlock.innerHTML = `
-                 <h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Writing</h1>
-                 <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium">Thoughts, tutorials, and deep dives.</p>
-               `;
-           }
-
-           if (activeDate) {
-               filtered = filtered.filter(p => p.created_at.startsWith(activeDate));
-           }
-
-           if (query) {
-               filtered = filtered.filter(p =>
-                   p.title.toLowerCase().includes(query) ||
-                   (p.excerpt && p.excerpt.toLowerCase().includes(query)) ||
-                   (p.content_md && p.content_md.toLowerCase().includes(query))
-               );
-           }
-
-           // Apply sorting
-           if (currentSort === 'liked') {
-               filtered.sort((a, b) => {
-                   const aLikes = likeCountsByPost[a.id] || 0;
-                   const bLikes = likeCountsByPost[b.id] || 0;
-                   return bLikes - aLikes;
-               });
-           } else {
-               // Sort by most recent (created_at desc)
-               filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-           }
-
-           renderPosts(filtered);
-        }
-
-        function renderPosts(filteredPosts) {
-          if (filteredPosts.length === 0) {
-            container.innerHTML = `
-              <div class="reveal animate-fade-in-up mt-12 mb-16 relative w-full rounded-3xl overflow-hidden bg-white/40 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-800/60 shadow-xl backdrop-blur-md flex flex-col items-center justify-center p-12 text-center group">
-                <div class="absolute inset-0 pattern-dots opacity-20 pointer-events-none"></div>
-                <h2 class="text-3xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white z-10">Nothing found!</h2>
-                <p class="text-gray-500 dark:text-gray-400 max-w-sm mb-8 z-10 font-medium">We couldn't find any articles matching your search criteria.</p>
-                <a href="/blog/" class="z-10 relative inline-flex items-center justify-center px-6 py-3 font-bold text-white transition-all duration-200 bg-purple-600 rounded-xl hover:bg-purple-500 hover:-translate-y-1 hover:shadow-lg">
-                  Clear Filters
-                </a>
-              </div>
-            `;
-            return;
-          }
-
-          container.innerHTML = filteredPosts.map(post => {
-            const tagsHtml = post.tags && post.tags.length > 0 
-              ? post.tags.map(t => `<a href="?tag=${encodeURIComponent(t)}" class="bg-blue-50 text-blue-600 border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/50 text-xs font-semibold px-2 py-0.5 rounded-full hover:bg-purple-100 hover:text-purple-600 hover:border-purple-300 dark:hover:bg-purple-900/50 dark:hover:text-purple-300 dark:hover:border-purple-700 transition-colors z-20 relative cursor-pointer">${t}</a>`).join(' ')
-              : '';
-
-            const wordCount = (post.content_md || '').split(/\s+/).length;
-            const readingTime = Math.max(1, Math.ceil(wordCount / 200));
-            const likeCount = likeCountsByPost[post.id] || 0;
-            const viewCount = viewCountsByPost[post.id] || 0;
-
-            return `
-            <article class="post-card reveal bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700/80 rounded-2xl p-6 relative overflow-hidden group">
-              <a href="/blog/post/${post.slug}" class="absolute inset-0 z-10"></a>
+<div id="blog-hint"><kbd>/</kbd> search &nbsp; <kbd>j</kbd>/<kbd>k</kbd> navigate &nbsp; <kbd>?</kbd> help</div>
+<button type="button" id="mobile-theme-toggle" data-mobile-theme aria-label="Toggle theme"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg></button>
+<dialog id="blog-help" aria-labelledby="blog-help-h"><h3 id="blog-help-h">Blog shortcuts</h3><table><tr><td>Focus search</td><td><kbd>/</kbd></td></tr><tr><td>Next / prev post</td><td><kbd>j</kbd> <kbd>k</kbd></td></tr><tr><td>Open focused post</td><td><kbd>↵</kbd></td></tr><tr><td>Go home</td><td><kbd>g</kbd> <kbd>h</kbd></td></tr><tr><td>Go to contact</td><td><kbd>g</kbd> <kbd>c</kbd></td></tr><tr><td>Scroll top</td><td><kbd>g</kbd> <kbd>g</kbd></td></tr><tr><td>Close</td><td><kbd>esc</kbd></td></tr></table><button type="button">Close</button></dialog>
+<template id="pro-card"><article class="post-card reveal bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700/80 rounded-2xl p-6 relative overflow-hidden group">
+              <a data-open href="#" class="absolute inset-0 z-10"></a>
 
               <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400 font-medium mb-3">
-                <time datetime="${post.created_at}">${new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+                <time data-s="date"></time>
                 <span class="flex items-center gap-1">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                   </svg>
-                  ${readingTime} min read
+                  <span data-s="minutes"></span>
                 </span>
                 <span class="flex items-center gap-1 text-blue-500">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                   </svg>
-                  ${viewCount}
+                  <span data-s="views"></span><span class="pro-sr">views</span>
                 </span>
                 <span class="flex items-center gap-1 text-pink-500">
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                   </svg>
-                  ${likeCount}
+                  <span data-s="likes"></span><span class="pro-sr">likes</span>
                 </span>
-                ${tagsHtml ? `<div class="flex gap-1.5 z-20 relative">${tagsHtml}</div>` : ''}
+                <div class="flex flex-wrap gap-1.5 z-20 relative" data-s="tags"></div>
               </div>
 
               <h2 class="text-2xl font-bold tracking-tight mb-3 text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                ${post.title}
+                <span data-s="title"></span>
               </h2>
 
               <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4 line-clamp-2">
-                ${post.excerpt || "Click to read the full article..."}
+                <span data-s="excerpt"></span>
               </p>
 
               <div class="inline-flex items-center text-sm font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
                 Read article <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
               </div>
-            </article>
-          `}).join('');
+            </article></template>
+<template id="pro-card-tag"><a href="#" class="bg-blue-50 text-blue-600 border border-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/50 text-xs font-semibold px-2 py-0.5 rounded-full hover:bg-purple-100 hover:text-purple-600 hover:border-purple-300 dark:hover:bg-purple-900/50 dark:hover:text-purple-300 dark:hover:border-purple-700 transition-colors z-20 relative cursor-pointer"><span data-s="name"></span></a></template>
+<template id="pro-tag"><a href="#" class="text-xs font-semibold bg-gray-200 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full hover:bg-purple-500 hover:border-purple-400 hover:text-white dark:hover:bg-purple-500 dark:hover:border-purple-400 dark:hover:text-white transition-all transform hover:scale-105 inline-flex items-center gap-2"><span data-s="name"></span> <span class="opacity-50 text-[10px]" data-s="count"></span></a></template>
+<template id="pro-empty"><div class="reveal animate-fade-in-up mt-12 mb-16 relative w-full rounded-3xl overflow-hidden bg-white/40 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-800/60 shadow-xl backdrop-blur-md flex flex-col items-center justify-center p-12 text-center group">
+                <div class="absolute inset-0 pattern-dots opacity-20 pointer-events-none"></div>
+                <h2 class="text-3xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white z-10">Nothing found!</h2>
+                <p class="text-gray-500 dark:text-gray-400 max-w-sm mb-8 z-10 font-medium">We couldn’t find any articles matching your search criteria.</p>
+                <a href="/blog/" class="z-10 relative inline-flex items-center justify-center px-6 py-3 font-bold text-white transition-all duration-200 bg-purple-600 rounded-xl hover:bg-purple-500 hover:-translate-y-1 hover:shadow-lg">
+                  Clear Filters
+                </a>
+              </div></template>
+<template id="pro-writing"><div><h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Writing</h1>
+        <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium">Thoughts, tutorials, and deep dives.</p></div></template>
+<template id="pro-tagged"><div><h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500"><span data-s="tag"></span></h1>
+                   <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium">Showing articles tagged with “<span data-s="name"></span>”. <a href="/blog/" class="text-purple-500 hover:underline ml-2 font-bold">Clear filter &times;</a></p></div></template>
+<template id="pro-failed"><div class="p-6 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl border border-red-200 dark:border-red-800" role="alert">The posts didn’t load. Check your connection, then reload the page.</div></template>
+</template>
+<script>blogLook.body()</script>
+<a class="skip" href="#main">Skip to the posts</a>
+<header class="top">
+<a class="plate" href="/" aria-label="Shalom Karr, home"><img src="/img/opt/avatar-160.webp" width="44" height="44" alt=""><span>Shalom Karr</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/" aria-current="page">Blog</a><a href="/blog/about/">About</a><a href="/blog/contact/">Contact</a><button type="button" class="pill" data-theme-button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></svg><span>Dark</span></button></nav>
+<div class="look"><button type="button" class="pill" data-look-button aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.7-2-.5-1.7.3-3 2-3h1.8c1.9 0 3-1.2 3-3.2 0-5-3.8-8.8-8.5-8.8z"/><path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg><span>Look</span></button></div>
+<button type="button" class="pill" data-theme-button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></svg><span>Dark</span></button>
+<button type="button" class="pill menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</header>
+<main id="main">
+<section class="bento" data-bento aria-label="Start here">
+<div class="intro"><h1>I build things, then write down how.</h1><p><span data-total>Posts</span> on bots, websites, AI and security, from Cleveland.</p>
+<form class="quick" data-quick role="search"><label><span class="vh">Search the blog</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" name="quick" placeholder="Search the blog" autocomplete="off"></label><button class="btn">Search</button></form></div>
+<a class="feat" data-feat data-live href="#all"><span class="wait"></span></a>
+<section class="tile game" aria-labelledby="game-h"><h2 id="game-h">Try to beat it</h2><div data-game></div><p><a data-game-link href="/blog/post/building-classic-games-vanilla-js">How I built it</a></p></section>
+<section class="tile ask" aria-labelledby="ask-h"><h2 id="ask-h">What are you here for?</h2><div data-ask role="group" aria-labelledby="ask-h"></div></section>
+<a class="ship" data-ship data-live href="https://github.com/Shalom-Karr" target="_blank" rel="noopener"><span class="t"><small>Last shipped on GitHub</small><strong>Looking…</strong><span></span></span></a>
+<section class="lucky" aria-label="A post picked for you"><a data-lucky data-live href="#all"></a><button type="button" class="pill" data-roll><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="2.600"/></svg>Pick another</button></section>
+</section>
 
-          if (window.initScrollAnimations) window.initScrollAnimations();
-        }
+<section class="paths" id="collections" aria-labelledby="paths-h"><h2 id="paths-h">Pick a subject and follow it down</h2>
+<div class="tabs" data-tabs role="tablist" aria-label="Subjects"></div>
+<div class="path" data-path role="tabpanel" tabindex="-1"></div></section>
 
-        if (searchInput) {
-            searchInput.addEventListener('input', applyFilters);
-        }
-        if (mobileSearchInput) {
-            mobileSearchInput.addEventListener('input', applyFilters);
-        }
-
-        applyFilters();
-
-        // ===== Developer-friendly keyboard navigation =====
-        let kbIndex = -1;
-        const cards = () => Array.from(container.querySelectorAll('.post-card'));
-
-        const focusCard = (i) => {
-          const list = cards();
-          if (!list.length) return;
-          kbIndex = Math.max(0, Math.min(list.length - 1, i));
-          list.forEach(c => c.classList.remove('kb-focus'));
-          const el = list[kbIndex];
-          el.classList.add('kb-focus');
-          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        };
-
-        // Reset keyboard focus when filters re-render the grid
-        const observer = new MutationObserver(() => { kbIndex = -1; });
-        observer.observe(container, { childList: true });
-
-        let chord = '';
-        let chordTimer = null;
-        const armChord = () => { clearTimeout(chordTimer); chordTimer = setTimeout(() => chord = '', 1200); };
-
-        document.addEventListener('keydown', (e) => {
-          const tag = (e.target && e.target.tagName) || '';
-          const editable = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable);
-
-          // `/` focuses search even when not editable
-          if (e.key === '/' && !e.metaKey && !e.ctrlKey && !editable) {
-            e.preventDefault();
-            (searchInput || mobileSearchInput)?.focus();
-            return;
-          }
-          if (e.key === 'Escape' && editable) {
-            e.target.blur();
-            return;
-          }
-          if (editable) return;
-
-          // `?` opens a mini shortcuts popup (alert fallback)
-          if (e.key === '?' || (e.shiftKey && e.key === '/')) {
-            e.preventDefault();
-            showBlogHelp();
-            return;
-          }
-
-          // j / k post navigation
-          if (e.key === 'j') { e.preventDefault(); focusCard(kbIndex + 1); return; }
-          if (e.key === 'k') { e.preventDefault(); focusCard(kbIndex - 1); return; }
-          if (e.key === 'Enter' && kbIndex >= 0) {
-            const list = cards();
-            const link = list[kbIndex]?.querySelector('a');
-            if (link) { e.preventDefault(); link.click(); }
-            return;
-          }
-          if (e.key === 'g' && !chord) { chord = 'g'; armChord(); return; }
-          if (chord === 'g') {
-            if (e.key === 'h') { e.preventDefault(); location.href = '/'; }
-            else if (e.key === 'c') { e.preventDefault(); location.href = '/blog/contact/'; }
-            else if (e.key === 'a') { e.preventDefault(); location.href = '/blog/about/'; }
-            else if (e.key === 'g') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-            chord = '';
-          }
-        });
-
-        function showBlogHelp() {
-          if (document.getElementById('blog-help-modal')) return;
-          const m = document.createElement('div');
-          m.id = 'blog-help-modal';
-          m.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(3,7,18,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px';
-          m.innerHTML = `
-            <div style="background:#111827;border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:28px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6);color:#e5e7eb;font-family:ui-monospace,monospace">
-              <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:18px">Blog shortcuts</h3>
-              <table style="width:100%;font-size:13px;line-height:2">
-                <tr><td>Focus search</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">/</kbd></td></tr>
-                <tr><td>Next / prev post</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">j</kbd> <kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">k</kbd></td></tr>
-                <tr><td>Open focused post</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">↵</kbd></td></tr>
-                <tr><td>Go home</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">g</kbd> <kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">h</kbd></td></tr>
-                <tr><td>Go to contact</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">g</kbd> <kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">c</kbd></td></tr>
-                <tr><td>Scroll top</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">g</kbd> <kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">g</kbd></td></tr>
-                <tr><td>Close</td><td style="text-align:right"><kbd style="padding:2px 8px;background:#1f2937;border:1px solid #374151;border-radius:4px">esc</kbd></td></tr>
-              </table>
-            </div>`;
-          m.addEventListener('click', () => m.remove());
-          document.addEventListener('keydown', function once(ev) {
-            if (ev.key === 'Escape') { m.remove(); document.removeEventListener('keydown', once); }
-          });
-          document.body.appendChild(m);
-        }
-
-        // Floating hint + mobile theme toggle
-        const hint = document.createElement('div');
-        hint.id = 'blog-hint';
-        hint.innerHTML = '<kbd>/</kbd> search &nbsp; <kbd>j</kbd>/<kbd>k</kbd> navigate &nbsp; <kbd>?</kbd> help';
-        document.body.appendChild(hint);
-
-        const mobTheme = document.createElement('button');
-        mobTheme.id = 'mobile-theme-toggle';
-        mobTheme.setAttribute('aria-label', 'Toggle theme');
-        mobTheme.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>';
-        mobTheme.addEventListener('click', () => document.getElementById('theme-toggle')?.click());
-        document.body.appendChild(mobTheme);
-
-      } catch (err) {
-        console.error('Error fetching posts:', err);
-        container.innerHTML = '<div class="p-6 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl border border-red-200 dark:border-red-800">Failed to load posts. Have you configured Supabase?</div>';
-      }
-    });
-  </script>
+<section class="all" id="all" aria-labelledby="all-h"><div class="allhead"><h2 id="all-h">Every post</h2><p data-status role="status"></p></div>
+<form class="find" data-filters role="search">
+<label class="q"><span class="vh">Search posts</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="search" name="q" placeholder="Search posts" autocomplete="off"></label>
+<label><span class="vh">Topic</span><select name="tag"><option value="">Every topic</option></select></label>
+<label><span class="vh">Subject</span><select name="set"><option value="">Every subject</option></select></label>
+<label><span class="vh">Month</span><select name="date"><option value="">Any month</option></select></label>
+<label><span class="vh">Order</span><select name="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="liked">Most liked</option><option value="short">Shortest first</option></select></label>
+<button type="button" class="pill" data-clear hidden>Clear</button>
+</form>
+<div class="wall" data-list><p class="wait">Loading the posts…</p><noscript><p class="note">The list of posts needs JavaScript. Each post opens without it, and the <a href="/sitemap.xml">sitemap</a> links to all of them.</p></noscript></div></section>
+</main>
+<footer class="foot">
+<div class="hello"><h2>Got a question about something I wrote?</h2><p>Write to me. I like hearing from people.</p><p><a class="btn" href="/blog/contact/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg>Say hi</a></p></div>
+<div class="shelf" data-shelf aria-hidden="true"></div>
+<nav aria-label="More"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">All posts</a><a href="/blog/about/">About</a><a href="/blog/contact/">Contact</a><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">GitHub</a><button type="button" data-keys><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>Keyboard shortcuts</button></nav>
+</footer>
 </body>
 </html>
-

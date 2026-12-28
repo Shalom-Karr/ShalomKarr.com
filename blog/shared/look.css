@@ -1,0 +1,6 @@
+/* The Look menu, the same in every look. --look-* let a look set its own colours. */
+.look{position:relative;display:inline-block}html:not([data-look]) .look{display:none}
+.look svg{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.look-list{position:absolute;z-index:80;top:calc(100% + 8px);left:0;min-width:210px;margin:0;padding:8px;list-style:none;border-radius:18px;background:var(--look-bg,#fff);color:var(--look-ink,#17133b);box-shadow:0 0 0 1px var(--look-line,#00000014),0 18px 50px #0b082455;text-align:left}.look-list.end{left:auto;right:0}
+.look-list button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 14px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-size:1.05rem;font-weight:600;text-align:left;cursor:pointer}.look-list button:hover{background:var(--look-hover,#ecebfa)}.look-list [aria-pressed=true]{background:var(--look-on,#17133b);color:var(--look-on-ink,#fff)}.look-list button:focus-visible{outline:3px solid var(--look-ring,#7a5cff);outline-offset:2px}
+.dark{--look-bg:#262055;--look-ink:#f3f1ff;--look-hover:#3a3378;--look-on:#fff;--look-on-ink:#17133b;--look-line:#ffffff26;--look-ring:#c4b5fd}

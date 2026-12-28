@@ -1,0 +1,29 @@
+/* The Professional look: small repairs on top of the blog's own styles (blog-output.css and this page's file). */
+.pro-skip{position:absolute;left:-999px;z-index:200;padding:10px 18px;border-radius:0 0 8px;background:#111827;color:#fff}.pro-skip:focus{left:0;top:0}
+.pro-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+/* The menu grew from four links to six: two columns on phones and tablets, where it sits above the page. */
+.pro-tools{display:grid;gap:12px}.pro-tools button{min-height:44px;cursor:pointer}.pro-tools .look{width:100%}.pro-nav a{min-height:44px}.pro-back{min-height:44px;margin-top:4px}
+@media(max-width:1023px){.pro-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:12px 0 18px;max-width:420px}.pro-tools{grid-template-columns:1fr 1fr;max-width:420px}}
+/* The list opens upwards, so the side bar never cuts it off. */
+.look-list{top:auto;bottom:calc(100% + 8px);width:100%;font-family:Inter,ui-sans-serif,system-ui,sans-serif;--look-ink:#111827;--look-on:#7c3aed;--look-hover:#f3f4f6;--look-ring:#8b5cf6;border-radius:14px}
+.dark .look-list{--look-bg:#1f2937;--look-ink:#f3f4f6;--look-hover:#374151;--look-on:#7c3aed;--look-on-ink:#fff}@media(max-width:1023px){.look-list{width:auto}}
+/* Things that used to wait for a script before they showed now move in by themselves. */
+.slide-in-left,.slide-in-right{opacity:1;transform:none;animation:pro-left .8s cubic-bezier(.34,1.56,.64,1) backwards}.slide-in-right{animation-name:pro-right}.reveal{animation:pro-up .8s ease-out backwards}
+@keyframes pro-left{from{opacity:0;transform:translateX(-60px)}}@keyframes pro-right{from{opacity:0;transform:translateX(60px)}}@keyframes pro-up{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.slide-in-left,.slide-in-right,.reveal{animation:none}}
+/* The line beside the right column came out black. */
+aside.border-l{border-left-color:rgba(148,163,184,.25)}
+/* The shortcuts hint used to lie on top of the Theme button. */
+@media(min-width:1024px){#blog-hint{left:300px}}
+/* Readable contrast for the small grey, blue and pink text. */
+html:not(.dark) .text-gray-400,html:not(.dark) .text-gray-500{color:#4b5563}html:not(.dark) .text-blue-500,html:not(.dark) .prose-blue a{color:#1d4ed8}html:not(.dark) .text-pink-500{color:#be185d}html:not(.dark) .text-purple-500{color:#7e22ce}html:not(.dark) .text-green-600{color:#15803d}html:not(.dark) .text-red-500{color:#b91c1c}
+.dark .text-gray-500,.dark .text-gray-400{color:#b3bccb}.dark .text-blue-500{color:#60a5fa}.dark .text-pink-500{color:#f472b6}.opacity-50{opacity:.85}
+html:not(.dark) ::placeholder{color:#5b6472;opacity:1}html:not(.dark) .prose :not(pre)>code{color:#b91c1c!important}.toc-link.now{color:#1d4ed8;text-decoration:underline;text-underline-offset:.2em}.dark .toc-link.now{color:#60a5fa}
+#post-container,.post-card{overflow-wrap:anywhere}.discord-code-wrapper pre{overflow-x:auto}.table{overflow-x:auto}.gone{display:block;padding:14px 18px;border:1px dashed #94a3b8;border-radius:12px;font-size:1rem}.prose blockquote p:before,.prose blockquote p:after,.prose code:before,.prose code:after{content:none!important}
+.hljs-comment,.hljs-quote,.hljs-meta{color:#9aa3b5}.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-type,.hljs-name{color:#c678dd}.hljs-string,.hljs-regexp,.hljs-attr,.hljs-addition{color:#98c379}.hljs-number,.hljs-symbol,.hljs-variable.constant_,.hljs-deletion{color:#e0a56b}.hljs-title,.hljs-built_in,.hljs-section,.hljs-attribute,.hljs-selector-class,.hljs-selector-id{color:#61afef}
+#toast{position:fixed;bottom:24px;left:50%;z-index:200;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 18px;border:1px solid rgba(139,92,246,.4);border-radius:8px;background:#111827;color:#fff;font:13px ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}#toast.on{opacity:1}
+#blog-help{margin:auto;max-width:440px;width:calc(100% - 40px);padding:28px;border:1px solid rgba(139,92,246,.35);border-radius:12px;background:#111827;color:#e5e7eb;font-family:ui-monospace,monospace;box-shadow:0 30px 80px rgba(0,0,0,.6)}#blog-help::backdrop{background:rgba(3,7,18,.75)}#blog-help h3{margin-bottom:18px;font-size:16px;font-weight:700;color:#fff}#blog-help table{width:100%;font-size:13px;line-height:2}#blog-help td:last-child{text-align:right}#blog-help kbd{padding:2px 8px;border:1px solid #374151;border-radius:4px;background:#1f2937}#blog-help button{margin-top:16px;min-height:44px;padding:0 18px;border-radius:8px;background:#374151;color:#fff}
+@media print{aside,.pro-tools,#blog-hint,#to-top,#post-nav,#like-section{display:none!important}}
+/* A long title in the older and newer links made the page wider than the phone. */
+main,#post-nav>*{min-width:0}@media(max-width:767px){#post-nav{grid-template-columns:minmax(0,1fr)}}

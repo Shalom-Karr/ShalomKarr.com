@@ -1,288 +1,29 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Post · Shalom Karr</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- ─── SEO meta tags ──────────────────────────────────────────────────
-       The IDs are populated dynamically once the post loads. The fallback
-       values (and the synchronous bootstrap script below) keep these
-       sensible for crawlers that haven't run our async fetch yet. -->
-  <meta name="description"        id="seo-description"     content="Writing on code, life, and the web by Shalom Karr.">
-  <link rel="canonical"           id="seo-canonical"       href="https://shalomkarr.com/blog/">
-  <meta property="og:type"        content="article">
-  <meta property="og:site_name"   content="Shalom Karr">
-  <meta property="og:title"       id="seo-og-title"        content="Shalom Karr — Blog">
-  <meta property="og:description" id="seo-og-description"  content="Writing on code, life, and the web by Shalom Karr.">
-  <meta property="og:url"         id="seo-og-url"          content="https://shalomkarr.com/blog/">
-  <meta property="og:image"       id="seo-og-image"        content="https://shalomkarr.com/img/ShalomProfessional.jpg">
-  <meta name="twitter:card"       content="summary_large_image">
-  <meta name="twitter:title"      id="seo-tw-title"        content="Shalom Karr — Blog">
-  <meta name="twitter:description" id="seo-tw-description" content="Writing on code, life, and the web by Shalom Karr.">
-  <meta name="twitter:image"      id="seo-tw-image"        content="https://shalomkarr.com/img/ShalomProfessional.jpg">
-  <script id="seo-jsonld" type="application/ld+json"></script>
-
-  <!-- Synchronous SEO bootstrap. Runs before any other script and before
-       the body parses, so crawlers (and Googlebot's renderer) see a
-       unique per-post title / canonical / description immediately —
-       even before the async DB fetch completes. The async loader will
-       overwrite these later with richer DB content. -->
-  <script>
-  (function () {
-    // Slug can come from the path (/blog/post/<slug>, via the Pages
-    // Function rewrite) or the legacy query string (?slug=). Prefer
-    // the path so clean URLs work even before scripts run.
-    var slug = null;
-    var pathMatch = location.pathname.match(/^\/blog\/post\/([^/?#]+)/);
-    if (pathMatch) slug = decodeURIComponent(pathMatch[1]);
-    if (!slug) {
-      var p = new URLSearchParams(location.search);
-      if (p.get('slug')) slug = p.get('slug');
-    }
-    if (!slug) return;
-
-    // Pretty-print the slug as a human title fallback.
-    var pretty = slug.split('-').map(function (w) {
-      if (!w) return w;
-      return w.charAt(0).toUpperCase() + w.slice(1);
-    }).join(' ');
-
-    var SITE  = 'Shalom Karr';
-    var title = pretty + ' · ' + SITE;
-    var desc  = pretty + ' — read the full post on ' + SITE + "'s blog.";
-    var canon = 'https://shalomkarr.com/blog/post/' + encodeURIComponent(slug);
-
-    document.title = title;
-    var set = function (id, attr, val) {
-      var el = document.getElementById(id);
-      if (el) el.setAttribute(attr, val);
-    };
-    set('seo-description',    'content', desc);
-    set('seo-canonical',      'href',    canon);
-    set('seo-og-title',       'content', title);
-    set('seo-og-description', 'content', desc);
-    set('seo-og-url',         'content', canon);
-    set('seo-tw-title',       'content', title);
-    set('seo-tw-description', 'content', desc);
-  })();
-  </script>
-
-  <!-- URL Redirect Check -->
-  <script>
-    // Check if current hostname is netlify.app and redirect to the canonical domain
-    if (window.location.hostname === 'shalomkarr.netlify.app') {
-      window.location.replace(window.location.href.replace('shalomkarr.netlify.app', 'shalomkarr.com'));
-    }
-  </script>
-
-  <link rel="stylesheet" href="/blog-output.css">
-  <style>
-    ::selection { background-color: rgba(139, 92, 246, 0.3); color: inherit; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .dark ::-webkit-scrollbar-thumb { background: #475569; }
-    .glass-panel { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-right: 1px solid rgba(255, 255, 255, 0.3); }
-    .dark .glass-panel { background: rgba(17, 24, 39, 0.7); border-right: 1px solid rgba(255, 255, 255, 0.05); }
-    
-    /* Progress Bar */
-    #progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 100; background: transparent; }
-    #progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899); transition: width 0.1s ease; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
-  
-    /* Slide In Animation Utilities */
-    .slide-in-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .is-visible { opacity: 1 !important; transform: translate(0,0) !important; }
-
-    /* Heading anchor links (`#` on hover, click to copy deep link) */
-    .prose h2, .prose h3 { position: relative; scroll-margin-top: 96px; }
-    .heading-anchor {
-      position: absolute; left: -1.25em; top: 50%;
-      transform: translateY(-50%);
-      opacity: 0;
-      text-decoration: none !important;
-      color: #8b5cf6 !important;
-      font-weight: 700 !important;
-      transition: opacity .15s ease;
-      padding: 0 .25em;
-    }
-    .prose h2:hover .heading-anchor,
-    .prose h3:hover .heading-anchor,
-    .heading-anchor:focus-visible { opacity: 1; }
-    @media (max-width: 900px) { .heading-anchor { display: none; } }
-
-    /* Copy-code button on every <pre> */
-    .discord-code-header button.copy-code-btn.copied { color: #22c55e !important; }
-
-    /* Post navigation (prev/next) */
-    .post-nav-card {
-      display: flex; align-items: center; gap: 12px;
-      padding: 16px 20px; border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(255, 255, 255, 0.4);
-      transition: all .25s ease;
-      text-decoration: none !important;
-    }
-    .dark .post-nav-card { background: rgba(30, 41, 59, 0.4); border-color: rgba(148, 163, 184, 0.15); }
-    .post-nav-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(139, 92, 246, 0.5);
-      box-shadow: 0 12px 30px -12px rgba(139, 92, 246, 0.35);
-    }
-
-    /* Floating action hints */
-    #blog-hint {
-      position: fixed; bottom: 20px; left: 20px; z-index: 60;
-      display: none; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(17, 24, 39, 0.92); color: #cbd5e1;
-      font-family: ui-monospace, "Fira Code", monospace; font-size: 12px;
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-    }
-    #blog-hint kbd {
-      padding: 2px 6px; border-radius: 4px;
-      background: rgba(55, 65, 81, 0.8);
-      border: 1px solid rgba(75, 85, 99, 0.6);
-      font: inherit; color: #fff;
-    }
-    @media (min-width: 768px) { #blog-hint { display: inline-flex; } }
-
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid #8b5cf6; outline-offset: 3px; border-radius: 4px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-
-  <!-- Highlight.js for Code Snippets -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-
-  <!-- GSAP for animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <!-- DOMPurify: sanitize rendered markdown HTML to close stored-XSS vector -->
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-  <style id="discord-code-style">
-    /* Discord Style Code Blocks */
-    .discord-code-wrapper {
-      background-color: #2b2d31;
-      border: 1px solid #1e1f22;
-      border-radius: 8px;
-      margin: 1.5rem 0;
-      overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-    .discord-code-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 12px;
-      background-color: #1e1f22;
-      color: #b5bac1;
-      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .discord-code-header .lang-name {
-      user-select: none;
-    }
-    .discord-code-header button {
-      background: transparent;
-      border: none;
-      color: #b5bac1;
-      cursor: pointer;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.2s ease;
-      outline: none;
-    }
-    .discord-code-header button:hover {
-      color: #ffffff;
-    }
-    .discord-code-header button svg {
-      width: 14px;
-      height: 14px;
-    }
-    .discord-code-wrapper pre {
-      margin: 0 !important;
-      padding: 16px !important;
-      background-color: transparent !important;
-      border-radius: 0 !important;
-    }
-    .discord-code-wrapper pre code {
-      font-family: 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      color: #dbdee1;
-    }
-  </style>
-  <style>
-    /* Discord-like Typography Overrides */
-    .prose :not(pre) > code {
-      background-color: rgba(115, 138, 148, 0.15) !important;
-      padding: 0.2em 0.4em !important;
-      border-radius: 6px !important;
-      color: #e32636 !important;
-      font-family: 'Fira Code', ui-monospace, monospace;
-      font-size: 0.85em;
-    }
-    .dark .prose :not(pre) > code {
-      background-color: rgba(255, 255, 255, 0.1) !important;
-      color: #ff7b72 !important;
-    }
-    .prose blockquote {
-      border-left-width: 4px !important;
-      border-left-color: #5865F2 !important;
-      background-color: rgba(88, 101, 242, 0.05) !important;
-      padding: 1rem 1.5rem !important;
-      border-radius: 0 8px 8px 0 !important;
-      font-style: normal !important;
-      color: inherit !important;
-      margin: 1.5rem 0 !important;
-    }
-    .dark .prose blockquote {
-        background-color: rgba(88, 101, 242, 0.1) !important;
-    }
-    .prose img {
-        border-radius: 12px;
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        border: 1px solid rgba(0,0,0,0.1);
-        margin: 2rem auto !important;
-        display: block;
-    }
-    .dark .prose img {
-        border-color: rgba(255,255,255,0.1);
-    }
-    .prose hr {
-        border-color: rgba(156, 163, 175, 0.2) !important;
-        margin: 3rem 0 !important;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Shalom Karr">
+<!--post:head--><title>Post | Shalom Karr</title>
+<meta name="description" content="A post on Shalom Karr’s blog about bots, websites, AI and security.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shalom Karr">
+<meta property="og:title" content="A post by Shalom Karr">
+<meta property="og:image" content="https://shalomkarr.com/blog/g/share/blog.jpg">
+<meta name="twitter:card" content="summary_large_image"><!--/post:head-->
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+<script>if (location.hostname === 'shalomkarr.netlify.app') location.replace(location.href.replace('shalomkarr.netlify.app', 'shalomkarr.com'));</script>
+<script src="/blog/shared/look.js" data-page="post"></script>
+<noscript><link rel="stylesheet" href="/blog/g/g.css"></noscript>
+<!--post:data-->
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 antialiased relative">
-
-  <!-- Reading Progress Bar -->
+<body>
+<!-- The Professional look. It stays inert unless a visitor chooses it; blogLook.body() then shows it in place of everything after it. -->
+<template id="pro" data-class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 antialiased relative">
+<a class="pro-skip" href="#main">Skip to the page</a>
+<!-- Reading Progress Bar -->
   <div id="progress-container"><div id="progress-bar"></div></div>
 
   <div class="max-w-7xl mx-auto min-h-screen lg:grid lg:grid-cols-[280px_1fr_280px] border-x border-gray-200/50 dark:border-gray-800/50 bg-white/40 dark:bg-gray-950/40 shadow-2xl relative z-0">
@@ -290,28 +31,61 @@
     <!-- Left Sidebar -->
     <aside class="glass-panel p-8 flex flex-col items-center lg:items-start text-center lg:text-left lg:sticky lg:top-0 h-auto lg:h-screen lg:overflow-y-auto z-10">
       <a href="/" class="block mb-6 group slide-in-left">
-        <img src="https://shalomkarr.com/img/ShalomProfessional.jpg" alt="Avatar" class="w-16 h-16 rounded-full object-cover shadow-sm border-2 border-white dark:border-gray-800 group-hover:ring-4 ring-blue-500/30 transition-all site-avatar hover:scale-110">
+        <img src="/img/opt/avatar-160.webp" alt="Shalom Karr" width="160" height="160" class="w-16 h-16 rounded-full object-cover shadow-sm border-2 border-white dark:border-gray-800 group-hover:ring-4 ring-blue-500/30 transition-all site-avatar hover:scale-110">
       </a>
       <h1 class="text-lg font-bold tracking-tight mb-6 slide-in-left site-name" style="transition-delay: 100ms;">Shalom Karr</h1>
 
-      <nav class="flex flex-col gap-3 w-full mb-8 slide-in-left" style="transition-delay: 200ms;">
-        <a href="/blog/index.html" class="group flex items-center font-medium text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
+      <a href="/blog/" class="pro-back group flex items-center font-medium text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
           <svg class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
           Back to Blog
         </a>
-        <a href="/blog/contact/" class="group flex items-center font-medium text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+      <nav aria-label="Main" class="pro-nav flex flex-col gap-4 w-full mb-8 mt-6 slide-in-left" style="transition-delay: 200ms;">
+        <a href="/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11l9-8 9 8M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg>
+          </span>
+          Home
+        </a>
+        <a href="/services/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.4-6.4l-2.1 2.1M7.7 16.3l-2.1 2.1m12.8 0l-2.1-2.1M7.7 7.7L5.6 5.6M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </span>
+          Services
+        </a>
+        <a href="/work/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7H4a1 1 0 00-1 1v11a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+          </span>
+          Work
+        </a>
+        <a href="/blog/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+          </span>
+          Blog
+        </a>
+        <a href="/blog/about/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </span>
+          About
+        </a>
+        <a href="/blog/contact/" class="group flex items-center font-medium text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="bg-gray-100 dark:bg-gray-800 p-2 rounded-lg mr-3 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </span>
           Contact
         </a>
       </nav>
 
-      <button id="theme-toggle" class="mt-auto w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all slide-in-left hover:scale-105" style="transition-delay: 300ms;">        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-        Theme
-      </button>
+      <div class="pro-tools mt-auto w-full">
+        <div class="look"><button type="button" data-look-button aria-expanded="false" class="w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.7-2-.5-1.7.3-3 2-3h1.8c1.9 0 3-1.2 3-3.2 0-5-3.8-8.8-8.5-8.8z"/><path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg>Look</button></div>
+        <button type="button" data-theme-button class="w-full py-2.5 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 shadow-sm backdrop-blur-sm transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>Theme</button>
+      </div>
     </aside>
 
     <!-- Main Content -->
-    <main class="p-8 lg:p-14 lg:col-span-2 relative">
+    <main id="main" class="p-8 lg:p-14 lg:col-span-2 relative">
       <article id="post-container" class="max-w-3xl mx-auto prose prose-slate dark:prose-invert prose-lg md:prose-xl prose-headings:font-extrabold prose-p:leading-relaxed prose-a:text-blue-500 hover:prose-a:text-blue-400 prose-img:rounded-2xl prose-img:shadow-xl">
         <!-- Skeleton -->
         <div class="animate-pulse">
@@ -326,156 +100,36 @@
       </article>
       
       <!-- Back to top button -->
-      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 p-3 rounded-full bg-blue-600 text-white shadow-xl hover:bg-blue-700 hover:-translate-y-1 transition-all focus:outline-none z-50 group">
+      <button type="button" id="to-top" aria-label="Back to the top" class="fixed bottom-8 right-8 p-3 rounded-full bg-blue-600 text-white shadow-xl hover:bg-blue-700 hover:-translate-y-1 transition-all focus:outline-none z-50 group">
         <svg class="w-5 h-5 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
       </button>
     </main>
 
   </div>
-
-
-  
-  <script type="module">import { supabase } from "/supabase-client.js"; window.supabaseClient = supabase;</script><script src="/blog/js/app.js"></script>
-  <script>
-    // Configure Marked with Highlight.js
-    marked.setOptions({
-      highlight: function(code, lang) {
-        const language = hljs.getLanguage(lang) ? lang : 'plaintext';
-        return hljs.highlight(code, { language }).value;
-      },
-      langPrefix: 'hljs language-'
-    });
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      // Slug can come from /blog/post/<slug> (clean URL) or ?slug= (legacy).
-      const pathMatch = window.location.pathname.match(/^\/blog\/post\/([^/?#]+)/);
-      const slug = pathMatch ? decodeURIComponent(pathMatch[1]) : urlParams.get('slug');
-      const container = document.getElementById('post-container');
-
-      if (!window.supabaseClient) {
-          container.innerHTML = '<div class="text-center py-20"><h1 class="text-2xl font-bold text-red-500 mb-4">Configuration Error</h1><p class="text-gray-500">Supabase Environment Variables are missing.</p></div>';
-          return;
-      }
-
-      if (!slug) {
-        container.innerHTML = '<div class="text-center py-20"><h1 class="text-2xl font-bold text-gray-500">No post specified.</h1><a href="/blog/index.html" class="text-blue-600 hover:underline mt-4 inline-block">Go back to blog</a></div>';
-        return;
-      }
-
-      // --- Fingerprint for anonymous likes ---
-      const getFingerprint = () => {
-        const stored = localStorage.getItem('blog_fingerprint');
-        if (stored) return stored;
-        const raw = navigator.userAgent + screen.width + screen.height + (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-        let hash = 0;
-        for (let i = 0; i < raw.length; i++) {
-          hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-          hash |= 0;
-        }
-        const fp = 'fp_' + Math.abs(hash).toString(36) + '_' + Date.now().toString(36);
-        localStorage.setItem('blog_fingerprint', fp);
-        return fp;
-      };
-
-      try {
-        const { data: post, error } = await window.supabaseClient
-          .from('posts')
-          .select('*')
-          .eq('slug', slug)
-          .eq('is_published', true)
-          .single();
-
-        if (error || !post) throw new Error('Post not found');
-
-        // ─── Apply real SEO from the loaded post ─────────────────────────
-        // Admin-set seo_title / seo_description take precedence; otherwise
-        // fall back to the post title and excerpt (or a content snippet).
-        const SITE  = 'Shalom Karr';
-        const title = (post.seo_title       || `${post.title} · ${SITE}`).slice(0, 70);
-        const rawDesc =
-          (post.seo_description ||
-           post.excerpt ||
-           (post.content_md || '').replace(/[#*_`>\-\[\]()]/g, '').slice(0, 200));
-        const desc  = rawDesc.replace(/\s+/g, ' ').trim().slice(0, 200);
-        const canon = `https://shalomkarr.com/blog/post/${encodeURIComponent(slug)}`;
-        const image = post.image_url || 'https://shalomkarr.com/img/ShalomProfessional.jpg';
-
-        document.title = title;
-        const setMeta = (id, attr, val) => {
-          const el = document.getElementById(id);
-          if (el) el.setAttribute(attr, val);
-        };
-        setMeta('seo-description',    'content', desc);
-        setMeta('seo-canonical',      'href',    canon);
-        setMeta('seo-og-title',       'content', title);
-        setMeta('seo-og-description', 'content', desc);
-        setMeta('seo-og-url',         'content', canon);
-        setMeta('seo-og-image',       'content', image);
-        setMeta('seo-tw-title',       'content', title);
-        setMeta('seo-tw-description', 'content', desc);
-        setMeta('seo-tw-image',       'content', image);
-
-        // JSON-LD Article schema — helps Google show rich results.
-        const ldEl = document.getElementById('seo-jsonld');
-        if (ldEl) {
-          ldEl.textContent = JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            'headline': post.title,
-            'description': desc,
-            'image': image,
-            'mainEntityOfPage': canon,
-            'datePublished': post.created_at || undefined,
-            'dateModified':  post.updated_at || post.created_at || undefined,
-            'author':    { '@type': 'Person',       'name': SITE, 'url': 'https://shalomkarr.com/' },
-            'publisher': { '@type': 'Organization', 'name': SITE,
-                           'logo': { '@type': 'ImageObject', 'url': 'https://shalomkarr.com/img/ShalomProfessional.jpg' } },
-            'keywords': (post.tags || []).join(', ') || undefined,
-          });
-        }
-
-        // Escape untrusted DB fields to prevent stored XSS
-        const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
-          c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-        // Sanitize the rendered markdown HTML
-        const rawHtml = marked.parse(post.content_md || '');
-        const htmlContent = (typeof DOMPurify !== 'undefined')
-          ? DOMPurify.sanitize(rawHtml, { ADD_ATTR: ['target', 'rel'] })
-          : rawHtml;
-
-        const wordCount = (post.content_md || '').split(/\s+/).length;
-        const readingTime = Math.max(1, Math.ceil(wordCount / 200));
-
-        const tagsHtml = post.tags && post.tags.length > 0
-          ? post.tags.map(t => `<a href="/blog/index.html?tag=${encodeURIComponent(t)}" class="bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/60 dark:text-blue-300 dark:border-blue-800/50 text-xs font-semibold px-2.5 py-1 rounded-md tracking-wide uppercase transition-colors shadow-sm inline-block transform hover:-translate-y-0.5 cursor-pointer">${esc(t)}</a>`).join(' ')
-          : '';
-
-        container.innerHTML = `
-          <header class="mb-8 pb-8 border-b border-gray-200 dark:border-gray-800 reveal">
-            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-gray-900 dark:text-gray-100">${esc(post.title)}</h1>
+<div id="blog-hint"><kbd>j</kbd>/<kbd>k</kbd> post &nbsp; <kbd>l</kbd> like &nbsp; <kbd>esc</kbd> back</div>
+<template id="pro-post"><div><header class="mb-8 pb-8 border-b border-gray-200 dark:border-gray-800 reveal">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-gray-900 dark:text-gray-100"><span data-s="title"></span></h1>
             <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-gray-500 dark:text-gray-400">
-              <time datetime="${post.created_at}" class="flex items-center">
+              <time class="flex items-center">
                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                ${new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                <span data-s="date"></span>
               </time>
               <span class="flex items-center gap-1">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-                ${readingTime} min read
+                <span data-s="minutes"></span>
               </span>
-              <button id="share-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-xs font-semibold">
+              <button type="button" id="share-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-xs font-semibold">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                 <span id="share-btn-text">Share</span>
               </button>
-              ${tagsHtml ? `<div class="flex gap-2 ml-auto flex-wrap">${tagsHtml}</div>` : ''}
+              <div class="flex gap-2 ml-auto flex-wrap" data-s="tags"></div>
             </div>
           </header>
 
           <div class="prose dark:prose-invert prose-blue max-w-none lg:prose-lg reveal animation-delay-2000 prose-img:rounded-xl prose-img:shadow-lg prose-headings:tracking-tight prose-a:font-semibold prose-pre:border prose-pre:border-gray-200 dark:prose-pre:border-gray-800" id="prose-content">
-            ${htmlContent}
+            
           </div>
 
           <div class="flex items-center gap-6 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800" id="like-section">
@@ -490,7 +144,7 @@
               <span class="text-sm text-gray-400">views</span>
             </div>
             <div class="flex items-center gap-2">
-              <button id="like-btn" class="group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-300 dark:border-gray-600 transition-all duration-300 font-bold text-sm text-gray-500 dark:text-gray-400 hover:border-pink-400 hover:text-pink-500">
+              <button type="button" id="like-btn" aria-pressed="false" class="group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 transition-all duration-300 font-bold text-sm" data-on="border-pink-500 text-pink-500" data-off="border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:border-pink-400 hover:text-pink-500">
                 <svg id="like-icon" class="w-5 h-5 transition-transform duration-300 group-hover:scale-125" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                 </svg>
@@ -499,443 +153,31 @@
               <span class="text-sm text-gray-400" id="like-label">likes</span>
             </div>
           </div>
-        `;
-
-        // --- Share Button ---
-        const shareBtn = document.getElementById('share-btn');
-        const shareBtnText = document.getElementById('share-btn-text');
-        if (shareBtn) {
-          shareBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-              shareBtnText.textContent = '✓ Copied!';
-              setTimeout(() => { shareBtnText.textContent = 'Share'; }, 2000);
-            });
-          });
-        }
-
-        // --- Table of Contents ---
-        const proseEl = document.getElementById('prose-content');
-        const slugify = (s) => String(s).toLowerCase().trim()
-          .replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-
-        if (proseEl) {
-          const headings = proseEl.querySelectorAll('h2, h3');
-          if (headings.length >= 2) {
-            headings.forEach((h, i) => {
-              if (!h.id) h.id = slugify(h.textContent) || ('heading-' + i);
-            });
-            const tocItems = Array.from(headings).map(h => {
-              const indent = h.tagName === 'H3' ? 'pl-4 text-gray-500 dark:text-gray-400' : 'font-semibold';
-              return `<li><a href="#${h.id}" data-toc class="toc-link block py-1 text-sm ${indent} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">${esc(h.textContent)}</a></li>`;
-            }).join('');
-            const toc = document.createElement('nav');
-            toc.className = 'mb-10 p-6 rounded-2xl bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700';
-            toc.setAttribute('aria-label', 'Table of contents');
-            toc.innerHTML = `<h3 class="font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Table of Contents</h3><ul class="space-y-1">${tocItems}</ul>`;
-            proseEl.prepend(toc);
-          }
-        }
-
-        // --- Heading anchor links (deep-link + copy to clipboard on click) ---
-        if (proseEl) {
-          const copyToast = (msg) => {
-            const t = document.createElement('div');
-            t.textContent = msg;
-            t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:8px;font-family:ui-monospace,monospace;font-size:13px;z-index:200;border:1px solid rgba(139,92,246,.4);box-shadow:0 10px 30px rgba(0,0,0,.5)';
-            document.body.appendChild(t);
-            setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; }, 1400);
-            setTimeout(() => t.remove(), 1800);
-          };
-          proseEl.querySelectorAll('h2, h3').forEach(h => {
-            if (!h.id) return;
-            const a = document.createElement('a');
-            a.href = '#' + h.id;
-            a.className = 'heading-anchor';
-            a.setAttribute('aria-label', 'Copy link to this section');
-            a.textContent = '#';
-            h.appendChild(a);
-            a.addEventListener('click', (e) => {
-              e.preventDefault();
-              history.replaceState(null, '', '#' + h.id);
-              const url = location.origin + location.pathname + location.search + '#' + h.id;
-              (navigator.clipboard?.writeText(url) ?? Promise.resolve()).then(() => copyToast('Section link copied'));
-              h.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-          });
-        }
-
-        // --- Copy-code button on every <pre> ---
-        if (proseEl) {
-          proseEl.querySelectorAll('pre').forEach(pre => {
-            if (pre.closest('.discord-code-wrapper')) return;
-            const codeEl = pre.querySelector('code');
-            const langClass = codeEl ? [...codeEl.classList].find(c => c.startsWith('language-')) : null;
-            const lang = langClass ? langClass.replace('language-', '') : 'code';
-
-            const wrapper = document.createElement('div');
-            wrapper.className = 'discord-code-wrapper';
-
-            const header = document.createElement('div');
-            header.className = 'discord-code-header';
-
-            const langSpan = document.createElement('span');
-            langSpan.className = 'lang-name';
-            langSpan.textContent = lang;
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'copy-code-btn';
-            btn.setAttribute('aria-label', 'Copy code');
-            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy';
-
-            header.appendChild(langSpan);
-            header.appendChild(btn);
-
-            pre.parentNode.insertBefore(wrapper, pre);
-            wrapper.appendChild(header);
-            wrapper.appendChild(pre);
-
-            btn.addEventListener('click', async () => {
-              try {
-                await navigator.clipboard.writeText(codeEl ? codeEl.textContent : pre.textContent);
-                btn.classList.add('copied');
-                btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied';
-                setTimeout(() => {
-                  btn.classList.remove('copied');
-                  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy';
-                }, 1500);
-              } catch (e) { /* ignore */ }
-            });
-          });
-        }
-
-        // --- Active TOC section highlighting via IntersectionObserver ---
-        if (proseEl && 'IntersectionObserver' in window) {
-          const tocLinks = Array.from(document.querySelectorAll('[data-toc]'));
-          const headingMap = new Map();
-          tocLinks.forEach(l => {
-            const id = l.getAttribute('href').slice(1);
-            const el = document.getElementById(id);
-            if (el) headingMap.set(el, l);
-          });
-          const setActive = (link) => {
-            tocLinks.forEach(l => l.classList.remove('text-blue-600', 'dark:text-blue-400'));
-            if (link) link.classList.add('text-blue-600', 'dark:text-blue-400');
-          };
-          const obs = new IntersectionObserver((entries) => {
-            const visible = entries.filter(e => e.isIntersecting)
-              .sort((a, b) => a.target.offsetTop - b.target.offsetTop);
-            if (visible[0]) setActive(headingMap.get(visible[0].target));
-          }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
-          headingMap.forEach((_, h) => obs.observe(h));
-        }
-
-        // --- Prev / Next post navigation ---
-        try {
-          const { data: siblings } = await window.supabaseClient
-            .from('posts')
-            .select('slug, title, created_at')
-            .eq('is_published', true)
-            .order('created_at', { ascending: false });
-          if (siblings && siblings.length) {
-            const idx = siblings.findIndex(p => p.slug === post.slug);
-            const next = idx > 0 ? siblings[idx - 1] : null;     // newer
-            const prev = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null; // older
-            if (prev || next) {
-              const nav = document.createElement('nav');
-              nav.className = 'grid gap-4 md:grid-cols-2 mt-16 mb-8';
-              nav.setAttribute('aria-label', 'Post navigation');
-              const card = (p, dir) => {
-                if (!p) return '<div></div>';
-                const arrow = dir === 'prev' ? '←' : '→';
-                const label = dir === 'prev' ? 'Older post' : 'Newer post';
-                const align = dir === 'prev' ? '' : 'md:text-right md:justify-end md:flex-row-reverse';
-                return `<a href="/blog/post/${encodeURIComponent(p.slug)}" class="post-nav-card ${align}">
-                  <span class="text-2xl text-purple-500">${arrow}</span>
-                  <span class="flex-1 min-w-0">
-                    <span class="block text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1">${label}</span>
-                    <span class="block font-bold text-gray-900 dark:text-gray-100 truncate">${esc(p.title)}</span>
-                  </span>
-                </a>`;
-              };
-              nav.innerHTML = card(prev, 'prev') + card(next, 'next');
-              const likeSection = document.getElementById('like-section');
-              if (likeSection && likeSection.parentNode) {
-                likeSection.parentNode.insertBefore(nav, likeSection.nextSibling);
-              } else {
-                container.appendChild(nav);
-              }
-
-              // Store for keyboard nav
-              window.__postNav = { prev, next };
-            }
-          }
-        } catch (e) { console.warn('Prev/next fetch failed', e); }
-
-        // --- Keyboard shortcuts on post pages ---
-        document.addEventListener('keydown', (e) => {
-          const tag = (e.target && e.target.tagName) || '';
-          const editable = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable);
-          if (editable) return;
-          // Esc → back to blog index
-          if (e.key === 'Escape') {
-            location.href = '/blog/index.html';
-            return;
-          }
-          // j / k → older / newer post
-          if (e.key === 'j' && window.__postNav?.prev) {
-            e.preventDefault();
-            location.href = '/blog/post/' + encodeURIComponent(window.__postNav.prev.slug);
-          } else if (e.key === 'k' && window.__postNav?.next) {
-            e.preventDefault();
-            location.href = '/blog/post/' + encodeURIComponent(window.__postNav.next.slug);
-          } else if (e.key === 'l' && document.getElementById('like-btn')) {
-            e.preventDefault();
-            document.getElementById('like-btn').click();
-          } else if (e.key === 't') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        });
-
-        // --- Floating hint badge ---
-        const hint = document.createElement('div');
-        hint.id = 'blog-hint';
-        hint.innerHTML = '<kbd>j</kbd>/<kbd>k</kbd> post &nbsp; <kbd>l</kbd> like &nbsp; <kbd>esc</kbd> back';
-        document.body.appendChild(hint);
-
-
-        // --- Like Button and View Count Logic ---
-        const fp = getFingerprint();
-        const likeBtn = document.getElementById('like-btn');
-        const likeIcon = document.getElementById('like-icon');
-        const likeCountEl = document.getElementById('like-count');
-        const viewCountEl = document.getElementById('view-count');
-
-        // Fetch like count, user like status, and view count
-        const [{ count: totalLikes }, { data: userLike }, { data: analytics }] = await Promise.all([
-          window.supabaseClient.from('post_likes').select('*', { count: 'exact', head: true }).eq('post_id', post.id),
-          window.supabaseClient.from('post_likes').select('id').eq('post_id', post.id).eq('fingerprint', fp).maybeSingle(),
-          window.supabaseClient.from('blog_post_analytics').select('total_views').eq('id', post.id).maybeSingle()
-        ]);
-
-        let liked = !!userLike;
-        let currentCount = totalLikes || 0;
-        const totalViews = analytics?.total_views || 0;
-
-        // Update view count display
-        if (viewCountEl) {
-          viewCountEl.textContent = totalViews.toLocaleString();
-        }
-
-        // ─── Blog post analytics tracker ───────────────────────────────
-        // Records: initial page view, time-on-page (visible time only),
-        // and max scroll depth. Designed to behave well:
-        //   - No console spam (was logging every second)
-        //   - Pauses time accumulation when the tab is hidden, so a
-        //     reader who tabs away for 10 minutes doesn't show as
-        //     having "read" for 10 minutes.
-        //   - Throttles DB writes to once every 15s instead of every 5s,
-        //     and uses navigator.sendBeacon for the final flush on
-        //     pagehide so the most accurate duration is always saved.
-        //   - Drops the third-party api.ipify.org dependency. IP is
-        //     captured server-side via x-forwarded-for headers (Supabase
-        //     edge); the column stays nullable on the client.
-        async function startBlogTracking(postObj, fingerPrint) {
-          const userAgent = navigator.userAgent;
-          const referrer  = document.referrer || '';
-          const postSlug  = postObj.slug;
-          const postId    = postObj.id;
-
-          // Per-tab session id (sessionStorage clears on tab close).
-          let sessionId = sessionStorage.getItem('blog_session_id');
-          if (!sessionId) {
-            sessionId = 'sess_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-            sessionStorage.setItem('blog_session_id', sessionId);
-          }
-
-          // Coarse device class — mirrors what's useful in the dashboard.
-          const deviceType = (() => {
-            const w = window.innerWidth || 1024;
-            if (/Mobi|Android|iPhone/.test(userAgent) || w < 640) return 'mobile';
-            if (/iPad|Tablet/.test(userAgent) || w < 1024)        return 'tablet';
-            return 'desktop';
-          })();
-
-          const screenWidth  = window.screen?.width  || window.innerWidth  || null;
-          const screenHeight = window.screen?.height || window.innerHeight || null;
-
-          const { data: viewSession, error: viewError } = await window.supabaseClient
-            .from('blog_post_views')
-            .insert({
-              post_id: postId,
-              post_slug: postSlug,
-              fingerprint: fingerPrint,
-              ip_address: null,
-              user_agent: userAgent,
-              referrer: referrer,
-              view_duration_seconds: 0,
-              session_id: sessionId,
-              device_type: deviceType,
-              screen_width: screenWidth,
-              screen_height: screenHeight,
-            })
-            .select('id')
-            .single();
-
-          if (viewError || !viewSession) return;
-          const viewId = viewSession.id;
-
-          // Backfill the IP address asynchronously — non-blocking so the
-          // rest of the tracker isn't held up by a third-party round-trip.
-          // ipify is over CORS-safe https; if it fails we leave ip_address
-          // null and move on.
-          fetch('https://api.ipify.org?format=json')
-            .then(r => r.ok ? r.json() : null)
-            .then(j => {
-              if (!j || !j.ip) return;
-              return window.supabaseClient
-                .from('blog_post_views')
-                .update({ ip_address: j.ip })
-                .eq('id', viewId);
-            })
-            .catch(() => {});
-
-          // Visible-time accumulator (in seconds).
-          let secondsVisible = 0;
-          let scrollDepth    = 0;
-          let lastTick       = Date.now();
-
-          const updateScrollDepth = () => {
-            const h    = document.documentElement;
-            const max  = Math.max(0, h.scrollHeight - h.clientHeight);
-            const pct  = max ? Math.round((h.scrollTop / max) * 100) : 0;
-            if (pct > scrollDepth) scrollDepth = Math.min(100, pct);
-          };
-          window.addEventListener('scroll', updateScrollDepth, { passive: true });
-
-          const tick = setInterval(() => {
-            const now = Date.now();
-            const elapsed = Math.round((now - lastTick) / 1000);
-            lastTick = now;
-            if (document.visibilityState === 'visible') {
-              secondsVisible += elapsed;
-            }
-          }, 1000);
-
-          // Throttled DB write — runs every 15s, not every 5s.
-          const flushInterval = setInterval(async () => {
-            try {
-              await window.supabaseClient
-                .from('blog_post_views')
-                .update({
-                  view_duration_seconds: secondsVisible,
-                  scroll_depth_percent: scrollDepth,
-                  updated_at: new Date().toISOString(),
-                })
-                .eq('id', viewId);
-
-              const { data: latestAnalytics } = await window.supabaseClient
-                .from('blog_post_analytics')
-                .select('total_views')
-                .eq('id', postId)
-                .maybeSingle();
-              if (latestAnalytics && viewCountEl) {
-                viewCountEl.textContent = latestAnalytics.total_views.toLocaleString();
-              }
-            } catch (e) { /* swallow — next tick will retry */ }
-          }, 15000);
-
-          // Reset the lastTick whenever visibility changes so we don't
-          // accumulate time spent in a hidden tab.
-          document.addEventListener('visibilitychange', () => {
-            lastTick = Date.now();
-          });
-
-          // Final flush on pagehide — fetch with keepalive: true survives
-          // navigation, so the most accurate duration is always recorded.
-          // Supabase JS exposes the URL + anon key on the client instance.
-          let alreadyFlushed = false;
-          const finalFlush = () => {
-            if (alreadyFlushed) return;
-            alreadyFlushed = true;
-            clearInterval(tick);
-            clearInterval(flushInterval);
-            const supaUrl = window.supabaseClient.supabaseUrl;
-            const supaKey = window.supabaseClient.supabaseKey;
-            if (!supaUrl || !supaKey) return;
-            try {
-              fetch(`${supaUrl}/rest/v1/blog_post_views?id=eq.${viewId}`, {
-                method: 'PATCH',
-                keepalive: true,
-                headers: {
-                  'Content-Type': 'application/json',
-                  'apikey':        supaKey,
-                  'Authorization': `Bearer ${supaKey}`,
-                  'Prefer':        'return=minimal',
-                },
-                body: JSON.stringify({
-                  view_duration_seconds: secondsVisible,
-                  scroll_depth_percent: scrollDepth,
-                  updated_at: new Date().toISOString(),
-                }),
-              }).catch(() => {});
-            } catch (e) { /* best-effort flush — swallow */ }
-          };
-          window.addEventListener('pagehide', finalFlush);
-          // visibilitychange -> hidden also fires reliably on mobile.
-          document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') finalFlush();
-          });
-        }
-
-        // Start the tracking logic
-        startBlogTracking(post, fp);
-
-        const updateLikeUI = () => {
-          if (likeCountEl) likeCountEl.textContent = currentCount;
-          if (liked) {
-            likeBtn.className = 'group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-pink-500 text-pink-500 transition-all duration-300 font-bold text-sm';
-            likeIcon.setAttribute('fill', 'currentColor');
-            likeIcon.setAttribute('stroke', 'none');
-          } else {
-            likeBtn.className = 'group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 transition-all duration-300 font-bold text-sm hover:border-pink-400 hover:text-pink-500';
-            likeIcon.setAttribute('fill', 'none');
-            likeIcon.setAttribute('stroke', 'currentColor');
-          }
-        };
-
-        updateLikeUI();
-
-        if (likeBtn) {
-          likeBtn.addEventListener('click', async () => {
-            if (!liked) {
-              liked = true;
-              currentCount++;
-              updateLikeUI();
-              if (typeof gsap !== 'undefined') {
-                gsap.fromTo(likeIcon, { scale: 1 }, { scale: 1.4, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.out' });
-              }
-              const { error } = await window.supabaseClient.from('post_likes').insert({ post_id: post.id, fingerprint: fp });
-              if (error) { liked = false; currentCount = Math.max(0, currentCount - 1); updateLikeUI(); }
-            } else {
-              liked = false;
-              currentCount = Math.max(0, currentCount - 1);
-              updateLikeUI();
-              const { error } = await window.supabaseClient.from('post_likes').delete().eq('post_id', post.id).eq('fingerprint', fp);
-              if (error) { liked = true; currentCount++; updateLikeUI(); }
-            }
-          });
-        }
-        
-        
-        if (window.initScrollAnimations) window.initScrollAnimations();
-
-      } catch (err) {
-        console.error('Error fetching post:', err);
-        container.innerHTML = '<div class="text-center py-20"><h1 class="text-5xl font-extrabold mb-4 text-gray-900 dark:text-white">404</h1><p class="text-xl text-gray-500 mb-8">The post could not be found or has been removed.</p><a href="/blog/index.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">Return to Blog</a></div>';
-      }
-    });
-  </script>
+        <nav id="post-nav" class="grid gap-4 md:grid-cols-2 mt-16 mb-8" aria-label="Post navigation"></nav></div></template>
+<template id="pro-post-tag"><a href="#" class="bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/60 dark:text-blue-300 dark:border-blue-800/50 text-xs font-semibold px-2.5 py-1 rounded-md tracking-wide uppercase transition-colors shadow-sm inline-block transform hover:-translate-y-0.5 cursor-pointer"><span data-s="name"></span></a></template>
+<template id="pro-older"><a href="#" class="post-nav-card "><span class="text-2xl text-purple-500" aria-hidden="true">←</span><span class="flex-1 min-w-0"><span class="block text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1">Older post</span><span class="block font-bold text-gray-900 dark:text-gray-100 truncate" data-s="title"></span></span></a></template>
+<template id="pro-newer"><a href="#" class="post-nav-card md:text-right md:justify-end md:flex-row-reverse"><span class="text-2xl text-purple-500" aria-hidden="true">→</span><span class="flex-1 min-w-0"><span class="block text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1">Newer post</span><span class="block font-bold text-gray-900 dark:text-gray-100 truncate" data-s="title"></span></span></a></template>
+<template id="pro-toc"><nav class="mb-10 p-6 rounded-2xl bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700" aria-label="Table of contents"><h3 class="font-bold text-sm uppercase tracking-widest text-gray-400 mb-4">Table of Contents</h3><ul class="space-y-1" data-s="list"></ul></nav></template>
+<template id="pro-toc-item"><li><a href="#" class="toc-link block py-1 text-sm font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span data-s="name"></span></a></li></template>
+<template id="pro-toc-sub"><li><a href="#" class="toc-link block py-1 text-sm pl-4 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><span data-s="name"></span></a></li></template>
+<template id="pro-code"><div class="discord-code-wrapper"><div class="discord-code-header"><span class="lang-name" data-s="lang"></span><button type="button" class="copy-code-btn" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span></button></div></div></template>
+<template id="pro-missing"><div class="text-center py-20"><h1 class="text-5xl font-extrabold mb-4 text-gray-900 dark:text-white">404</h1><p class="text-xl text-gray-500 mb-8">The post could not be found or has been removed.</p><a href="/blog/" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">Return to Blog</a></div></template>
+<template id="pro-failed"><div class="p-6 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl border border-red-200 dark:border-red-800" role="alert">This post didn’t load. Check your connection, then reload the page.</div></template>
+</template>
+<script>blogLook.body()</script>
+<a class="skip" href="#main">Skip to the post</a>
+<header class="top">
+<a class="plate" href="/" aria-label="Shalom Karr, home"><img src="/img/opt/avatar-160.webp" width="44" height="44" alt=""><span>Shalom Karr</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/" aria-current="true">Blog</a><a href="/blog/about/">About</a><a href="/blog/contact/">Contact</a><button type="button" class="pill" data-theme-button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></svg><span>Dark</span></button></nav>
+<div class="look"><button type="button" class="pill" data-look-button aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.7-2-.5-1.7.3-3 2-3h1.8c1.9 0 3-1.2 3-3.2 0-5-3.8-8.8-8.5-8.8z"/><path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg><span>Look</span></button></div>
+<button type="button" class="pill" data-theme-button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></svg><span>Dark</span></button>
+<button type="button" class="pill menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</header>
+<main id="main"><!--post:main--><p class="wait">Loading the post…</p><!--/post:main--></main>
+<footer class="foot">
+<div class="hello"><h2>Got a question about something I wrote?</h2><p>Write to me. I like hearing from people.</p><p><a class="btn" href="/blog/contact/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg>Say hi</a></p></div>
+<div class="shelf" data-shelf aria-hidden="true"></div>
+<nav aria-label="More"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">All posts</a><a href="/blog/about/">About</a><a href="/blog/contact/">Contact</a><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">GitHub</a><button type="button" data-keys><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>Keyboard shortcuts</button></nav>
+</footer>
 </body>
 </html>
