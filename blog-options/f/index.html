@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Shalom Karr</title>
+<!-- Preview: remove this robots line when the option goes live. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Things Shalom Karr built, fixed and took apart, each with the story tied to it.">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="index.css">
+<script type="module" src="index.js"></script>
+</head>
+<body class="bench">
+<a class="skip" href="#things">Skip to the posts</a>
+<header class="peg">
+<a class="sign" href="/"><img src="/img/opt/avatar-160.webp" width="44" height="44" alt="">Shalom Karr</a>
+<button type="button" class="btn burger" popovertarget="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main"><a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a.5.5 0 0 1-.5.5H14v-6h-4v6H4.500a.5.5 0 0 1-.5-.5z"/></svg>Home</a><a href="/services/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.800-1.300l-3 3 1.500 1.500 3-3a4.500 4.500 0 0 1-6 5.800L8 20.300a2 2 0 0 1-2.900 0l-1.300-1.300a2 2 0 0 1 0-2.900l7.900-7.700"/></svg>Services</a><a href="/work/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.500h6V7M3 12.500h18"/></svg>Work</a><a href="index.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg>Blog</a><a href="about.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></svg>About</a><a href="contact.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg>Contact</a></nav>
+</header>
+<main id="main">
+<div class="stage" data-stage>
+<div class="world" data-world>
+<div class="mats" data-mats></div>
+<div class="sunlight" aria-hidden="true"></div>
+<div class="hello" data-hello><h1 class="cut" data-cut>Shalom’s workbench</h1><p class="intro">Things I built, fixed or took apart, each with its story tied on. <span class="drag">Drag the table to look around, or pick something up.</span><span class="touch">Swipe the table to look around.</span></p><p class="found"><span data-status role="status">Getting everything out…</span></p></div>
+<nav class="fronts" data-fronts aria-label="Drawers"></nav>
+<ul class="things" id="things" data-list></ul>
+<div class="loose" data-loose aria-hidden="true"></div>
+<div class="empty" data-empty></div>
+</div>
+</div>
+<form class="tray" role="search" data-filters>
+<label class="lens"><span class="vh">Search posts</span><span class="glass"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span><input type="search" name="q" placeholder="Search posts" autocomplete="off" enterkeyhint="search"></label>
+<button type="button" class="btn" popovertarget="cabinet" data-open><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M3.500 12h17M10 7.800h4M10 16.200h4"/></svg><span>Drawers</span></button>
+<button type="button" class="btn white" data-tidy aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Tidy up</span></button>
+<button type="button" class="btn white" data-clear hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Clear</span></button>
+<input type="hidden" name="zone">
+<div class="cabinet" id="cabinet" popover data-cabinet>
+<div class="big" data-big></div>
+<div class="small" data-small></div>
+<div class="picks"><label>Any topic<select name="tag"><option value="">Every topic</option></select></label><label>Month<select name="date"><option value="">Any month</option></select></label><label>Order<select name="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="liked">Most liked first</option><option value="short">Shortest first</option></select></label></div>
+</div>
+</form>
+<div class="map" data-map aria-hidden="true"><div data-frame></div></div>
+</main>
+<footer class="foot">
+<div class="in"><div><h2>That’s the edge of the table.</h2><p>Got a question about something on it? I like hearing from people.</p></div><div class="do"><a class="btn blue" href="contact.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8L12 3.500 20.500 8v8.500L12 21l-8.500-4.500z"/><path d="M3.500 8L12 12.500 20.500 8M12 12.500V21"/></svg>Send me a parcel</a><a class="btn white" href="mailto:shalomkarr@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg>Email me</a></div></div>
+<nav aria-label="More"><a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a.5.5 0 0 1-.5.5H14v-6h-4v6H4.500a.5.5 0 0 1-.5-.5z"/></svg>Home</a><a href="/services/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.800-1.300l-3 3 1.500 1.500 3-3a4.500 4.500 0 0 1-6 5.800L8 20.300a2 2 0 0 1-2.900 0l-1.300-1.300a2 2 0 0 1 0-2.900l7.900-7.700"/></svg>Services</a><a href="/work/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.500h6V7M3 12.500h18"/></svg>Work</a><a href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg>All posts</a><a href="about.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></svg>About</a><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg>GitHub</a><button type="button" data-keys><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6.500 10h.01M10 10h.01M14 10h.01M17.500 10h.01M8 14h8"/></svg>Keyboard shortcuts</button></nav>
+</footer>
+<noscript><p style="padding:20px">This page needs JavaScript to load the posts.</p></noscript>
+</body>
+</html>
