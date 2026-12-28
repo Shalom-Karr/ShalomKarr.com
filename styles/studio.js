@@ -80,7 +80,7 @@ export function start({ stage, stops, place, goTo }) {
             h.classList.add('wait', 'focus-in'); watch.observe(h);
         });
         // Every tool as a dot on a globe the visitor can spin.
-        const kit = document.querySelector('.kit'), icons = [...new Map([...kit.querySelectorAll('dd span:not(.plain)')].map(s => [s.textContent.trim(), s.querySelector('svg')])).entries()];
+        const kit = document.querySelector('.kit'), icons = [...new Map([...kit.querySelectorAll('dd span:not(.nologo)')].map(s => [s.textContent.trim(), s.querySelector('svg')])).entries()];
         const globe = document.createElement('div'); globe.className = 'globe'; globe.ariaHidden = 'true';
         const pins = icons.map(([label, svg], i) => { const e = document.createElement('i'); e.append(svg.cloneNode(true)); e.dataset.name = label; globe.append(e); const y = 1 - 2 * (i + 0.5) / icons.length, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [e, Math.cos(a) * r, y, Math.sin(a) * r]; });
         kit.querySelector('dl').before(globe);

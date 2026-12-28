@@ -310,7 +310,7 @@ const buildSprite = () => {
 
 const buildSkills = () => SKILL_GROUPS.map(group =>
     `<div><dt>${group.title}</dt><dd>${group.items.map(([label, icon]) =>
-        `<span${icon.startsWith('custom:') ? ' class="plain"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>${label}</span>`).join('')}</dd></div>`
+        `<span${icon.startsWith('custom:') ? ' class="nologo"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>${label}</span>`).join('')}</dd></div>`
 ).join('\n').replace(/ & /g, ' &amp; ');
 
 // Live star counts, fetched once at build time using 2 bulk requests rather than one
