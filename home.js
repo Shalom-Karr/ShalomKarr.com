@@ -90,11 +90,12 @@ async function rows(query) {
     if (!r.ok) throw new Error(r.status);
     return r.json();
 }
+const plain = e => e.textContent.replace(/\s+/g, ' ').trim(); // line endings differ between the baked page and the database
 async function refresh(list, build, ...queries) {
     for (const q of queries) {
         try {
             const data = await rows(q);
-            if (data.length) { const next = build(data), t = document.createElement('ul'); t.innerHTML = next; if (t.textContent !== list.textContent.trim()) list.innerHTML = next; }
+            if (data.length) { const next = build(data), t = document.createElement('ul'); t.innerHTML = next; if (plain(t) !== plain(list)) list.innerHTML = next; }
             return;
         } catch { /* the baked list is already on screen */ }
     }
@@ -167,6 +168,7 @@ console.log('%cShalom Karr', 'color:#00664f;font:900 28px sans-serif', '\nTry wi
 
 // --- After the page is ready ---------------------------------------------------
 addEventListener('load', () => idle(() => {
+    if (!navigator.connection?.saveData) $$('#projects-grid img').forEach(i => { i.loading = 'eager'; }); // ready before anyone scrolls there
     const p = 'profile_websites?select=title,url,description,technologies&order=';
     const pics = Object.fromEntries($$('#projects-grid a').filter(a => $('img', a)).map(a => [a.getAttribute('href'), $('img', a).getAttribute('src')]));
     refresh($('#projects-grid'), list => projectList(allProjects(list), pics), p + 'sort_order.asc.nullslast,created_at.desc', p + 'created_at.desc');

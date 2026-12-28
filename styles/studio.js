@@ -97,7 +97,7 @@ export function start({ stage, stops, place, goTo }) {
         addEventListener('pointermove', e => { if (!held) return; spin = clamp((e.clientX - held[0]) * 0.16, -5, 5); lean = e.pointerType === 'mouse' ? clamp((held[1] - e.clientY) * 0.12, -3, 3) : 0; held = [e.clientX, e.clientY]; }, { ...on, passive: true });
         for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { held = null; }, on);
 
-        enter('.all li', 'unmask'); enter('.kit dl > div', 'line-up'); enter('.open li', 'draw'); enter('.blog li', 'draw'); enter('.ways a', 'slide'); enter('#contact-form > *', 'slide');
+        document.querySelectorAll('.all li').forEach(li => li.classList.add('unmask')); enter('.kit dl > div', 'line-up'); enter('.open li', 'draw'); enter('.blog li', 'draw'); enter('.ways a', 'slide'); enter('#contact-form > *', 'slide');
         document.querySelectorAll('.kit dd span').forEach(s => s.style.setProperty('--i', [...s.parentNode.children].indexOf(s)));
         document.querySelectorAll('.graph .lit').forEach(r => r.style.setProperty('--i', r.getAttribute('x') / 10));
         const face = document.querySelector('.about > img'), about = document.querySelector('.about');

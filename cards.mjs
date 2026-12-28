@@ -4,7 +4,7 @@ export const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': 
 const link = url => /^https?:\/\//i.test(url) ? escapeHtml(url) : '#';
 
 // `pics` maps a project's address to its share picture. scripts/prerender.js builds it.
-const projectHTML = (p, pic) => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${pic ? `<img src="${escapeHtml(pic)}" width="1200" height="630" alt="" loading="lazy" decoding="async">` : ''}<h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p></a></li>`;
+const projectHTML = (p, pic) => `<li><a href="${link(p.url)}" target="_blank" rel="noopener">${pic ? `<img src="${escapeHtml(pic)}" srcset="${escapeHtml(pic.replace('/og/', '/og/small/'))} 640w, ${escapeHtml(pic)} 1200w" sizes="(max-width: 820px) 92vw, 30vw" width="1200" height="630" alt="" loading="lazy" decoding="async">` : ''}<h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p></a></li>`;
 
 // Kept here until the admin list has them (or drops them). Matched by address.
 const EXTRA = [

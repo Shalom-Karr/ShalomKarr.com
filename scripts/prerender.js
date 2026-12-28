@@ -463,6 +463,11 @@ const sharePictures = async (projects) => {
                 if (width < 1000 || width / height < 1.7 || width / height > 2.1) return;
                 await image.resize(1200, 630, { fit: 'cover' }).webp({ quality: 80 }).toFile(file);
             }
+            const small = path.join(dir, 'small', `${name}.webp`);
+            if (!fs.existsSync(small) || fs.statSync(small).mtimeMs < fs.statSync(file).mtimeMs) {
+                fs.mkdirSync(path.dirname(small), { recursive: true });
+                await require('sharp')(file).resize(640).webp({ quality: 74 }).toFile(small);
+            }
             pics[url] = `/img/og/${name}.webp`;
         } catch (err) {
             console.warn(`prerender: no share picture for ${url} (${err.message})`);
