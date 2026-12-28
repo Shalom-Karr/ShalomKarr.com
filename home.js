@@ -1,10 +1,10 @@
-// Home page behaviour shared by every style. styles/NAME.css sets the look; styles/street.js and styles/studio.js add moving first screens.
-import { projectList, postHTML } from '/cards.mjs';
+// Home page behaviour shared by every style. styles/NAME.css sets the look; street.js, studio.js and bold.js there add moving first screens.
+import { allProjects, projectList, postHTML } from '/cards.mjs';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STYLE = document.documentElement.dataset.style || 'street', rides = ['street', 'studio'].includes(STYLE); // these two turn scrolling into a trip past the projects
+const STYLE = document.documentElement.dataset.style || 'street', rides = ['street', 'studio', 'bold'].includes(STYLE); // these turn scrolling into a trip past the projects
 const live = location.hostname === 'shalomkarr.com' || location.hostname.endsWith('.pages.dev');
 const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
 
@@ -51,7 +51,7 @@ function honk() {
         o.connect(g).connect(audio.destination); o.start(t + s); o.stop(t + s + d + 0.05);
     }
 }
-if (STYLE === 'studio') $('.first [data-go]').textContent = 'See the work';
+if (rides && STYLE !== 'street') $('.first [data-go]').textContent = 'See the work';
 if (!rides) for (const a of $$('.first [data-go]')) { a.href = '?style=street'; a.removeAttribute('data-go'); }
 if (rides) {
     let queued = false;
@@ -66,8 +66,10 @@ if (rides) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.ceil(place() - 0.02) - 1); }
         if (e.key === 'Enter' && at > 0 && scene?.enter && document.activeElement === document.body) scene.enter(at);
     });
-    import(`/styles/${STYLE}.js`).then(async m => { scene = await m.start({ stage, stops, place, goTo, toast, honk }); drive(); stage.classList.add('ready'); })
-        .catch(err => { console.warn('The moving first screen did not start:', err); });
+}
+if (!['shul', 'paper'].includes(STYLE)) { // those two are style sheets only
+    import(`/styles/${STYLE}.js`).then(async m => { scene = await m.start({ stage, stops, place, goTo, toast, honk }); if (rides) drive(); stage.classList.add('ready'); })
+        .catch(err => { console.warn('This style runs without its script:', err); });
 }
 
 // --- Style picker and other dialogs ---------------------------------------------
@@ -166,7 +168,7 @@ console.log('%cShalom Karr', 'color:#00664f;font:900 28px sans-serif', '\nTry wi
 addEventListener('load', () => idle(() => {
     const p = 'profile_websites?select=title,url,description,technologies&order=';
     const pics = Object.fromEntries($$('#projects-grid a').filter(a => $('img', a)).map(a => [a.getAttribute('href'), $('img', a).getAttribute('src')]));
-    refresh($('#projects-grid'), list => projectList(list, pics), p + 'sort_order.asc.nullslast,created_at.desc', p + 'created_at.desc');
+    refresh($('#projects-grid'), list => projectList(allProjects(list), pics), p + 'sort_order.asc.nullslast,created_at.desc', p + 'created_at.desc');
     refresh($('#blog-posts'), d => d.map(postHTML).join('\n'), 'posts?select=slug,title,excerpt,tags,created_at&is_published=eq.true&order=created_at.desc&limit=3');
     stars();
     if (!live) return; // previews must not count as visits

@@ -140,7 +140,7 @@ function gable(g, w, h, d, color, y) {
 }
 
 const spin = []; // [object, axis, speed]
-const puffs = [], tickers = [], bob = [], sway = [], wings = [];
+const puffs = [], tickers = [], bob = [], sway = [], wings = [], snaps = [];
 
 // One builder per stop, in the order of the list in index.html.
 const shops = {
@@ -191,17 +191,15 @@ const shops = {
         for (const s of [-1, 1]) { const w = new T.Group(), q = new T.Shape(); q.moveTo(0, 0); q.bezierCurveTo(0.6, 1.9, 2.5, 2.3, 2.5, 1.1); q.bezierCurveTo(2.5, 0.3, 1.4, 0, 1, -0.05); q.bezierCurveTo(2, -0.4, 1.9, -1.6, 1, -1.5); q.bezierCurveTo(0.4, -1.4, 0.1, -0.7, 0, 0); const m = new T.MeshLambertMaterial({ color: 0x6fa3ee, emissive: 0x7f9fff, emissiveIntensity: 0.1, side: T.DoubleSide }); lit.push([m, 0.15, 0.7]); w.add(new T.Mesh(new T.ShapeGeometry(q, 16), m)); w.scale.x = s; fly.add(w); wings.push([w, s]); }
         box(fly, 0.16, 1.7, 0.16, '#10254f', 0, -0.9); fly.position.set(2.6, 11.6, 0); fly.rotation.set(-0.35, 0, -0.25); fly.scale.setScalar(0.85); g.add(fly);
     },
-    spin(g) {
-        shell(g, 13, 6.4, 8, '#2f8fc4', wall(13, 6.4, '#e8f6fd', p => {
-            p.window(0.6, 2.7, 8.6, 3.2, { bars: 3, rows: 0, frame: '#2f8fc4', glow: '#e9fbff' }); p.door(10.3, 2.7, 1.7, 3.7, '#2f8fc4', '#e9fbff');
-        }), '#2f8fc4');
-        for (let i = 0; i < 4; i++) {
-            const x = -4.8 + i * 2.15; box(g, 1.6, 1.9, 0.2, '#ffffff', x, 0.55, 0.12);
-            const [c, a] = canvas(128, 128); a.translate(64, 64); a.fillStyle = '#8b98a0'; a.beginPath(); a.arc(0, 0, 64, 0, 7); a.fill(); a.fillStyle = '#1b3a4d'; a.beginPath(); a.arc(0, 0, 50, 0, 7); a.fill();
-            ['#e8474c', '#ffc21a', '#f6f3ea', '#35b37e'].forEach((k, j) => { a.fillStyle = k; a.beginPath(); a.arc(26 * Math.cos(j * 1.3 + i), 26 * Math.sin(j * 1.3 + i), 17, 0, 7); a.fill(); });
-            const d = new T.Mesh(new T.CircleGeometry(0.6, 32), glowing(c, c, 0, 0.7)); d.position.set(x, 1.4, 0.24); g.add(d); spin.push([d, 'z', 3 + i * 0.7]);
-        }
-        sign(g, 'SpinCycle Rentals', 11, 1.7, { bg: '#0f5f91', fg: '#fff', y: 4.25 });
+    video(g) {
+        shell(g, 13, 6.8, 8, '#23303a', wall(13, 6.8, '#2f6f57', p => {
+            p.rect(0.7, 2.6, 6.6, 3.5, '#f6f3ea', '#5c6b60'); p.rect(0.95, 2.85, 6.1, 3, '#1c4f8f', '#9fd2ff');
+            for (const q of [p.a, p.b]) { q.fillStyle = '#ffd76a'; q.beginPath(); q.arc(5.7, 3.7, 0.55, 0, 7); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.moveTo(3.3, 3.5); q.lineTo(3.3, 5.1); q.lineTo(4.7, 4.3); q.fill(); }
+            p.door(10.4, 3, 1.7, 3.8, '#23303a'); p.window(8.1, 3, 1.6, 2);
+        }), '#f6f3ea');
+        sign(g, 'Camp Movie Maker', 9.4, 1.3, { bg: '#f6f3ea', fg: '#1d4a3a', y: 4.75 });
+        const clap = new T.Group(); box(clap, 4.4, 2.8, 0.4, '#23303a', 0, 0); const arm = new T.Group(); const bar = box(arm, 4.4, 0.7, 0.42, '#23303a', 2.2, 0); for (let i = 0; i < 4; i++) { box(arm, 0.5, 0.71, 0.44, '#f6f3ea', 0.6 + i * 1.1, 0); box(clap, 0.5, 0.3, 0.42, '#f6f3ea', -1.6 + i * 1.1, 2.45); } arm.position.set(-2.2, 2.9, 0); arm.rotation.z = 0.3; clap.add(arm); clap.position.set(-3, 7.25, -2.4); g.add(clap); snaps.push(arm);
+        for (const [x, y, r] of [[3, 9.1, 1.35], [5, 8.7, 0.95]]) { const m = tube(g, r, 0.4, '#8fa39b', 0, 0, 0, r, 28); m.rotation.x = Math.PI / 2; m.position.set(x, y, -2.4); for (let i = 0; i < 5; i++) { const h = new T.Mesh(new T.CircleGeometry(r * 0.2, 14), flat('#23303a')); h.position.set(x + Math.cos(i * 1.257) * r * 0.58, y + Math.sin(i * 1.257) * r * 0.58, -2.18); g.add(h); } }
     },
     dinner(g) {
         shell(g, 12, 7.4, 8, '#8f3b2e', wall(12, 7.4, '#a6483a', p => {
@@ -291,7 +289,7 @@ const shops = {
         front(f, 2.4, 2.6, glowing(c, c, 0.3, 1), 5.3, 0.32); for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) box(f, 0.62, 0.55, 0.14, '#e3eaec', -0.8 + k * 0.8, 0.35 + r * 0.8, 0.34);
         f.position.set(0, 7, -3); f.rotation.y = -0.22; g.add(f); bob.push(f);
     },
-    guard(g) {
+    filter(g) {
         shell(g, 13, 8, 8, '#8d979b', wall(13, 8, '#a7b1b5', p => {
             for (let x = 0; x < 13; x += 1.3) p.rect(x, 0, 0.04, 8, '#8d979b'); for (let y = 0; y < 8; y += 1.33) p.rect(0, y, 13, 0.04, '#8d979b');
             for (const x of [0.8, 10.6]) { p.rect(x, 3.2, 1.6, 2.6, '#38434a', '#7a1f1a'); p.a.fillStyle = '#c9d2d5'; for (let i = 0; i < 4; i++) p.a.fillRect(x + 0.2 + i * 0.36, 3.2, 0.1, 2.6); }
@@ -299,7 +297,7 @@ const shops = {
         const v = new T.Group(); const ring = (r, d, c, z) => { const m = tube(v, r, d, c, 0, 0, 0, r, 48); m.rotation.x = Math.PI / 2; m.position.set(0, 0, z); }; ring(2.75, 0.4, '#5a666b', 0.1); ring(2.35, 0.7, '#c9d2d5', 0.3); ring(1.7, 0.2, '#9aa5a9', 0.75);
         for (let i = 0; i < 12; i++) { const m = new T.Mesh(new T.SphereGeometry(0.14, 10, 8), flat('#6e797e')); m.position.set(Math.cos(i * 0.5236) * 2.02, Math.sin(i * 0.5236) * 2.02, 0.68); v.add(m); }
         const wheel = new T.Group(); wheel.add(new T.Mesh(new T.TorusGeometry(0.95, 0.12, 10, 32), flat('#ffc21a'))); for (let i = 0; i < 3; i++) { const b = box(wheel, 2.3, 0.14, 0.14, '#ffc21a', 0, -0.07); b.rotation.z = i * 1.047; } wheel.position.z = 1.05; v.add(wheel); spin.push([wheel, 'z', 0.6]);
-        v.position.set(0, 3, 0); g.add(v); sign(g, 'lockguard', 6, 1.2, { bg: '#23303a', fg: '#fff', y: 6.3 });
+        v.position.set(0, 3, 0); g.add(v); sign(g, 'ShalomKarr Filter', 9.4, 1.2, { bg: '#23303a', fg: '#fff', y: 6.3 });
     },
     lot(g) {
         box(g, 16, 0.12, 9, winter ? '#eef4f6' : '#b08a5a', 0, 0.02, -4.5);
@@ -451,7 +449,7 @@ export async function startWorld({ canvas: el, stage, ids, onPick, found = [] })
         }
         const sx = on ? cx : x; sun.position.set(sx - 24, 40, 42); sun.target.position.set(sx, 0, 0); glow.position.set(Math.round(sx / GAP) * GAP, 6, 7.5); hidden.forEach((h, k) => { h.rotation.y = t * 1.3 + k; });
         if (dt) {
-            for (const [o, a, s] of spin) o.rotation[a] += s * dt; for (const m of tickers) { m.map.offset.x = m.emissiveMap.offset.x = (t * 0.05) % 1; } for (const o of bob) o.rotation.y = -0.22 + Math.sin(t * 0.9) * 0.16; for (const [w, k] of wings) w.rotation.y = -k * (0.45 + Math.sin(t * 3.4) * 0.5); for (const o of sway) o.rotation.y = Math.sin(t * 0.25) * 0.35 - 0.3;
+            for (const [o, a, s] of spin) o.rotation[a] += s * dt; for (const m of tickers) { m.map.offset.x = m.emissiveMap.offset.x = (t * 0.05) % 1; } for (const o of bob) o.rotation.y = -0.22 + Math.sin(t * 0.9) * 0.16; for (const a of snaps) a.rotation.z = 0.08 + Math.abs(Math.sin(t * 0.9)) * 0.42; for (const [w, k] of wings) w.rotation.y = -k * (0.45 + Math.sin(t * 3.4) * 0.5); for (const o of sway) o.rotation.y = Math.sin(t * 0.25) * 0.35 - 0.3;
             for (const [p, o, a, b, c] of puffs) { const k = (t * 0.22 + o) % 1; p.position.set(a + k * 1.6, b + k * 4, c); p.scale.setScalar(0.5 + k * 1.6); p.material.opacity = 0.45 * (1 - k); }
             others.forEach((o, k) => { o.position.x -= dt * (7 + k * 1.5); if (o.position.x < x - 90) o.position.x = x + 110 + k * 60; });
             if (flakes) { const p = flakes.geometry.attributes.position; for (let k = 0; k < N; k++) { let y = p.getY(k) - dt * (1.6 + (k % 7) * 0.22); if (y < 0) y = 26; p.setY(k, y); p.setX(k, p.getX(k) + Math.sin(t * 0.7 + k) * dt * 0.5); } p.needsUpdate = true; flakes.position.x = cx; }

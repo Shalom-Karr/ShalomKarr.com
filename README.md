@@ -6,13 +6,13 @@ This repository contains the source code for my personal portfolio website, show
 
 ## Home page
 
-One HTML page, six looks. `index.html` holds the content; `styles/NAME.css` sets the look: `street` (default), `studio`, `clinic`, `wordpress`, `shul`, `paper`. `?style=NAME` picks one and the browser remembers it.
+One HTML page, seven looks. `index.html` holds the content; `styles/NAME.css` sets the look: `street` (default), `studio`, `bold`, `clinic`, `wordpress`, `shul`, `paper`. `?style=NAME` picks one and the browser remembers it.
 
 | File | What it does |
 |---|---|
 | `home.js` | Behaviour every style shares: scrolling through the stops, style picker, quick menu, contact form, live lists |
 | `styles/world.js`, `styles/street.js` | The 3D street and its game (stamps, hidden donuts, car paint, race) |
-| `styles/studio.js` | The studio style's moving first screen |
+| `styles/studio.js`, `styles/bold.js` | The moving first screens of those two styles |
 | `styles/footer.html`, `styles/footer.css` | The footer. `footer.html` is the source copy; paste changes into `index.html` too |
 | `cards.mjs` | Markup for the project, blog and open-source lists, used at build time and in the browser |
 | `assets/three-188.js` | Only the parts of three.js 0.188 that the street uses, bundled with esbuild |

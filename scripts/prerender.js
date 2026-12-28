@@ -108,6 +108,13 @@ const SKILL_GROUPS = [
 // fetch fails or is rate-limited; otherwise the live count replaces it on each deploy.
 const OPEN_SOURCE = [
     {
+        name: 'Hack GitHub commit dates', repo: 'Shalom-Karr/hack-github-commit-dates', stars: 1,
+        lang: 'Shell', color: '#89E051',
+        blurb: 'A script that fills your GitHub activity graph with any dates you like. It gave me 133,051 contributions in 2025 and spelled out “Shalom Karr dev” across the year. The point: hire people after a real conversation, not for their green squares.',
+        // My real 2025 graph, Monday to Friday. The rest of the year is filled in too.
+        graph: ['.###.#.#.###.#..##..#.#..#.#.###.##..##...##..##.#.#', '.#...#.#.#.#.#..#.#.###..#.#.#.#.#.#.#.#..#.#.#..#.#', '.###.###.###.#..#.#.#.#..##..###.##..##...#.#.##.#.#', '...#.#.#.#.#.#..#.#.#.#..#.#.#.#.#.#.#.#..#.#.#..#.#', '.###.#.#.#.#.##.###.#.#..#.#.#.#.#.#.#.#..##..##..#.'],
+    },
+    {
         name: 'JtechTools', repo: 'JTech-Forums/JtechTools', stars: 8,
         lang: 'Ruby', color: '#CC342D', live: 'https://forums.jtechforums.org/',
         note: 'In production for a community of thousands',
@@ -154,9 +161,9 @@ const OPEN_SOURCE = [
         blurb: 'A single-executable Windows kiosk: a WebView2 window, a low-level keyboard hook with password-gated re-injection, a default-deny allowlist firewall and a SHA-256-verified self-updater.',
     },
     {
-        name: 'lockguard', repo: 'Shalom-Karr/lockguard', stars: 0,
-        lang: 'C', color: '#A8B9CC',
-        blurb: 'A kernel-mode Windows 11 lockdown — a WFP firewall enforced at the driver layer plus registry, process and file callbacks, written to resist a tech-savvy admin user. Driver in C, watchdog in Go.',
+        name: 'ShalomKarr Filter', repo: 'Shalom-Karr/ContentFilter-v2', stars: 0,
+        lang: 'Rust', color: '#DEA584',
+        blurb: 'A Windows content filter that works at several layers: web address filtering, network blocking, program checks and a watchdog that resists tampering. The agent is Rust, the dashboard runs on Cloudflare Workers. In beta.',
     },
 ];
 
@@ -306,7 +313,7 @@ const sharePictures = async (projects) => {
 };
 
 const main = async () => {
-    const { projectList, postHTML, repoHTML } = await import('../cards.mjs');
+    const { allProjects, projectList, postHTML, repoHTML } = await import('../cards.mjs');
     let html = fs.readFileSync(INDEX, 'utf8');
 
     const iconCount = SKILL_GROUPS.reduce((n, g) => n + g.items.length, 0);
@@ -319,7 +326,7 @@ const main = async () => {
     console.log(`prerender: baked ${OPEN_SOURCE.length} open-source cards (${fetched} live star counts, ${OPEN_SOURCE.length - fetched} fallback)`);
 
     try {
-        const projects = await fetchProjects();
+        const projects = allProjects(await fetchProjects());
         html = replaceBlock(html, 'PROJECTS', projectList(projects, await sharePictures(projects)));
         console.log(`prerender: baked ${projects.length} project cards`);
     } catch (err) {
