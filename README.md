@@ -6,7 +6,7 @@ This repository contains the source code for my personal portfolio website, show
 
 ## Home page
 
-One HTML page, seven looks. `index.html` holds the content; `styles/NAME.css` sets the look: `studio` (default), `street`, `bold`, `clinic`, `wordpress`, `shul`, `paper`. `?style=NAME` picks one and the browser remembers it.
+`index.html` is generated: change `scripts/build-home.py`, run it, then run `node scripts/prerender.js`. One HTML page, many looks. `index.html` holds the content; `styles/NAME.css` sets the look: `studio` (default), `street`, `bold`, `clinic`, `wordpress`, `shul`, `paper`. `?style=NAME` picks one and the browser remembers it.
 
 | File | What it does |
 |---|---|
