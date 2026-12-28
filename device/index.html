@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borrow my phone | Shalom Karr</title>
+<meta name="description" content="A phone you can really use, with Shalom Karr’s own websites and apps running live on it. Unlock it and open anything.">
+<meta name="author" content="Shalom Karr">
+<meta name="theme-color" content="#8ccff0">
+<link rel="canonical" href="https://shalomkarr.com/device/">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shalomkarr.com/device/">
+<meta property="og:title" content="Borrow my phone | Shalom Karr">
+<meta property="og:description" content="A phone you can really use, with my own websites and apps running live on it. Unlock it and open anything.">
+<meta property="og:image" content="https://shalomkarr.com/device/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A phone with a home screen full of Shalom Karr’s apps, next to the words Borrow my phone">
+<meta property="og:site_name" content="Shalom Karr">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Borrow my phone | Shalom Karr">
+<meta name="twitter:description" content="A phone you can really use, with my own websites and apps running live on it.">
+<meta name="twitter:image" content="https://shalomkarr.com/device/share.jpg">
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/device/device.js">
+<link rel="preload" href="/device/device.css" as="style">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@property --room{syntax:"<color>";inherits:true;initial-value:#8ccff0}
+:root{--room:#8ccff0;--ink:#0d2a48}
+*{box-sizing:border-box;margin:0;padding:0}
+html{transition:--room .5s;background:var(--room)}
+body{min-height:100vh;color:var(--ink);font:400 18px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.try{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;min-height:100vh;max-width:1480px;margin:auto;padding:0 clamp(18px,4vw,64px)}
+.words{display:flex;flex-direction:column;padding:26px 0 44px}
+.home-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;font-weight:650;text-underline-offset:4px}
+h1{margin-top:auto;font-size:clamp(3.2rem,7.2vw,7rem);line-height:.88;letter-spacing:-.06em;font-weight:700}
+.words p{max-width:26em;margin-top:26px;font-size:1.2rem;line-height:1.42;text-wrap:pretty}
+.words .tips{margin-bottom:auto;font-size:1.05rem}
+#phone{min-width:0;align-self:center}
+.starting{padding:30vh 0;text-align:center}
+.plain{padding:64px clamp(18px,4vw,64px) 80px;background:var(--ink);color:#fff}
+.plain>*{max-width:1352px;margin-inline:auto}
+.plain h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.05;letter-spacing:-.035em}
+.plain ul{list-style:none;columns:3 260px;column-gap:40px;margin-top:26px}
+.plain li{break-inside:avoid}
+.plain a{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:8px 0;font-weight:650;text-decoration-thickness:1px;text-underline-offset:4px}
+.plain a:focus-visible{outline-color:#ffd257}
+.plain a span{display:block;font-weight:400;text-decoration:none;font-size:1rem;opacity:.85}
+.plain li a{text-decoration:none}.plain li b{font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:900px){.try{display:block;padding:0 0 30px}.words{padding:14px clamp(18px,4vw,64px) 26px}h1{margin-top:22px}.words p{margin-top:16px}.starting{padding:80px 20px}}
+@media (max-width:600px){.words .tips{display:none}.try{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){html{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="try">
+<div class="words">
+<a class="home-link" href="/">Back to Shalom Karr’s website</a>
+<h1>Borrow my phone.</h1>
+<p>Swipe up to unlock it and open anything you like. These are my real websites and apps, running live on the screen.</p>
+<p class="tips">The side buttons work too. On a keyboard, use the arrow keys, Enter to open and Escape to go back.</p>
+</div>
+<div id="phone"><p class="starting">The phone is starting. If it does not appear, every app is listed below.</p></div>
+</div>
+<section class="plain" aria-labelledby="plain-h">
+<h2 id="plain-h">The same apps, as plain links</h2>
+<ul>
+<li><a href="https://skmusic.shalomkarr.com"><b>SK Music</b><span>Kosher music with Hebrew and English search</span></a></li>
+<li><a href="https://tools.shalomkarr.com"><b>SK Tools</b><span>PDF, video, sound and picture tools</span></a></li>
+<li><a href="https://games.shalomkarr.com"><b>SK Games</b><span>Chess, checkers and other classics</span></a></li>
+<li><a href="https://siddur.shalomkarr.com"><b>Siddur</b><span>A siddur for your phone</span></a></li>
+<li><a href="https://luach.shalomkarr.com"><b>Luach</b><span>Time boards for shuls</span></a></li>
+<li><a href="https://sknews.shalomkarr.com"><b>SK News</b><span>Kosher news by text message</span></a></li>
+<li><a href="https://calculator.shalomkarr.com"><b>Calculator</b><span>A simple calculator</span></a></li>
+<li><a href="https://frames.shalomkarr.com"><b>Frame Grabber</b><span>Save sharp stills from a video</span></a></li>
+<li><a href="https://contacts.shalomkarr.com"><b>Contact splitter</b><span>Cut a big contacts file into small ones</span></a></li>
+<li><a href="https://print.shalomkarr.com"><b>SK Print</b><span>Send a file to the printer from anywhere</span></a></li>
+<li><a href="https://khalyereim.com"><b>Khal Yereim</b><span>A shul in Cleveland Heights</span></a></li>
+<li><a href="https://tlkollel.com"><b>Torah Life Kollel</b><span>A kollel in Cleveland Heights</span></a></li>
+<li><a href="https://addressitled.com"><b>AddressIt LED</b><span>House numbers that light up</span></a></li>
+<li><a href="https://silverblueconnections.com"><b>Silverblue Connections</b><span>Therapy for kids, teens, adults and families</span></a></li>
+<li><a href="https://yshandymen.com"><b>Y.S. Handymen</b><span>A handyman in Cleveland</span></a></li>
+</ul>
+</section>
+</main>
+<script type="module">
+import { mount, openPhone } from '/device/device.js';
+document.addEventListener('phonewallpaper', e => { const s = document.documentElement.style; s.setProperty('--room', e.detail.room); s.setProperty('--ink', e.detail.ink); });
+await mount(document.getElementById('phone'));
+if (matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches) openPhone();
+</script>
+</body>
+</html>

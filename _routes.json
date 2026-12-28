@@ -14,6 +14,7 @@
     "/script.js",
     "/fonts/*",
     "/styles/*",
+    "/device/*",
     "/home.js",
     "/cards.mjs",
     "/analytics.js",

@@ -252,7 +252,7 @@ const OPEN_SOURCE = [
     },
     {
         name: 'SK-Tools', repo: 'Shalom-Karr/SK-Tools', stars: 3,
-        lang: 'JavaScript', color: '#F7DF1E', live: 'https://sk-tools.pages.dev/',
+        lang: 'JavaScript', color: '#F7DF1E', live: 'https://tools.shalomkarr.com/',
         blurb: 'A privacy-first browser toolbox — PDF editor, video/audio/image converters, VCF splitter and a Claude chat — all running client-side, nothing uploaded.',
     },
     {
