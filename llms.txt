@@ -14,6 +14,35 @@ Much of his work is for therapy and autism clinics, synagogues and Jewish school
 
 The website can be viewed in several designs. They all show the same content. To see one, add ?style= and its name to the address, for example https://shalomkarr.com/?style=street for the 3D street.
 
+## Services
+
+- [ABA and Therapy Website Design](https://shalomkarr.com/services/aba-therapy-website-design): Websites for ABA providers and therapy practices, built around what parents and clients ask first: where you are, who you see, insurance and how to start.
+- [AI Integration for Small Business](https://shalomkarr.com/services/ai-integration): I connect AI to the email, documents, phones and records your business already uses, set limits on what it may do, and keep it working after launch.
+- [Telnyx, SIP and Business Phone Setup](https://shalomkarr.com/services/business-phone-systems): Help with business phones: Telnyx and SIP setup, moving your numbers, call menus, texting, call transcription and AI voice agents. How a move works.
+- [Windows, Android and Kosher Phone Apps](https://shalomkarr.com/services/custom-apps): I build small programs for Windows and Android, locked-down kiosk computers, and apps for flip phones and filtered phones. See programs you can download.
+- [Services: Web, AI, Phones and Apps](https://shalomkarr.com/services/): Websites, AI and automation for the office, business phones, security testing, and apps for Windows and Android, built by one person in Cleveland.
+- [Shul and Yeshiva Website Design](https://shalomkarr.com/services/shul-website-design): Websites for shuls, kollelim, yeshivas and Jewish organizations: zmanim, minyan times, shiurim, donations, Hebrew and English, and screens for the lobby.
+- [Small Business Web Design in Cleveland](https://shalomkarr.com/services/web-design-cleveland): I design and build websites for small businesses in Cleveland, Ohio. You talk to the person who writes the code. See local sites I made and what to ask.
+- [Website Security Testing by Permission](https://shalomkarr.com/services/website-security-testing): I test websites and web apps for security problems, only with the owner’s written permission. What I check, what you get back and how a test begins.
+- [Workflow Automation and API Integration](https://shalomkarr.com/services/workflow-automation): I connect forms, spreadsheets, payroll, scheduling, email and records so your staff stop typing the same thing twice. What can be connected, and how.
+
+## Case studies
+
+- [AddressIt LED: a Shop With a Sign Builder](https://shalomkarr.com/work/addressit-led): A website for light-up house numbers, with a builder that shows your sign as you choose the style, size and color, then names the model and the price.
+- [A Nonprofit Resource Website for Baltimore](https://shalomkarr.com/work/baltimore-community-resource-network): How I built a website that explains SNAP, Medicaid, WIC and more to Maryland families in plain words, and lets the staff edit every guide themselves.
+- [Camp Movie Maker: Join Videos on Windows](https://shalomkarr.com/work/camp-movie-maker): A free Windows program I made that joins a folder of videos into one long movie, with title blocks, music and transitions. Nothing gets uploaded.
+- [Every Child ABA: a One-Page Clinic Site](https://shalomkarr.com/work/every-child-aba): One page for an in-home ABA provider around High Point and Greensboro, NC: services, first steps, areas served, and a form that starts with two fields.
+- [Case Studies: Websites and Apps](https://shalomkarr.com/work/): Thirteen projects by Shalom Karr: clinic and shul websites, a sign shop, a kosher music player and free Windows programs, with how each one works.
+- [Khal Yereim: a Shul Website With Zmanim](https://shalomkarr.com/work/khal-yereim): How I built the website for Khal Yereim in Cleveland Heights: zmanim worked out in the browser, a next minyan countdown and a chart the gabbai prints.
+- [Luach: a Digital Display Board for Shuls](https://shalomkarr.com/work/luach-shul-display): Luach puts minyan times, zmanim, the Hebrew date and announcements on a TV in your shul. The gabbai changes times on a web page. See it running.
+- [New Bridges ABA: Rebuilt From WordPress](https://shalomkarr.com/work/new-bridges-aba): New Bridges ABA had a WordPress site that was slow on phones and hard to update. How I rebuilt it for families at home and at school in NJ and Ohio.
+- [On Target ABA Website With Center Finder](https://shalomkarr.com/work/on-target-aba): How I built the new On Target ABA website, with a center finder, intake and autism testing links on the first screen. Pictures and the live site.
+- [ShalomKarr Filter for Windows 11 PCs](https://shalomkarr.com/work/shalomkarr-filter): A free, open-source content filter I’m building for Windows 11. You set the rules on a website and the PC follows them. What it does and what it misses.
+- [Silverblue Connections Therapy Website](https://shalomkarr.com/work/silverblue-connections): A calm website for a Cleveland Heights therapy practice. Visitors start with who needs help or what’s going on, and then book a free 15-minute call.
+- [SK Music: a Kosher Music Website](https://shalomkarr.com/work/sk-music): SK Music plays Jewish music from approved artists only. How its search finds Hebrew songs typed in English letters, right inside your browser.
+- [Torah Life Kollel: Davening and Shiurim](https://shalomkarr.com/work/torah-life-kollel): A website for Torah Life Kollel in Cleveland Heights, with today’s davening times, recorded shiurim to play or download, and a page for donations.
+- [Y.S. Handymen: a Handyman Website](https://shalomkarr.com/work/ys-handymen): A website for a Cleveland handyman. Call, text a photo or ask for a quote from the first screen, with starting prices printed on the page.
+
 ## Projects
 
 - [Camp Movie Maker](https://video-tool.shalomkarr.com/): A free Windows program that joins your videos into one long movie, with title blocks, music, transitions and simple editing.
