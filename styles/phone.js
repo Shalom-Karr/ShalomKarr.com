@@ -59,8 +59,8 @@ const PAPERS = [
     ['Lake Erie', (x, w, h) => {
         sky(x, w, h, [0, '#1b4fa8'], [0.55, '#8fd0f4'], [0.56, '#1f6f9c'], [1, '#0a2a55']);
         x.fillStyle = '#ffffff'; for (let i = 0; i < 46; i++) x.fillRect((i * 47) % w, h * 0.58 + (i * 29) % 52, 3 + i % 5, 1);
-        x.beginPath(); x.moveTo(76, 40); x.lineTo(76, 70); x.lineTo(58, 70); x.fill(); x.beginPath(); x.moveTo(79, 46); x.lineTo(79, 70); x.lineTo(91, 70); x.fill();
-        x.fillStyle = '#c5152f'; x.beginPath(); x.moveTo(56, 72); x.lineTo(95, 72); x.lineTo(89, 78); x.lineTo(63, 78); x.fill(); dither(x, w, h);
+        x.beginPath(); x.moveTo(86, 66); x.lineTo(86, 92); x.lineTo(70, 92); x.fill(); x.beginPath(); x.moveTo(89, 71); x.lineTo(89, 92); x.lineTo(100, 92); x.fill();
+        x.fillStyle = '#c5152f'; x.beginPath(); x.moveTo(67, 94); x.lineTo(104, 94); x.lineTo(98, 100); x.lineTo(74, 100); x.fill(); dither(x, w, h);
     }],
     ['Night sky', (x, w, h) => {
         sky(x, w, h, [0, '#02030f'], [1, '#26358f']); x.fillStyle = '#fff6c9'; x.beginPath(); x.arc(94, 34, 11, 0, 7); x.fill(); dither(x, w, h);
@@ -98,7 +98,7 @@ const paint = () => root.style.setProperty('--c', (SHELLS[set.shell] || SHELLS[0
 const LETTERS = { 1: '.,?!’-1', 2: 'abc2', 3: 'def3', 4: 'ghi4', 5: 'jkl5', 6: 'mno6', 7: 'pqrs7', 8: 'tuv8', 9: 'wxyz9', 0: ' 0' };
 const HANDSET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.6l1.7 4.4-2.2 1.7a13 13 0 0 0 6.3 6.3l1.7-2.2 4.4 1.7V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.700a2 2 0 0 1 2-2.2z"/></svg>';
 const key = (k, inner, name) => `<button type="button" class="k k-${k === '*' ? 'star' : k === '#' ? 'hash' : k}" data-k="${k}"${name ? ` aria-label="${name}"` : ''}>${inner}</button>`;
-const pad = [...'123456789*0#'].map(k => key(k, `<b>${k}</b>${k > 1 ? `<i>${LETTERS[k].slice(0, -1)}</i>` : k === '0' ? '<i>space</i>' : k === '#' ? '<i>Aa1</i>' : k === '1' ? '<i>.,?!</i>' : '<i>+</i>'}`)).join('');
+const pad = [...'123456789*0#'].map(k => key(k, `<b>${k}</b>${k > 1 ? `<i>${LETTERS[k].slice(0, -1)}</i>` : k === '0' ? '<i>space</i>' : k === '#' ? '<i>Aa1</i>' : k === '1' ? '<i>.,?!</i>' : ''}`)).join('');
 const slab = '<span class="slab"></span>'.repeat(5);
 const PHONE = `<div class="fp" id="phone">
 <div class="fp-turn">
@@ -112,7 +112,7 @@ const PHONE = `<div class="fp" id="phone">
     <div class="inner" inert><span class="ear"></span><div class="glass"><div class="scr">
       <div class="bar"><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="who"></span><span class="now"></span><span class="bat" aria-hidden="true"></span></div>
       <div class="view"></div><div class="soft"><button type="button" data-k="l" tabindex="-1"></button><button type="button" data-k="r" tabindex="-1"></button></div></div></div></div>
-    <button type="button" class="outer" aria-label="Open the phone"><span class="win"><span class="t"></span><span class="d"></span><span class="n"></span></span><span class="nocam"><i></i>No camera</span><span class="mark">SK</span></button></div>
+    <button type="button" class="outer" aria-label="Open the phone"><span class="pane"><span class="t"></span><span class="d"></span><span class="n"></span></span><span class="nocam"><i></i>No camera</span><span class="mark">SK</span></button></div>
   <div class="fp-hinge"><i></i><i></i><i></i></div>
 </div><p class="sr" role="status"></p></div>`;
 
@@ -143,7 +143,7 @@ export function start({ stage, stops, toast }) {
     const end = $('.stop.end h2'); if (end) end.textContent = 'This line is free';
     for (const [id, name] of [['about', 'about'], ['projects', 'projects'], ['skills', 'tools'], ['opensource', 'source'], ['blog', 'messages'], ['contact', 'write']]) {
         const s = document.getElementById(id), b = el(`<button type="button" class="on-phone" data-phone="${name}">${dots(name)}${id === 'contact' ? 'Write it on the keypad instead' : 'See this on the phone'}</button>`);
-        id === 'about' ? $('div', s).append(b) : id === 'contact' ? $('.ways', s).after(b) : $('h2 + p, h2', s).after(b);
+        id === 'about' ? $('div', s).append(b) : id === 'contact' ? $('.ways', s).after(b) : ($('h2 + p', s) || $('h2', s)).after(b);
     }
 
     // --- Screen and keys
@@ -165,7 +165,7 @@ export function start({ stage, stops, toast }) {
         const all = rows(); if (!all.length) return;
         cur.i = (i + all.length) % all.length;
         all.forEach((r, n) => r.classList.toggle('sel', n === cur.i));
-        const r = all[cur.i], top = r.offsetTop, low = top + r.offsetHeight;
+        const r = all[cur.i]; if (cur.loose) return; const top = r.offsetTop, low = top + r.offsetHeight;
         if (top < view.scrollTop) view.scrollTop = cur.i ? top : 0; else if (low > view.scrollTop + view.clientHeight) view.scrollTop = low - view.clientHeight;
         cur.moved?.(cur.i); if (talk) say(r.textContent.trim());
     }
@@ -207,7 +207,7 @@ export function start({ stage, stops, toast }) {
         title: 'Dial', kind: 'dial', l: 'Call', r: 'Clear', html: () => `<output>${esc(n)}</output><p>Press Send to call.</p>`,
         key: k => {
             if (/^[\d*#]$/.test(k)) n = (n + k).slice(0, 14); else if (k === 'r') { n = n.slice(0, -1); if (!n) return back(), true; }
-            else if (['l', 'ok', 'send'].includes(k)) return swap(n.replace(/\D/g, '').endsWith('2164516698') ? VIEWS.call() : NOTE('No service', 'This phone has one number saved, and it’s Shalom’s. He picks up. Want it?', 'Call or text', () => swap(VIEWS.call()))), true;
+            else if (['l', 'ok', 'send'].includes(k)) return n.replace(/\D/g, '').endsWith('2164516698') ? (swap(VIEWS.call()), press('send')) : swap(NOTE('No service', 'This phone has one number saved, and it’s Shalom’s. He picks up. Want it?', 'Call or text', () => swap(VIEWS.call()))), true;
             else return true;
             if (n === '*#06#') return swap(NOTE('About phone', 'Serial number: 1 of 1.\nMemory: ' + saved().length + ' projects and a snake.\nInternet: no.')), true;
             $('output', view).textContent = n; say(n.at(-1)); return true;
@@ -230,8 +230,8 @@ export function start({ stage, stops, toast }) {
         about: () => ({ title: 'About me', kind: 'detail', html: () => `<canvas width="150" height="110"></canvas>${$$('#about p').map(p => `<p>${esc(p.textContent)}</p>`).join('')}`, ready: () => photo($('canvas', view), $('#about img').getAttribute('src')) }),
         tools: () => ({ title: 'Tools', kind: 'detail', html: () => $$('#skills dl > div').map(d => `<h3>${esc(text('dt', d))}</h3><p>${$$('dd span', d).map(s => esc(s.textContent)).join(', ')}</p>`).join('') }),
         source: () => listed('Open source', $$('#opensource li').map(li => ({ name: text('h3', li), about: text('p', li), url: $('.repo a', li)?.href, go: 'Source code', sub: $$('.repo span', li).map(s => s.textContent).join(', ') }))),
-        messages: () => { const all = $$('#blog-posts li'); return list('Messages', all.map(li => ({ t: text('h3', li), s: 'Shalom, ' + text('time', li) })), { pick: i => push({ title: 'Shalom', l: 'Read it all', kind: 'chat', loose: true, html: () => `<time>${esc(text('time', all[i]))}</time><p>${esc(text('h3', all[i]))}</p><p>${esc(text('p', all[i]))}</p>${row(0, '<span>Read it all</span>', '', $('a', all[i]).href)}` }) }); },
-        call: () => list('Call or text', $$('#contact .ways a').map(a => ({ t: a.textContent.trim(), href: a.getAttribute('href') })), { l: 'Select', key: k => { if (k === 'send') return rows().find(a => a.href?.startsWith('tel:'))?.click(), true; } }),
+        messages: () => { const all = $$('#blog-posts li'); return list('Messages', all.map(li => ({ t: text('h3', li), s: 'Shalom, ' + text('time', li).replace(/, \d+$/, '') })), { pick: i => push({ title: 'Shalom', l: 'Read it all', kind: 'chat', loose: true, html: () => `<time>${esc(text('time', all[i]))}</time><p>${esc(text('h3', all[i]))}</p><p>${esc(text('p', all[i]))}</p>${row(0, '<span>Read it all</span>', '', $('a', all[i]).href)}` }) }); },
+        call: () => list('Call or text', $$('#contact .ways a').map(a => ({ t: a.textContent.trim(), href: a.getAttribute('href') })).sort((a, b) => /^(tel|sms):/.test(b.href) - /^(tel|sms):/.test(a.href)), { l: 'Select', key: k => { if (k === 'send') return rows().find(a => a.href?.startsWith('tel:'))?.click(), true; } }),
         write: WRITE, clock: CLOCK, snake: SNAKE,
         browser: () => ({ title: 'Browser', kind: 'note', l: 'Try again', html: () => `${dots('browser')}<p>${['Browser: not installed.<br>Baruch Hashem.', 'Still not installed.', 'Tried again. Nothing.<br>Have you called a friend?', 'You could play Snake.'][rung % 4]}</p>`, key: k => { if (k === 'l' || k === 'ok') return rung++, show(cur), true; if (k === 'r') rung = 0; } }),
         settings: () => list('Settings', [{ t: 'Phone color', s: SHELLS[set.shell][0] }, { t: 'Wallpaper', s: PAPERS[set.paper][0] }, { t: 'Ringtone', s: TUNES[set.tune][0] }, { t: 'Key sounds', s: set.keys ? 'On' : 'Off' }, { t: 'Website style' }], { pick: i => {

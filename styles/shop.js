@@ -54,7 +54,8 @@ function stranger(url, name, text, img) {
         : has(/shul|synagogue|kollel|yeshiva|torah|davening/) ? ['box', 'book', 'shul'] : has(/news|forum|community|newsletter/) ? ['carton', 'chat', 'news'] : has(/video|movie|film/) ? ['tub', '', 'fun']
         : has(/android|phone|widget/) ? ['blister', 'phone', 'tool'] : has(/github|tool|convert|editor|plugin|download/) ? ['case', 'tools', 'tool'] : ['box', 'star', 'biz'];
     const words = name.split(/[\s-]+/), t = []; for (const w of words) { if (t.length && (t.at(-1) + w).length < 11) t[t.length - 1] += ' ' + w; else t.push(w); }
-    return { s, m, k, corn: s === 'tub', c: COLOURS[sum % COLOURS.length], t: t.slice(0, 3), in: null, og: s === 'box' && img ? img : '' };
+    const c = COLOURS[sum % COLOURS.length];
+    return { s, m, k, corn: s === 'tub', c: s === 'tub' ? [c[0] === '#fff' ? c[1] : c[0], '#fff', '#ffd95e', '#141414'] : c, t: t.slice(0, 3), in: null, og: s === 'box' && img ? img : '' };
 }
 
 /* ---------- Drawing ---------- */
@@ -271,7 +272,7 @@ export function start({ stage, stops, toast }) {
         if (!product.open) product.showModal();
         product.scrollTop = 0; $('#product-h').focus({ preventScroll: true });
     }
-    const pile = ids => { const rows = Math.ceil(ids.length / 4); return `<span class="bk" aria-hidden="true">${BASKET_BACK}<span class="bk-items">${ids.map((id, i) => { const row = i / 4 | 0; return `<span style="left:${15 + i % 4 * 21 + (row % 2) * 6}%;bottom:${34 + row * Math.min(13, 46 / rows)}%;rotate:${(i * 53) % 23 - 11}deg;z-index:${50 - row}">${pack(shelf.get(id))}</span>`; }).join('')}</span>${BASKET_FRONT}</span>`; };
+    const pile = ids => { const rows = Math.ceil(ids.length / 4); return `<span class="bk" aria-hidden="true">${BASKET_BACK}<span class="bk-items">${ids.map((id, i) => { const row = i / 4 | 0; return `<span style="left:${28 + i % 4 * 14 + (row % 2) * 3}%;bottom:${34 + row * Math.min(13, 46 / rows)}%;rotate:${(i * 53) % 23 - 11}deg;z-index:${50 - row}">${pack(shelf.get(id))}</span>`; }).join('')}</span>${BASKET_FRONT}</span>`; };
     const inBasket = () => [...basket.keys()].filter(id => shelf.has(id));
     function showBag() {
         const ids = inBasket();
@@ -328,7 +329,7 @@ export function start({ stage, stops, toast }) {
         written = text; printed = true; box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight + 6, 460) + 'px';
         if (bag.open) bag.close();
         print();
-        const head = $('#contact h2'); head.tabIndex = -1; head.focus({ preventScroll: true }); $('#contact').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+        const head = $('#contact h2'); head.tabIndex = -1; head.focus({ preventScroll: true }); (innerWidth < 700 ? form : $('#contact')).scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
         if (!still) receipt.animate([{ transform: 'translateY(-101%)' }, { transform: 'none' }], { duration: 1900, delay: 500, easing: 'steps(22,end)', fill: 'backwards' });
         toast('Your basket is in the message box. Press “Send message” when you’re happy with it.');
     }

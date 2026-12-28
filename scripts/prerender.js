@@ -280,6 +280,51 @@ const OPEN_SOURCE = [
         lang: 'Rust', color: '#DEA584',
         blurb: 'A Windows content filter that works at several layers: web address filtering, network blocking, program checks and a watchdog that resists tampering. The agent is Rust, the dashboard runs on Cloudflare Workers. In beta.',
     },
+    {
+        name: "AI Number Blocklist", repo: "Shalom-Karr/AI-Number-Blocklist", stars: 8,
+        lang: "Data",
+        blurb: "A shared list of more than 15,000 AI robocaller phone numbers, ready to import into call blockers, office phone systems and kosher phone filters.",
+    },
+    {
+        name: "Photo Sheet", repo: "Shalom-Karr/photo-sheet", stars: 3,
+        lang: "JavaScript", live: "https://shalom-karr.github.io/photo-sheet/",
+        blurb: "Fits photos of any shape onto one printable page with as little empty space as possible, and works the page out again as you add or remove them.",
+    },
+    {
+        name: "sktask", repo: "Shalom-Karr/sktask", stars: 0,
+        lang: "Rust",
+        blurb: "A tiny task manager for Windows that still answers when the computer is stuck. It groups programs, finds the ones that hang and closes them.",
+    },
+    {
+        name: "Markdown viewer", repo: "Shalom-Karr/md-viewer", stars: 1,
+        lang: "Rust",
+        blurb: "Opens, reads and edits .md files on Windows, in a real desktop program with three modes.",
+    },
+    {
+        name: "TV Modes", repo: "Shalom-Karr/tv-modes", stars: 0,
+        lang: "PowerShell",
+        blurb: "Use a TV as a monitor for your Windows laptop: snap zones, 60 Hz, screens that fix themselves, and an optional dashboard.",
+    },
+    {
+        name: "SK Print", repo: "Shalom-Karr/SK-Print", stars: 3,
+        lang: "JavaScript", live: "https://print.shalomkarr.com",
+        blurb: "Send a PDF or picture from anywhere and print it at the printer. A PIN keeps the files private.",
+    },
+    {
+        name: "GroupMe AI Archive", repo: "Shalom-Karr/GroupMe-AI-Archive", stars: 3,
+        lang: "JavaScript",
+        blurb: "Keeps the full history of a GroupMe group, with a dashboard, a points board and an AI helper that answers from the chat.",
+    },
+    {
+        name: "Camp Movie Maker", repo: "Shalom-Karr/camp-movie-maker", stars: 0,
+        lang: "Rust", live: "https://video-tool.shalomkarr.com/",
+        blurb: "Joins a folder of videos into one long movie, with title blocks, music and transitions. For Windows.",
+    },
+    {
+        name: "Video Frame Grabber", repo: "Shalom-Karr/video-frame-grabber", stars: 1,
+        lang: "JavaScript", live: "https://frames.shalomkarr.com",
+        blurb: "Step through a video one frame at a time and save sharp, full-size stills. It works without the internet.",
+    },
 ];
 
 const slug = (label) => label.toLowerCase().replace(/#/g, 'sharp').replace(/\+/g, 'plus').replace(/[^a-z0-9]/g, '');
@@ -454,6 +499,32 @@ const main = async () => {
         console.log(`prerender: baked ${posts.length} blog posts`);
     } catch (err) {
         console.warn(`prerender: WARNING — keeping existing blog markup (${err.message})`);
+    }
+
+    // Service and case-study pages: every services/*.html and work/*.html goes into the sitemap and llms.txt.
+    const read = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.html')).map(f => {
+        const page = fs.readFileSync(path.join(ROOT, dir, f), 'utf8'), pick = re => (page.match(re) || ['', ''])[1].replace(/&amp;/g, '&');
+        return { url: f === 'index.html' ? `/${dir}/` : `/${dir}/${f.slice(0, -5)}`, title: pick(/<title>([^<]*)/).split(' | ')[0], text: pick(/name="description" content="([^"]*)/) };
+    }) : [];
+    const services = read('services'), work = read('work');
+    const pages = [...services, ...work, ...(fs.existsSync(path.join(ROOT, 'device', 'index.html')) ? [{ url: '/device/' }] : [])].map(p => p.url);
+    fs.writeFileSync(path.join(ROOT, 'functions/_lib/pages.js'), `// Pages listed in the sitemap besides the home page and the blog. scripts/prerender.js rewrites this file.\nexport const PAGES = ${JSON.stringify(pages, null, 4)};\n`);
+
+    try {
+        const all = allProjects(await fetchProjects()), posts = await supabaseGet('posts?select=slug,title,excerpt&is_published=eq.true&order=created_at.desc', 'posts');
+        const line = (title, url, text) => `- [${title.trim()}](${url.startsWith('/') ? 'https://shalomkarr.com' + url : url})${text ? ': ' + text.replace(/\s+/g, ' ').trim().slice(0, 220) : ''}`;
+        const about = fs.readFileSync(path.join(ROOT, 'docs/llms-about.md'), 'utf8').trim();
+        const section = (name, lines) => lines.length ? `\n\n## ${name}\n\n${lines.join('\n')}` : '';
+        fs.writeFileSync(path.join(ROOT, 'llms.txt'), about
+            + section('Services', services.map(p => line(p.title, p.url, p.text)))
+            + section('Case studies', work.map(p => line(p.title, p.url, p.text)))
+            + section('Projects', all.map(p => line(p.title, p.url, p.description)))
+            + section('Open source', OPEN_SOURCE.map(p => line(p.name, `https://github.com/${p.repo}`, p.blurb)))
+            + section('What he works with', SKILL_GROUPS.map(g => `- ${g.title}: ${g.items.map(i => i[0]).join(', ')}`))
+            + section('Blog', posts.map(p => line(p.title, `/blog/post/${p.slug}`, p.excerpt))) + '\n');
+        console.log(`prerender: wrote llms.txt with ${all.length} projects and ${posts.length} posts`);
+    } catch (err) {
+        console.warn(`prerender: WARNING — kept the old llms.txt (${err.message})`);
     }
 
     fs.writeFileSync(INDEX, html);

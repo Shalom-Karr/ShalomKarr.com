@@ -9,7 +9,7 @@ const projectHTML = (p, pic) => `<li><a href="${link(p.url)}" target="_blank" re
 // Kept here until the admin list has them (or drops them). Matched by address.
 const EXTRA = [
     { title: 'Camp Movie Maker', url: 'https://video-tool.shalomkarr.com/', description: 'A free Windows program that joins your videos into one long movie, with title blocks, music, transitions and simple editing.' },
-    { title: 'ShalomKarr Filter', url: 'https://github.com/Shalom-Karr/ContentFilter-v2', description: 'A Windows content filter with an agent in Rust and an online dashboard: web address filtering, network blocking and a watchdog that resists tampering. In beta.' },
+    { title: 'ShalomKarr Filter', url: 'https://filter.shalomkarr.com/', description: 'A Windows content filter with an agent in Rust and an online dashboard: web address filtering, network blocking and a watchdog that resists tampering. In beta.' },
     { title: 'Telshe Yeshiva tax credits', url: 'https://telsheyeshiva.edu/sgo', description: 'A giving page for Telshe Yeshiva. It explains the Ohio and federal scholarship tax credits in plain words and works out how much you can give.' },
 ];
 const GONE = ['https://spincyclerentalscleveland.com', 'https://github.com/Shalom-Karr/lockguard', 'https://telsheyeshiva.pages.dev'];

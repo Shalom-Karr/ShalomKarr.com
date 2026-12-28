@@ -15,7 +15,7 @@
 //
 // Matched exactly rather than by suffix: preview deployments are served at
 // <hash>.<project>.pages.dev and must stay reachable for testing.
-const PAGES_HOSTNAME   = 'shalomkarr.pages.dev';
+const OTHER_HOSTNAMES  = ['shalomkarr.pages.dev', 'www.shalomkarr.com'];
 const CANONICAL_ORIGIN = 'https://shalomkarr.com';
 
 export async function onRequest(context) {
@@ -27,7 +27,7 @@ export async function onRequest(context) {
   // one — analytics from pages.dev is worth less than a broken endpoint.
   const navigational = request.method === 'GET' || request.method === 'HEAD';
 
-  if (url.hostname === PAGES_HOSTNAME && navigational) {
+  if (OTHER_HOSTNAMES.includes(url.hostname) && navigational) {
     return Response.redirect(CANONICAL_ORIGIN + url.pathname + url.search, 301);
   }
 
