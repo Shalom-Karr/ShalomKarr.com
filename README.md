@@ -4,6 +4,22 @@ This repository contains the source code for my personal portfolio website, show
 
 **Live Site:** [https://shalomkarr.com/](https://shalomkarr.com)
 
+## Home page
+
+One HTML page, six looks. `index.html` holds the content; `styles/NAME.css` sets the look: `street` (default), `studio`, `clinic`, `wordpress`, `shul`, `paper`. `?style=NAME` picks one and the browser remembers it.
+
+| File | What it does |
+|---|---|
+| `home.js` | Behaviour every style shares: scrolling through the stops, style picker, quick menu, contact form, live lists |
+| `styles/world.js`, `styles/street.js` | The 3D street and its game (stamps, hidden donuts, car paint, race) |
+| `styles/studio.js` | The studio style's moving first screen |
+| `styles/footer.html`, `styles/footer.css` | The footer. `footer.html` is the source copy; paste changes into `index.html` too |
+| `cards.mjs` | Markup for the project, blog and open-source lists, used at build time and in the browser |
+| `assets/three-188.js` | Only the parts of three.js 0.188 that the street uses, bundled with esbuild |
+| `img/og/` | Project share pictures. The build downloads missing ones; a file placed here by hand wins |
+
+To add a stop: add an `<li class="stop">` and a map dot in `index.html`, raise `--n`, and add a builder with the same id to `shops` in `styles/world.js`. Analytics run only on the live site, so previews are not counted.
+
 ## Features
 
 *   **Responsive Design:** Adapts to various screen sizes (desktop, tablet, mobile).

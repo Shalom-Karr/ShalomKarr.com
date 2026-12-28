@@ -186,26 +186,10 @@ const buildSprite = () => {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${symbols.join('')}</svg>`;
 };
 
-const buildSkills = () => SKILL_GROUPS.map(group => {
-    const cards = group.items.map(([label, , brand], i) => {
-        // Stagger the reveal across the row, then stop — a long tail of delays reads as lag.
-        const delay = Math.min(i, 7) * 35;
-        const style = `--brand:${brand}${delay ? `;--reveal-delay:${delay}ms` : ''}`;
-        return `                    <div data-reveal style="${style}" class="skill-card card flex flex-col items-center justify-center p-5 text-center">
-                        <svg class="skill-icon mb-3" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>
-                        <span class="skill-name font-bold text-gray-400 tracking-wide text-xs">${label}</span>
-                    </div>`;
-    }).join('\n');
-
-    return `                <h3 data-reveal class="skills-group-title">${group.title}</h3>
-                <div class="skill-grid mb-14">
-${cards}
-                </div>`;
-}).join('\n\n');
-
-const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-));
+const buildSkills = () => SKILL_GROUPS.map(group =>
+    `<div><dt>${group.title}</dt><dd>${group.items.map(([label]) =>
+        `<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>${label}</span>`).join('')}</dd></div>`
+).join('\n').replace(/ & /g, ' &amp; ');
 
 // Live star counts, fetched once at build time using 2 bulk requests rather than one
 // per repo. The personal-account endpoint returns all repos in a single call; the one
@@ -261,50 +245,6 @@ const fetchStars = async () => {
     return { counts, fetched };
 };
 
-const STAR_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>';
-const GH_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>';
-
-const buildOpenSource = (stars) => OPEN_SOURCE.map((p, i) => {
-    const delay = Math.min(i, 8) * 40;
-    const style = `--brand:${p.color}${delay ? `;--reveal-delay:${delay}ms` : ''}`;
-    const note = p.note
-        ? `\n                    <p class="text-xs text-blue-400/90 font-medium mb-4">${escapeHtml(p.note)}</p>` : '';
-    const live = p.live
-        ? `\n                        <a href="${escapeHtml(p.live)}" target="_blank" rel="noopener noreferrer" class="os-link os-link-live">Live <span aria-hidden="true">↗</span></a>` : '';
-    return `                <div data-reveal style="${style}" class="os-card card flex flex-col p-6">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-400"><span class="w-2.5 h-2.5 rounded-full" style="background:${p.color}"></span>${escapeHtml(p.lang)}</span>
-                        <span class="inline-flex items-center gap-1 text-xs font-mono text-gray-400" title="GitHub stars">${STAR_SVG}${stars[p.repo] ?? p.stars}</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-100 mb-2 font-mono tracking-tight">${escapeHtml(p.name)}</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed grow mb-4">${escapeHtml(p.blurb)}</p>${note}
-                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
-                        <a href="https://github.com/${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="os-link os-link-star" title="Star ${escapeHtml(p.name)} on GitHub">${STAR_SVG} Star</a>
-                        <a href="https://github.com/${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="os-link os-link-src">${GH_SVG} Source</a>${live}
-                    </div>
-                </div>`;
-}).join('\n');
-
-// Must stay byte-identical to projectCardHTML() in script.js, or the client-side
-// revalidation will repaint the grid on every load.
-const projectCardHTML = (p) => {
-    const tags = (p.technologies || [])
-        .map(t => `<span class="tech-pill">${escapeHtml(t)}</span>`).join('');
-    return `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="project-card card group" style="--brand:#3b82f6">
-  <div class="flex justify-between items-start mb-6">
-    <div class="p-3 bg-gray-900/50 rounded-xl border border-gray-700/50 group-hover:border-blue-500/30 transition-colors">
-      <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-    </div>
-    <svg class="w-5 h-5 text-gray-500 group-hover:text-blue-400 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-  </div>
-  <h3 class="text-2xl font-extrabold mb-4 text-gray-100 group-hover:text-blue-400 transition-colors tracking-tight leading-tight">${escapeHtml(p.title)}</h3>
-  <p class="project-desc text-gray-400 mb-8 leading-relaxed text-sm grow">${escapeHtml(p.description)}</p>
-  <div class="mt-auto pt-6 border-t border-gray-700/40 group-hover:border-blue-500/20 transition-colors">
-    <div class="flex flex-wrap gap-2">${tags}</div>
-  </div>
-</a>`;
-};
-
 const supabaseGet = async (query, what) => {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${query}`, {
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
@@ -334,25 +274,39 @@ const fetchPosts = () => supabaseGet(
     'posts'
 );
 
-const POST_ACCENTS = ['#3b82f6', '#a855f7', '#ec4899'];
-
-const postCardHTML = (p, i) => {
-    const date = new Date(p.created_at).toLocaleDateString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-    });
-    const tags = (p.tags || []).slice(0, 3)
-        .map(t => `<span class="tech-pill">${escapeHtml(t)}</span>`).join('');
-    const delay = i * 80;
-
-    return `                    <a href="/blog/post/${escapeHtml(p.slug)}" data-reveal style="--brand:${POST_ACCENTS[i % POST_ACCENTS.length]}${delay ? `;--reveal-delay:${delay}ms` : ''}" class="card group flex flex-col p-6 text-left">
-                        <time datetime="${escapeHtml(p.created_at)}" class="text-xs font-mono text-gray-500 mb-3">${date}</time>
-                        <h3 class="text-lg font-bold text-white mb-2 leading-snug group-hover:text-blue-400 transition-colors">${escapeHtml(p.title)}</h3>
-                        <p class="post-excerpt text-sm text-gray-400 leading-relaxed grow">${escapeHtml(p.excerpt || '')}</p>
-                        <div class="flex flex-wrap gap-2 mt-4">${tags}</div>
-                    </a>`;
+// Each project's share picture (og:image), saved to img/og/ once. A picture placed there by hand wins,
+// so sites without a good share picture use a screenshot. Too small or not card-shaped: no picture.
+const sharePictures = async (projects) => {
+    const dir = path.join(ROOT, 'img', 'og');
+    fs.mkdirSync(dir, { recursive: true });
+    const pics = {};
+    await Promise.all(projects.map(async ({ url }) => {
+        const name = url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const file = path.join(dir, `${name}.webp`);
+        try {
+            if (!fs.existsSync(file)) {
+                const opts = { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; shalomkarr-portfolio-build)' }, signal: AbortSignal.timeout(12000) };
+                const page = await fetch(url, opts);
+                const tag = (await page.text()).match(/<meta[^>]+og:image["'][^>]*>/i);
+                const src = tag && tag[0].match(/content=["']([^"']+)/i);
+                if (!page.ok || !src) return;
+                const sharp = require('sharp');
+                const image = sharp(Buffer.from(await (await fetch(new URL(src[1].replace(/&amp;/g, '&'), page.url), opts)).arrayBuffer()));
+                const { width, height } = await image.metadata();
+                if (width < 1000 || width / height < 1.7 || width / height > 2.1) return;
+                await image.resize(1200, 630, { fit: 'cover' }).webp({ quality: 80 }).toFile(file);
+            }
+            pics[url] = `/img/og/${name}.webp`;
+        } catch (err) {
+            console.warn(`prerender: no share picture for ${url} (${err.message})`);
+        }
+    }));
+    console.log(`prerender: ${Object.keys(pics).length} of ${projects.length} projects have a picture`);
+    return pics;
 };
 
 const main = async () => {
+    const { projectList, postHTML, repoHTML } = await import('../cards.mjs');
     let html = fs.readFileSync(INDEX, 'utf8');
 
     const iconCount = SKILL_GROUPS.reduce((n, g) => n + g.items.length, 0);
@@ -361,12 +315,12 @@ const main = async () => {
     console.log(`prerender: inlined ${iconCount} SVG icons across ${SKILL_GROUPS.length} skill groups`);
 
     const { counts: stars, fetched } = await fetchStars();
-    html = replaceBlock(html, 'OPENSOURCE', buildOpenSource(stars));
+    html = replaceBlock(html, 'OPENSOURCE', OPEN_SOURCE.map(p => repoHTML(p, stars[p.repo] ?? p.stars)).join('\n'));
     console.log(`prerender: baked ${OPEN_SOURCE.length} open-source cards (${fetched} live star counts, ${OPEN_SOURCE.length - fetched} fallback)`);
 
     try {
         const projects = await fetchProjects();
-        html = replaceBlock(html, 'PROJECTS', projects.map(projectCardHTML).join('\n'));
+        html = replaceBlock(html, 'PROJECTS', projectList(projects, await sharePictures(projects)));
         console.log(`prerender: baked ${projects.length} project cards`);
     } catch (err) {
         console.warn(`prerender: WARNING — keeping existing project markup (${err.message})`);
@@ -374,7 +328,7 @@ const main = async () => {
 
     try {
         const posts = await fetchPosts();
-        html = replaceBlock(html, 'POSTS', posts.map(postCardHTML).join('\n'));
+        html = replaceBlock(html, 'POSTS', posts.map(postHTML).join('\n'));
         console.log(`prerender: baked ${posts.length} blog posts`);
     } catch (err) {
         console.warn(`prerender: WARNING — keeping existing blog markup (${err.message})`);
