@@ -283,7 +283,7 @@ const OPEN_SOURCE = [
     {
         name: "AI Number Blocklist", repo: "Shalom-Karr/AI-Number-Blocklist", stars: 8,
         lang: "Data",
-        blurb: "A shared list of more than 15,000 AI robocaller phone numbers, ready to import into call blockers, office phone systems and kosher phone filters.",
+        blurb: "A shared list of more than 44,000 AI robocaller phone numbers, ready to import into call blockers, office phone systems and kosher phone filters.",
     },
     {
         name: "Photo Sheet", repo: "Shalom-Karr/photo-sheet", stars: 3,

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fafc">
+<title>SK Music: a Kosher Music Website | Shalom Karr</title>
+<meta name="description" content="SK Music plays Jewish music from approved artists only. How its search finds Hebrew songs typed in English letters, right inside your browser.">
+<meta name="author" content="Shalom Karr">
+<link rel="canonical" href="https://shalomkarr.com/work/sk-music">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shalomkarr.com/work/sk-music">
+<meta property="og:title" content="SK Music: a Kosher Music Website | Shalom Karr">
+<meta property="og:description" content="SK Music plays Jewish music from approved artists only. How its search finds Hebrew songs typed in English letters, right inside your browser.">
+<meta property="og:image" content="https://shalomkarr.com/img/og/skmusic-shalomkarr-com.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SK Music home page with quick picks and curated playlists">
+<meta property="og:site_name" content="Shalom Karr">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SK Music: a Kosher Music Website | Shalom Karr">
+<meta name="twitter:description" content="SK Music plays Jewish music from approved artists only. How its search finds Hebrew songs typed in English letters, right inside your browser.">
+<meta name="twitter:image" content="https://shalomkarr.com/img/og/skmusic-shalomkarr-com.webp">
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/services/pages.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://shalomkarr.com/work/sk-music#work", "name": "SK Music", "creator": {"@type": "Person", "@id": "https://shalomkarr.com/#person", "name": "Shalom Karr", "url": "https://shalomkarr.com/"}, "about": {"@type": "WebSite", "name": "SK Music", "url": "https://skmusic.shalomkarr.com"}, "url": "https://shalomkarr.com/work/sk-music", "description": "SK Music plays Jewish music from approved artists only. How its search finds Hebrew songs typed in English letters, right inside your browser.", "image": "https://shalomkarr.com/img/og/skmusic-shalomkarr-com.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shalomkarr.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://shalomkarr.com/work/"}, {"@type": "ListItem", "position": 3, "name": "SK Music", "item": "https://shalomkarr.com/work/sk-music"}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="plate" href="/"><img src="/img/opt/avatar-80.webp" width="80" height="80" alt=""><span>Shalom Karr</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/work/">Work</a><a class="wide-only" href="/blog/">Blog</a><a class="wide-only" href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="hero case">
+<nav class="crumbs" aria-label="Breadcrumbs"><ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">SK Music</li></ol></nav>
+<div class="in"><h1>SK Music: find a Hebrew song with English letters</h1>
+<div><p class="lede">My own music player for Jewish music. It has more than 80,000 songs, and every one comes from an artist who was approved first.</p><div class="go"><a class="btn" href="https://skmusic.shalomkarr.com" target="_blank" rel="noopener">Play some music</a></div></div></div>
+<div class="shot"><img src="/img/work/music-700.webp" srcset="/img/work/music-700.webp 700w, /img/work/music.webp 1400w" sizes="(max-width:1300px) 92vw, 1240px" width="1400" height="875" alt="SK Music home page with quick picks and curated playlists" fetchpriority="high"></div>
+</section>
+<section class="sec">
+<div class="row"><h2>Two problems</h2>
+<div class="text"><p>Most filters look at each thing as it goes by and try to decide. In a music app, one wrong guess puts the wrong song in front of a child.</p>
+<p>The second problem is spelling. Song titles are in Hebrew, and people type them in English letters. One person writes “lchaim,” another “lechaim.” An ordinary search finds neither.</p></div></div>
+</section><section class="sec">
+<div class="row"><h2>A list, so there’s nothing to block</h2>
+<div class="text"><p>SK Music has no live filter. It has a fixed list of music from approved artists, and it can only show what’s on that list. If a song isn’t there, it can’t come up in search, in radio or as a suggestion.</p>
+<p>The catalog and the approved artists come from Zemer, a project by alltechdev. I built the website, the player and the search. Songs play through YouTube’s own player.</p></div></div>
+</section><section class="sec mist">
+<div class="row"><h2>How the search works</h2>
+<div class="text"><p>Hebrew is mostly written without vowels. So the search takes the vowels out of what you typed, and then treats letters that people mix up as one: b and v, k and ch, s and sh. It does the same to every title. Both sides end up as a short string of consonants that can be compared.</p>
+<p>For כבקרת, “kevakarat” and the Hebrew title both become <strong>kbkrt</strong>, and they match.</p>
+<p>Weak matches are thrown away. I’d rather show three right songs than thirty guesses.</p>
+<h3>It happens on your device</h3>
+<p>There is no search server. The list arrives once, and your browser does the searching in the background so the page stays smooth. <a href="/blog/post/building-sk-music-hebrew-search-static-workers">The full explanation is on my blog</a>, and <a href="https://github.com/Shalom-Karr/SK-Music" target="_blank" rel="noopener">the source code is on GitHub</a>.</p></div></div>
+</section><section class="sec">
+<div class="row"><h2>Also in the player</h2>
+<dl class="facts"><div><dt>Radio</dt><dd>Keeps playing from any song, artist, album or playlist</dd></div><div><dt>Kid Zone and shiurim</dt><dd>Separate sections, so a child or a learner has a place to start</dd></div><div><dt>Install it</dt><dd>Add it to your phone or computer and it opens like an app</dd></div><div><dt>Share</dt><dd>A link to a song shows that song’s name and picture in the message</dd></div></dl></div>
+</section><section class="sec">
+<h2>Related pages</h2>
+<ul class="more"><li><small>From the blog</small><a href="/blog/post/building-sk-music-hebrew-search-static-workers">Building SK Music: Hebrew-Aware Search That Runs in Your Browser</a></li><li><small>Service</small><a href="/services/custom-apps">Windows and Android apps</a></li><li><small>Project</small><a href="/work/shalomkarr-filter">ShalomKarr Filter</a></li></ul>
+</section>
+</main>
+<footer>
+<section class="end">
+<div><h2>Do your customers spell things five ways?</h2><p>Names, products, Hebrew, Yiddish. If your search keeps saying “nothing found,” I’d like to see it.</p><div class="go"><a class="btn" href="/#contact">Send me a message</a></div></div>
+<ul class="ways" aria-label="Contact"><li><a href="mailto:shalomkarr@gmail.com">shalomkarr@gmail.com</a></li><li><a href="tel:+12164516698">Call 216-451-6698</a></li><li><a href="sms:+12164516698">Send a text</a></li><li><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">See my code on GitHub</a></li></ul>
+</section>
+<div class="foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/#about">About</a></nav><p>© 2026 Shalom Karr, Cleveland, Ohio</p></div>
+</footer>
+<script type="module">if (/(^|\.)shalomkarr\.com$/.test(location.hostname)) import("/analytics.js").then(m => m.initAnalytics());</script>
+</body>
+</html>

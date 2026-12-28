@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fafc">
+<title>Khal Yereim: a Shul Website With Zmanim | Shalom Karr</title>
+<meta name="description" content="How I built the website for Khal Yereim in Cleveland Heights: zmanim worked out in the browser, a next minyan countdown and a chart the gabbai prints.">
+<meta name="author" content="Shalom Karr">
+<link rel="canonical" href="https://shalomkarr.com/work/khal-yereim">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shalomkarr.com/work/khal-yereim">
+<meta property="og:title" content="Khal Yereim: a Shul Website With Zmanim | Shalom Karr">
+<meta property="og:description" content="How I built the website for Khal Yereim in Cleveland Heights: zmanim worked out in the browser, a next minyan countdown and a chart the gabbai prints.">
+<meta property="og:image" content="https://shalomkarr.com/img/og/khalyereim-com.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khal Yereim home page showing the shul building under its Hebrew name">
+<meta property="og:site_name" content="Shalom Karr">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khal Yereim: a Shul Website With Zmanim | Shalom Karr">
+<meta name="twitter:description" content="How I built the website for Khal Yereim in Cleveland Heights: zmanim worked out in the browser, a next minyan countdown and a chart the gabbai prints.">
+<meta name="twitter:image" content="https://shalomkarr.com/img/og/khalyereim-com.webp">
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/services/pages.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "@id": "https://shalomkarr.com/work/khal-yereim#work", "name": "Khal Yereim", "creator": {"@type": "Person", "@id": "https://shalomkarr.com/#person", "name": "Shalom Karr", "url": "https://shalomkarr.com/"}, "about": {"@type": "WebSite", "name": "Khal Yereim", "url": "https://khalyereim.com"}, "url": "https://shalomkarr.com/work/khal-yereim", "description": "How I built the website for Khal Yereim in Cleveland Heights: zmanim worked out in the browser, a next minyan countdown and a chart the gabbai prints.", "image": "https://shalomkarr.com/img/og/khalyereim-com.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shalomkarr.com/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://shalomkarr.com/work/"}, {"@type": "ListItem", "position": 3, "name": "Khal Yereim", "item": "https://shalomkarr.com/work/khal-yereim"}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="plate" href="/"><img src="/img/opt/avatar-80.webp" width="80" height="80" alt=""><span>Shalom Karr</span></a>
+<nav aria-label="Main"><a href="/services/">Services</a><a href="/work/">Work</a><a class="wide-only" href="/blog/">Blog</a><a class="wide-only" href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="hero case">
+<nav class="crumbs" aria-label="Breadcrumbs"><ol><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li><li aria-current="page">Khal Yereim</li></ol></nav>
+<div class="in"><h1>Khal Yereim: the right time for Mincha</h1>
+<div><p class="lede">The website of a full-service shul in Cleveland Heights, in Hebrew and English.</p><div class="go"><a class="btn" href="https://khalyereim.com" target="_blank" rel="noopener">Visit Khal Yereim</a></div></div></div>
+<div class="shot"><img src="/img/work/shul-700.webp" srcset="/img/work/shul-700.webp 700w, /img/work/shul.webp 1400w" sizes="(max-width:1300px) 92vw, 1240px" width="1400" height="875" alt="Khal Yereim home page showing the shul building under its Hebrew name" fetchpriority="high"></div>
+</section>
+<section class="sec">
+<div class="row"><h2>The problem</h2>
+<div class="text"><p>The shul has several minyanim a day, and their times move. Sunday is different from Monday. Fast days, Rosh Chodesh and legal holidays each change something. The gabbaim also had to hang a printed chart every week, and they were rebuilding it by hand in Word or Excel.</p></div></div>
+</section><section class="sec">
+<div class="row"><h2>What I built</h2>
+<div class="text"><p>The home page answers one question first. It names the next minyan and counts down to it. Under that are today’s times for Shachris, Mincha and Maariv, and the day’s shiurim.</p>
+<p>The full zmanim page lists the day from Alos to Tzeis with the minyanim in their places between the zmanim. You can choose another date.</p>
+<p>Around the schedule are the things a shul office deals with all week: mikvah card requests, donations by card or Zelle, schedule archives and announcements by email.</p></div></div>
+</section><section class="sec mist">
+<div class="row"><h2>How it works</h2>
+<div class="text"><p>The browser does the calculating. It starts from the shul’s location and uses the KosherZmanim library for the astronomy, and daylight saving takes care of itself. The shul’s own customs sit on top as rules. For example, Shacharis moves on legal holidays because most people are off work.</p>
+<h3>The printed chart</h3>
+<p>The chart appears on screen at the size of a real sheet of letter paper. If Mincha moves by five minutes for an event, the gabbai clicks the time and types over it. The changed time gets a blue mark so nobody misses it. The marks and buttons disappear on paper.</p>
+<p>The code and the reasons behind it are in <a href="/blog/post/building-khal-yereim-digital-home">my post about building the site</a>.</p></div></div>
+</section><section class="sec">
+<div class="row"><h2>It grew into a screen on the wall</h2>
+<div class="text"><p>The same schedule went onto a TV in the back of the shul, and that became a project of its own. <a href="/work/luach-shul-display">Read about Luach, the display board</a>.</p><p><a class="shot" href="/work/luach-shul-display"><img src="/img/work/luach-700.webp" srcset="/img/work/luach-700.webp 700w, /img/work/luach.webp 1400w" sizes="(max-width:820px) 92vw, 44vw" width="1400" height="875" alt="A Luach display board at a second shul" loading="lazy" decoding="async"></a></p></div></div>
+</section>
+<section class="sec">
+<h2>Related pages</h2>
+<ul class="more"><li><small>Service</small><a href="/services/shul-website-design">Shul and yeshiva websites</a></li><li><small>From the blog</small><a href="/blog/post/building-khal-yereim-digital-home">Building the Digital Home for Khal Yereim: Halachic Calculations and Print-Ready Zmanim</a></li><li><small>Project</small><a href="/work/torah-life-kollel">Torah Life Kollel</a></li></ul>
+</section>
+</main>
+<footer>
+<section class="end">
+<div><h2>Does your gabbai still type the chart?</h2><p>Send me a photo of it. I’ll tell you what could be worked out by itself.</p><div class="go"><a class="btn" href="/#contact">Send me a message</a></div></div>
+<ul class="ways" aria-label="Contact"><li><a href="mailto:shalomkarr@gmail.com">shalomkarr@gmail.com</a></li><li><a href="tel:+12164516698">Call 216-451-6698</a></li><li><a href="sms:+12164516698">Send a text</a></li><li><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">See my code on GitHub</a></li></ul>
+</section>
+<div class="foot"><nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/#about">About</a></nav><p>© 2026 Shalom Karr, Cleveland, Ohio</p></div>
+</footer>
+<script type="module">if (/(^|\.)shalomkarr\.com$/.test(location.hostname)) import("/analytics.js").then(m => m.initAnalytics());</script>
+</body>
+</html>
