@@ -4,7 +4,7 @@ import { allProjects, projectList, postHTML } from '/cards.mjs';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STYLE = document.documentElement.dataset.style || 'street', rides = ['street', 'studio', 'bold'].includes(STYLE); // these turn scrolling into a trip past the projects
+const STYLE = document.documentElement.dataset.style || 'studio', rides = ['street', 'studio', 'bold'].includes(STYLE); // these turn scrolling into a trip past the projects
 const live = location.hostname === 'shalomkarr.com' || location.hostname.endsWith('.pages.dev');
 const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
 
@@ -51,6 +51,7 @@ function honk() {
         o.connect(g).connect(audio.destination); o.start(t + s); o.stop(t + s + d + 0.05);
     }
 }
+if (STYLE !== 'street') { $('.foot-end h2').textContent = 'Thanks for looking around.'; $('.fe-do [data-go]').lastChild.data = 'Back to the top'; }
 if (rides && STYLE !== 'street') $('.first [data-go]').textContent = 'See the work';
 if (!rides) for (const a of $$('.first [data-go]')) { a.href = '?style=street'; a.removeAttribute('data-go'); }
 if (rides) {

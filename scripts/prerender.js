@@ -22,84 +22,199 @@ const INDEX = path.join(ROOT, 'index.html');
 const SUPABASE_URL = 'https://qvoxpfigbukidlmshiei.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2b3hwZmlnYnVraWRsbXNoaWVpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTAyOTM2OTEsImV4cCI6MjA2NTg2OTY5MX0.CEbyeIw6QiMxbLBhU7x7Re7SL_unWJMyaJQPS9y-k60';
 
-// [label, simple-icons export, accent colour]
-//
-// The accent is chosen here rather than taken from simple-icons: several brands ship a
-// near-black hex (Java/OpenJDK, Angular, Ember, Three.js, Discourse, SQLite) that would
-// be invisible against the dark background.
-// Icons simple-icons doesn't carry (SQL isn't a brand). Value is a 24x24 path, filled
-// via the same currentColor CSS as the brand glyphs. Referenced as 'custom:<key>'.
+// [label, icon]. The icon is a simple-icons export, or 'custom:name' from the list below for things without a brand icon.
 const CUSTOM_ICONS = {
+    phone: 'M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.5-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .7-.3 1z',
+    router: 'M4 13h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM11 4h2v8h-2zM7 7h2v5H7zm8 0h2v5h-2z',
+    bolt: 'M13 2 4 14h6l-1 8 9-12h-6z',
+    shield: 'M12 2 4 5v6c0 5 3.400 9.700 8 11 4.600-1.300 8-6 8-11V5z',
+    plug: 'M7 2h2v5h6V2h2v5h2v4a7 7 0 0 1-6 6.900V22h-2v-4.100A7 7 0 0 1 5 11V7h2z',
+    mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V21h2v-3.100A7 7 0 0 0 19 11z',
+    prompt: 'm4 5 7 7-7 7-1.600-1.600L7.800 12 2.400 6.600zm8 12h10v2.300H12z',
+    cloud: 'M19.400 10A7.500 7.500 0 0 0 5.400 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .400-10z',
+    film: 'M4 4h16v16H4zm6 4v8l6-4z',
+    window: 'M3 5l8-1.200V11.400H3zm9-1.300L21 2.300v9.100h-9zM3 12.600h8v7.600L3 19zm9 0h9v9.100l-9-1.400z',
     // Stacked-cylinder database glyph (Material "database").
     sql: 'M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36v2.81zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2z',
 };
 
 const SKILL_GROUPS = [
     {
+        title: 'What I do',
+        items: [
+            ['Websites and apps', 'custom:window'],
+            ['AI integrations', 'custom:bolt'],
+            ['AI operations', 'custom:cloud'],
+            ['Workflow automation', 'custom:plug'],
+            ['Security testing', 'custom:shield'],
+            ['Phone systems', 'custom:phone'],
+        ],
+    },
+    {
         title: 'Languages',
         items: [
-            ['JavaScript', 'siJavascript', '#F7DF1E'],
-            ['TypeScript', 'siTypescript', '#3178C6'],
-            ['Python',     'siPython',     '#3776AB'],
-            ['Go',         'siGo',         '#00ADD8'],
-            ['Rust',       'siRust',       '#DEA584'],
-            ['Ruby',       'siRuby',       '#CC342D'],
-            ['Kotlin',     'siKotlin',     '#7F52FF'],
-            ['C',          'siC',          '#A8B9CC'],
-            ['Java',       'siOpenjdk',    '#E76F00'],
-            ['SQL',        'custom:sql',   '#38BDF8'],
-            ['HTML5',      'siHtml5',      '#E34F26'],
-            ['CSS',        'siCss',        '#3D8FD1'],
+            ['JavaScript', 'siJavascript'],
+            ['TypeScript', 'siTypescript'],
+            ['Python', 'siPython'],
+            ['Go', 'siGo'],
+            ['Rust', 'siRust'],
+            ['C#', 'siSharp'],
+            ['C', 'siC'],
+            ['C++', 'siCplusplus'],
+            ['Java', 'siOpenjdk'],
+            ['Kotlin', 'siKotlin'],
+            ['Ruby', 'siRuby'],
+            ['SQL', 'custom:sql'],
+            ['PowerShell', 'custom:prompt'],
+            ['Bash', 'siGnubash'],
+            ['HTML', 'siHtml5'],
+            ['CSS', 'siCss'],
         ],
     },
     {
-        title: 'Frontend & Frameworks',
+        title: 'Websites and apps',
         items: [
-            ['Tailwind',  'siTailwindcss', '#06B6D4'],
-            ['Sass/SCSS', 'siSass',        '#CC6699'],
-            ['Angular',   'siAngular',     '#E23237'],
-            ['Ember.js',  'siEmberdotjs',  '#E04E39'],
-            ['Alpine.js', 'siAlpinedotjs', '#8BC0D0'],
-            ['Vite',      'siVite',        '#9135FF'],
-            ['Three.js',  'siThreedotjs',  '#D1D5DB'],
-            ['PWA',       'siPwa',         '#8B5CF6'],
+            ['Tailwind', 'siTailwindcss'],
+            ['Sass', 'siSass'],
+            ['Angular', 'siAngular'],
+            ['Ember.js', 'siEmberdotjs'],
+            ['Alpine.js', 'siAlpinedotjs'],
+            ['Vite', 'siVite'],
+            ['Astro', 'siAstro'],
+            ['Three.js', 'siThreedotjs'],
+            ['Installable web apps', 'siPwa'],
+            ['Chrome extensions', 'siGooglechrome'],
+            ['Discourse plugins', 'siDiscourse'],
         ],
     },
     {
-        title: 'Backend, Data & Platform',
+        title: 'Servers and data',
         items: [
-            ['Node.js',     'siNodedotjs',          '#5FA04E'],
-            ['Supabase',    'siSupabase',           '#3FCF8E'],
-            ['PostgreSQL',  'siPostgresql',         '#6C8EF5'],
-            ['SQLite',      'siSqlite',             '#4FA6D8'],
-            ['MySQL',       'siMysql',              '#4479A1'],
-            ['Flask',       'siFlask',              '#3BABC3'],
-            ['Cloudflare',  'siCloudflare',         '#F38020'],
-            ['Workers',     'siCloudflareworkers',  '#F6821F'],
-            ['WebAssembly', 'siWebassembly',        '#7C6BF5'],
-            ['Netlify',     'siNetlify',            '#00C7B7'],
+            ['Node.js', 'siNodedotjs'],
+            ['Deno', 'siDeno'],
+            ['Flask', 'siFlask'],
+            ['Supabase', 'siSupabase'],
+            ['PostgreSQL', 'siPostgresql'],
+            ['SQLite', 'siSqlite'],
+            ['MySQL', 'siMysql'],
+            ['Pandas', 'siPandas'],
+            ['NumPy', 'siNumpy'],
+            ['Chart.js', 'siChartdotjs'],
+            ['WebAssembly', 'siWebassembly'],
         ],
     },
     {
-        title: 'Libraries, Data & AI',
+        title: 'Cloud and hosting',
         items: [
-            ['Chart.js',  'siChartdotjs',   '#FF6384'],
-            ['Pandas',    'siPandas',       '#A78BFA'],
-            ['NumPy',     'siNumpy',        '#4DABCF'],
-            ['Selenium',  'siSelenium',     '#43B02A'],
-            ['Gemini',    'siGooglegemini', '#8E75B2'],
-            ['Claude',    'siAnthropic',    '#D97757'],
+            ['Cloudflare Workers', 'siCloudflareworkers'],
+            ['Cloudflare Pages', 'siCloudflarepages'],
+            ['Cloudflare Tunnel', 'siCloudflare'],
+            ['AWS', 'custom:cloud'],
+            ['Google Cloud', 'siGooglecloud'],
+            ['Google Workspace admin', 'siGoogle'],
+            ['Netlify', 'siNetlify'],
+            ['Ubuntu servers', 'siUbuntu'],
+            ['Windows Server', 'custom:window'],
         ],
     },
     {
-        title: 'Tooling & Ecosystem',
+        title: 'AI I work with',
         items: [
-            ['Git',          'siGit',         '#F03C2E'],
-            ['NPM',          'siNpm',         '#CB3837'],
-            ['Google Cloud', 'siGooglecloud', '#4285F4'],
-            ['Discourse',    'siDiscourse',   '#D1D5DB'],
-            ['Android',      'siAndroid',     '#3DDC84'],
-            ['FFmpeg',       'siFfmpeg',      '#4E9A06'],
+            ['Claude', 'siClaude'],
+            ['Claude Code', 'siClaudecode'],
+            ['Claude API', 'siAnthropic'],
+            ['ChatGPT', 'custom:bolt'],
+            ['Codex', 'custom:prompt'],
+            ['Gemini', 'siGooglegemini'],
+            ['Gemini CLI', 'custom:prompt'],
+            ['Google AI Studio', 'siGooglegemini'],
+            ['Antigravity', 'custom:bolt'],
+            ['Vertex AI', 'siGooglecloud'],
+            ['Muse', 'custom:bolt'],
+            ['Copilot bots', 'custom:bolt'],
+            ['MCP servers', 'siModelcontextprotocol'],
+            ['Teams of agents', 'custom:bolt'],
+            ['Voice agents', 'custom:mic'],
+            ['Speech to text', 'custom:mic'],
+            ['Text to speech', 'custom:mic'],
+            ['Prompt writing', 'custom:prompt'],
+            ['Testing AI answers', 'custom:shield'],
+            ['Local AI tools', 'custom:window'],
+        ],
+    },
+    {
+        title: 'Systems I connect',
+        items: [
+            ['Payroll', 'custom:plug'],
+            ['Applicant tracking', 'custom:plug'],
+            ['Practice management', 'custom:plug'],
+            ['CRMs', 'custom:plug'],
+            ['Intake boards', 'custom:plug'],
+            ['E-signatures', 'custom:plug'],
+            ['Online fax', 'custom:phone'],
+            ['Healthcare claims (837)', 'custom:plug'],
+            ['Claim payments (835)', 'custom:plug'],
+            ['Scheduling', 'custom:plug'],
+            ['Time clocks', 'custom:plug'],
+            ['Gmail', 'siGmail'],
+            ['Google Drive', 'siGoogledrive'],
+            ['Google Sheets', 'siGooglesheets'],
+            ['Google Chat', 'siGooglechat'],
+            ['GroupMe', 'siGroupme'],
+            ['WhatsApp', 'siWhatsapp'],
+            ['Prayer times and Jewish calendars', 'custom:plug'],
+            ['Donation pages', 'custom:plug'],
+        ],
+    },
+    {
+        title: 'Phones and networks',
+        items: [
+            ['Telnyx', 'custom:phone'],
+            ['SIP calling', 'custom:phone'],
+            ['Moving phone numbers', 'custom:phone'],
+            ['Text messaging', 'custom:phone'],
+            ['Call transcription', 'custom:mic'],
+            ['Routers', 'custom:router'],
+            ['DNS', 'custom:router'],
+            ['IP cameras', 'custom:router'],
+        ],
+    },
+    {
+        title: 'Windows and Android',
+        items: [
+            ['Kernel drivers', 'custom:shield'],
+            ['Network filtering', 'custom:shield'],
+            ['Tauri desktop apps', 'siTauri'],
+            ['.NET', 'siDotnet'],
+            ['Android apps', 'siAndroid'],
+            ['Kiosks', 'custom:window'],
+            ['Reverse engineering with Ghidra', 'custom:bolt'],
+        ],
+    },
+    {
+        title: 'Automation and testing',
+        items: [
+            ['Playwright', 'custom:bolt'],
+            ['Selenium', 'siSelenium'],
+            ['Web scraping', 'custom:bolt'],
+            ['Google Apps Script', 'siGoogleappsscript'],
+            ['GitHub Actions', 'siGithubactions'],
+            ['pytest', 'siPytest'],
+            ['Git', 'siGit'],
+            ['npm', 'siNpm'],
+            ['Payroll and records integrations', 'custom:plug'],
+        ],
+    },
+    {
+        title: 'Video and marketing',
+        items: [
+            ['Remotion', 'custom:film'],
+            ['FFmpeg', 'siFfmpeg'],
+            ['DaVinci Resolve', 'siDavinciresolve'],
+            ['Search engine work', 'siGoogle'],
+            ['Google Ads', 'siGoogleads'],
+            ['Meta Ads', 'siMeta'],
+            ['MailerLite', 'custom:plug'],
         ],
     },
 ];
@@ -122,7 +237,7 @@ const OPEN_SOURCE = [
     },
     {
         name: 'SK Music', repo: 'Shalom-Karr/SK-Music', stars: 9,
-        lang: 'JavaScript', color: '#F7DF1E', live: 'https://skmusic.shalomkarr.workers.dev/',
+        lang: 'JavaScript', color: '#F7DF1E', live: 'https://skmusic.shalomkarr.com/',
         blurb: 'A kosher filtered music client on Cloudflare Workers — a build-baked catalog, Hebrew-aware search that runs entirely in the browser, and an installable PWA. No search backend.',
     },
     {
@@ -167,7 +282,7 @@ const OPEN_SOURCE = [
     },
 ];
 
-const slug = (label) => label.toLowerCase().replace(/[^a-z0-9]/g, '');
+const slug = (label) => label.toLowerCase().replace(/#/g, 'sharp').replace(/\+/g, 'plus').replace(/[^a-z0-9]/g, '');
 
 const replaceBlock = (html, name, body) => {
     const start = `<!--${name}:START-->`;
@@ -194,8 +309,8 @@ const buildSprite = () => {
 };
 
 const buildSkills = () => SKILL_GROUPS.map(group =>
-    `<div><dt>${group.title}</dt><dd>${group.items.map(([label]) =>
-        `<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>${label}</span>`).join('')}</dd></div>`
+    `<div><dt>${group.title}</dt><dd>${group.items.map(([label, icon]) =>
+        `<span${icon.startsWith('custom:') ? ' class="plain"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${slug(label)}"/></svg>${label}</span>`).join('')}</dd></div>`
 ).join('\n').replace(/ & /g, ' &amp; ');
 
 // Live star counts, fetched once at build time using 2 bulk requests rather than one
