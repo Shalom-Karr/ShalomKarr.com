@@ -1,4 +1,5 @@
 // "Studio" style: real captures of the sites stand in depth, and scrolling moves the camera past them.
+import { glass } from './glass.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -109,9 +110,10 @@ export function start({ stage, stops, place, goTo }) {
             const r = img.getBoundingClientRect(); img.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg'); img.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
         }, on);
     }
+    const plain = glass(document.querySelector('.top'));
     draw(0); wake();
     return {
         drive() { if (!running) draw(0); },
-        stop() { off.abort(); eye.disconnect(); running = false; stage.style.removeProperty('--open'); made.forEach(p => p.remove()); shots.forEach(s => s.removeAttribute('style')); stops.forEach(s => { const f = s.querySelector('.shot'); if (f) f.hidden = false; }); },
+        stop() { off.abort(); plain(); eye.disconnect(); running = false; stage.style.removeProperty('--open'); made.forEach(p => p.remove()); shots.forEach(s => s.removeAttribute('style')); stops.forEach(s => { const f = s.querySelector('.shot'); if (f) f.hidden = false; }); },
     };
 }

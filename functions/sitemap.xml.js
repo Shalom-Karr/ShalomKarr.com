@@ -10,6 +10,7 @@
 // to context.env for environments where the build hasn't run.
 
 import { PAGES } from './_lib/pages.js';
+import { CARDS } from './_lib/share-cards.js';
 import { SUPABASE_URL as BUILT_URL, SUPABASE_ANON_KEY as BUILT_KEY } from './_lib/supabase-config.js';
 
 function xmlEscape(s) {
@@ -70,13 +71,14 @@ export async function onRequest(context) {
   }
 
   const entries = [
-    { loc: `${origin}/`,              lastmod: today, changefreq: 'monthly', priority: '1.0' },
+    { loc: `${origin}/`, image: '/img/share/home.jpg', lastmod: today, changefreq: 'monthly', priority: '1.0' },
     { loc: `${origin}/blog/`,         lastmod: today, changefreq: 'daily',   priority: '0.9' },
     { loc: `${origin}/blog/about/`,   lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { loc: `${origin}/blog/contact/`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
-    ...PAGES.map(path => ({ loc: origin + path, lastmod: today, changefreq: 'monthly', priority: '0.9' })),
+    ...PAGES.map(path => ({ loc: origin + path, image: path === '/device/' ? '/device/share.jpg' : `/img/share/${path.replace(/^\/|\/$/g, '').replace(/\//g, '-')}.jpg`, lastmod: today, changefreq: 'monthly', priority: '0.9' })),
     ...posts.map(p => ({
       loc: `${origin}/blog/post/${encodeURIComponent(p.slug)}`,
+      image: CARDS.has(p.slug) && `/img/share/blog/${p.slug}.jpg`,
       lastmod: (p.created_at || today + 'T00:00:00Z').slice(0, 10),
       changefreq: 'monthly',
       priority: '0.8',
@@ -93,12 +95,13 @@ export async function onRequest(context) {
                      (diag.fetchError ? ` fetchError="${diag.fetchError}"` : '');
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entries.map(e => `  <url>
     <loc>${xmlEscape(e.loc)}</loc>
     <lastmod>${e.lastmod}</lastmod>
     <changefreq>${e.changefreq}</changefreq>
-    <priority>${e.priority}</priority>
+    <priority>${e.priority}</priority>${e.image ? `
+    <image:image><image:loc>${xmlEscape(origin + e.image)}</image:loc></image:image>` : ''}
   </url>`).join('\n')}
 </urlset>
 `;

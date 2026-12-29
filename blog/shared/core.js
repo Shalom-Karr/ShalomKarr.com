@@ -195,7 +195,6 @@ async function trackView(post) {
             }, { headers: { Prefer: 'return=representation', Accept: 'application/vnd.pgrst.object+json' } });
             view = { post: post.id, id: (await r.json()).id, seconds: 0, depth: 0 };
         } catch (e) { console.warn(e); return; }
-        fetch('https://api.ipify.org?format=json').then(r => r.ok ? r.json() : null).then(j => j?.ip && write('PATCH', 'blog_post_views?id=eq.' + view.id, { ip_address: j.ip })).catch(() => {});
     }
     let last = Date.now();
     const depth = () => { const h = root.scrollHeight - root.clientHeight; view.depth = Math.max(view.depth, h > 0 ? Math.min(100, Math.round(root.scrollTop / h * 100)) : 0); };

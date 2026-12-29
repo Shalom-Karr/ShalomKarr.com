@@ -52,6 +52,7 @@ export function seoOf(p, share) {
 }
 export const seoHTML = s => `<title>${esc(s.title)}</title>
 <meta name="description" content="${esc(s.desc)}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${esc(s.link)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shalom Karr">
@@ -62,10 +63,12 @@ export const seoHTML = s => `<title>${esc(s.title)}</title>
 <meta property="og:image" content="${esc(s.image)}">${s.own ? '' : `
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">`}
+<meta property="og:image:alt" content="${esc(s.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(s.title)}">
 <meta name="twitter:description" content="${esc(s.desc)}">
 <meta name="twitter:image" content="${esc(s.image)}">
+<meta name="twitter:image:alt" content="${esc(s.title)}">
 <meta property="article:published_time" content="${esc(s.ld.datePublished)}">
 <meta property="article:modified_time" content="${esc(s.ld.dateModified)}">
 <script type="application/ld+json" id="seo-jsonld">${json(s.ld)}</script>`;

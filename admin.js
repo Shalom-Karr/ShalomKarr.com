@@ -1,5 +1,6 @@
 // admin.js
 import { supabase } from './supabase-client.js';
+import { showVisitors } from './admin-visitors.js';
 
 // --- DOM Elements ---
 const loginSection = document.getElementById('login-section');
@@ -9,14 +10,6 @@ const loginError = document.getElementById('login-error');
 const logoutButton = document.getElementById('logout-button');
 
 // Tab Elements
-const tabLogs = document.getElementById('tab-logs');
-const tabProjects = document.getElementById('tab-projects');
-const tabAnalytics = document.getElementById('tab-analytics');
-const contentLogs = document.getElementById('content-logs');
-const contentProjects = document.getElementById('content-projects');
-const contentAnalytics = document.getElementById('content-analytics');
-const tabClicks = document.getElementById('tab-clicks');
-const contentClicks = document.getElementById('content-clicks');
 
 // Projects Elements
 const projectsList = document.getElementById('projects-list');
@@ -33,10 +26,6 @@ const descriptionInput = document.getElementById('description');
 const selectedTagsContainer = document.getElementById('selected-tags');
 const techDropdown = document.getElementById('tech-dropdown');
 const newTechInput = document.getElementById('new-tech-input');
-
-// Visitor Logs Elements
-const visitorLogsBody = document.getElementById('visitor-logs-body');
-const refreshLogsButton = document.getElementById('refresh-logs-button');
 
 // Analytics Elements
 const totalViewsEl = document.getElementById('total-views');
@@ -113,9 +102,9 @@ const checkSession = async () => {
 const loadInitialData = async () => {
     await Promise.all([
         loadTechnologies(),
-        loadProjects(),
-        loadVisitorLogs()
+        loadProjects()
     ]);
+    switchTab(location.hash.slice(1) || 'overview');
 };
 
 const loadTechnologies = async () => {
@@ -202,32 +191,6 @@ const saveProjectOrder = async () => {
         return;
     }
     await loadProjects();
-};
-
-const loadVisitorLogs = async () => {
-    visitorLogsBody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-center text-gray-500">Loading...</td></tr>';
-    
-    // page_visits carries two timestamps: visited_at (schema.sql, DEFAULT NOW()) and a
-    // later-added created_at. tracker.js sets neither, so only visited_at is guaranteed
-    // populated on every row — order and display by that one.
-    const { data, error } = await supabase
-        .from('page_visits')
-        .select('*')
-        .order('visited_at', { ascending: false })
-        .limit(50);
-
-    if (error) {
-        console.error("Error loading logs:", error);
-        if (error.code === "42703") {
-            // Specific error for missing column
-            visitorLogsBody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-center text-red-400">Database Error: Missing "visited_at" column in "page_visits" table. Please update Supabase.</td></tr>';
-        } else {
-            visitorLogsBody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-red-500">Error: ${error.message}</td></tr>`;
-        }
-        return;
-    }
-
-    renderVisitorLogs(data);
 };
 
 const loadBlogAnalytics = async () => {
@@ -549,34 +512,6 @@ const showUploadStatus = (message, type) => {
 
 // --- Rendering ---
 
-const renderVisitorLogs = (logs) => {
-    visitorLogsBody.innerHTML = '';
-    if (logs.length === 0) {
-        visitorLogsBody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-center text-gray-500">No logs found.</td></tr>';
-        return;
-    }
-
-    logs.forEach(log => {
-        const row = document.createElement('tr');
-        row.className = 'hover:bg-gray-700 transition-colors';
-        
-        const ts = log.visited_at || log.created_at;
-        const date = ts ? new Date(ts).toLocaleString() : 'N/A';
-        // Safe access to meta in case it's null
-        const browser = log.meta?.browser || 'Unknown';
-        const os = log.meta?.os || 'Unknown';
-        const duration = log.duration_seconds ? `${log.duration_seconds}s` : 'Active/Unfinished';
-
-        row.innerHTML = `
-            <td class="px-4 py-3 text-gray-300">${date}</td>
-            <td class="px-4 py-3 text-blue-300 font-mono text-xs">${log.ip_address}</td>
-            <td class="px-4 py-3 text-gray-400 text-xs">${browser} on ${os}</td>
-            <td class="px-4 py-3 text-right text-gray-300">${duration}</td>
-        `;
-        visitorLogsBody.appendChild(row);
-    });
-};
-
 const escAttr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -804,224 +739,16 @@ const handleAddNewTech = async (event) => {
 
 
 // --- Tab Switching ---
+const VISITOR_TABS = ['overview', 'people', 'clicks', 'pages'];
 const switchTab = (tab) => {
-    // Update tab buttons
-    const allTabButtons = document.querySelectorAll('.tab-button');
-    allTabButtons.forEach(btn => {
-        btn.classList.remove('text-blue-400', 'border-b-2', 'border-blue-400');
-        btn.classList.add('text-gray-400');
-    });
-
-    // Update content
-    const allTabContent = document.querySelectorAll('.tab-content');
-    allTabContent.forEach(content => content.classList.add('hidden'));
-
-    if (tab === 'logs') {
-        tabLogs.classList.remove('text-gray-400');
-        tabLogs.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-        contentLogs.classList.remove('hidden');
-    } else if (tab === 'projects') {
-        tabProjects.classList.remove('text-gray-400');
-        tabProjects.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-        contentProjects.classList.remove('hidden');
-    } else if (tab === 'analytics') {
-        tabAnalytics.classList.remove('text-gray-400');
-        tabAnalytics.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-        contentAnalytics.classList.remove('hidden');
-        // Load analytics when tab is shown
-        loadBlogAnalytics();
-    } else if (tab === 'images') {
-        tabImages.classList.remove('text-gray-400');
-        tabImages.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-        contentImages.classList.remove('hidden');
-        // Load images when tab is shown
-        loadImages();
-    } else if (tab === 'clicks') {
-        tabClicks.classList.remove('text-gray-400');
-        tabClicks.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-        contentClicks.classList.remove('hidden');
-        loadClicks();
-    }
+    if (!document.getElementById(`tab-${tab}`)) tab = 'overview';
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+    const shown = VISITOR_TABS.includes(tab) ? 'visitors' : tab;
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('hidden', c.id !== `content-${shown}`));
+    history.replaceState(null, '', `#${tab}`);
+    if (shown === 'visitors') showVisitors(tab);
+    if (tab === 'analytics') loadBlogAnalytics();
 };
-
-// The whole dashboard arrives from one RPC. Aggregating in Postgres beats
-// pulling every row into the browser and grouping it here, and it stays fast
-// as the table grows.
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-const loadClicks = async () => {
-    const host = document.getElementById('clicks-panels');
-
-    // A pulsing skeleton reads as "working" far better than the word Loading, and
-    // it holds the layout so nothing jumps when the data lands.
-    const skeletonCard = 'h-24 rounded-xl bg-gray-800/60 animate-pulse';
-    const skeletonPanel = 'h-48 rounded-xl bg-gray-800/60 animate-pulse';
-    host.innerHTML = `
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-            ${Array(8).fill(`<div class="${skeletonCard}"></div>`).join('')}
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${Array(4).fill(`<div class="${skeletonPanel}"></div>`).join('')}
-        </div>`;
-
-    const days = Number(document.getElementById('clicksRange')?.value || 30);
-    const { data, error } = await supabase.rpc('site_dashboard_summary', {
-        p_days: days, p_limit: 15,
-    });
-
-    if (error) {
-        const hint = error.code === '42883' || error.code === '42P01'
-            ? '<br><span class="text-gray-400">Run supabase/site_events.sql — the table and function do not exist yet.</span>'
-            : '';
-        host.innerHTML = `<div class="rounded-xl border border-red-900/50 bg-red-950/30 p-8 text-center text-red-400">Error: ${esc(error.message)}${hint}</div>`;
-        return;
-    }
-
-    const d = data || {};
-    const t = d.totals || {};
-    const r = d.rates || {};
-    const n = (v) => Number(v || 0).toLocaleString();
-
-    // One accent per stat, cohesive rather than a rainbow: cyan family with a
-    // couple of warm outliers so the eye can group them.
-    const stat = (label, value, sub, accent = 'text-cyan-300') => `
-        <div class="group relative rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 overflow-hidden
-                    transition hover:border-gray-600 hover:bg-gray-800/70">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent
-                        opacity-0 group-hover:opacity-100 transition"></div>
-            <p class="text-[11px] uppercase tracking-wider text-gray-500">${label}</p>
-            <p class="mt-1 text-3xl font-bold tracking-tight tabular-nums ${accent}">${value}</p>
-            ${sub ? `<p class="mt-1 text-xs text-gray-500">${sub}</p>` : ''}
-        </div>`;
-
-    // A titled panel with a small accent dot, so every block reads as one system.
-    const panel = (title, inner, span = '') => `
-        <div class="rounded-xl border border-gray-700/60 bg-gray-800/40 p-4 ${span}">
-            <h3 class="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>${title}
-            </h3>${inner}</div>`;
-
-    const bars = (title, rows, fmt = (k) => k, span = '') => {
-        const list = rows || [];
-        const max = Math.max(1, ...list.map((x) => Number(x.n)));
-        const inner = list.length ? list.map((x) => {
-            const pct = (Number(x.n) / max) * 100;
-            return `
-                <div class="mb-2.5 last:mb-0">
-                    <div class="mb-1 flex items-baseline justify-between gap-2 text-xs">
-                        <span class="truncate text-gray-300">${esc(fmt(x.key)) || '<span class="text-gray-600">—</span>'}</span>
-                        <span class="shrink-0 tabular-nums text-gray-500">${n(x.n)}</span>
-                    </div>
-                    <div class="h-2 overflow-hidden rounded-full bg-gray-900/70">
-                        <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"
-                             style="width:${pct.toFixed(1)}%"></div>
-                    </div>
-                </div>`;
-        }).join('') : '<p class="py-6 text-center text-xs text-gray-600">No data yet</p>';
-        return panel(title, inner, span);
-    };
-
-    // day x hour heatmap. Non-zero cells get a floor opacity so a single visit is
-    // still visible next to a busy hour, and there is a legend.
-    const heat = (() => {
-        const cells = d.heatmap || [];
-        const max = Math.max(1, ...cells.map((c) => Number(c.n)));
-        const at = (dow, h) => Number(cells.find((c) => c.dow === dow && c.hour === h)?.n || 0);
-        const days3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        const grid = `
-            <div class="overflow-x-auto"><table class="border-separate" style="border-spacing:2px"><tbody>
-            ${days3.map((name, dow) => `<tr>
-                <td class="pr-2 text-right text-[10px] text-gray-500">${name}</td>
-                ${Array.from({ length: 24 }, (_, h) => {
-                    const v = at(dow, h);
-                    const o = v ? 0.15 + 0.85 * (v / max) : 0;
-                    return `<td title="${name} ${h}:00 — ${v} event${v === 1 ? '' : 's'}"
-                        style="background:${v ? `rgba(34,211,238,${o.toFixed(3)})` : 'rgba(255,255,255,0.03)'}"
-                        class="h-3.5 w-3.5 rounded-sm"></td>`;
-                }).join('')}
-            </tr>`).join('')}
-            <tr><td></td>${Array.from({ length: 24 }, (_, h) =>
-                `<td class="text-center text-[9px] text-gray-600">${h % 6 === 0 ? h : ''}</td>`).join('')}</tr>
-            </tbody></table></div>
-            <div class="mt-3 flex items-center gap-1.5 text-[10px] text-gray-500">
-                Less
-                ${[0.03, 0.25, 0.5, 0.75, 1].map((o) =>
-                    `<span class="h-2.5 w-2.5 rounded-sm" style="background:rgba(34,211,238,${o})"></span>`).join('')}
-                More
-            </div>`;
-        return panel('When people visit', grid, 'md:col-span-2');
-    })();
-
-    const badge = (ev) => ({
-        outbound: 'bg-amber-500/15 text-amber-300 ring-amber-500/30',
-        click: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
-        exit: 'bg-gray-500/15 text-gray-400 ring-gray-500/30',
-        view: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
-    }[ev] || 'bg-gray-500/15 text-gray-400 ring-gray-500/30');
-
-    const recent = (d.recent || []).slice(0, 40).map((e) => `
-        <tr class="border-b border-gray-800/70 transition hover:bg-gray-800/40">
-            <td class="whitespace-nowrap px-3 py-2 text-gray-500">${new Date(e.created_at).toLocaleString()}</td>
-            <td class="px-3 py-2"><span class="rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset ${badge(e.event)}">${esc(e.event)}</span></td>
-            <td class="max-w-[10rem] truncate px-3 py-2 text-gray-300">${esc(e.path || '')}</td>
-            <td class="max-w-[12rem] truncate px-3 py-2 text-gray-400">${esc(e.label || '')}</td>
-            <td class="whitespace-nowrap px-3 py-2 font-mono text-gray-400">${esc(e.ip || '—')}</td>
-            <td class="whitespace-nowrap px-3 py-2 text-gray-500">${esc([e.city, e.country].filter(Boolean).join(', '))}</td>
-            <td class="whitespace-nowrap px-3 py-2 text-gray-500">${esc(e.browser)} · ${esc(e.device)}</td>
-        </tr>`).join('');
-
-    const groupHead = (label) =>
-        `<h4 class="mb-3 text-[11px] font-semibold uppercase tracking-widest text-gray-500">${label}</h4>`;
-
-    host.innerHTML = `
-        ${groupHead('Overview')}
-        <div class="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-            ${stat('Visitors', n(t.visitors), `${n(t.returning)} returning`)}
-            ${stat('Sessions', n(t.sessions), `${r.events_per_session || 0} events each`, 'text-violet-300')}
-            ${stat('Page views', n(t.pageviews), `${n(t.today)} today`)}
-            ${stat('Clicks', n(t.clicks), `${n(t.outbound)} outbound`, 'text-amber-300')}
-            ${stat('Bounce rate', `${r.bounce_pct || 0}%`, 'single-event sessions', 'text-rose-300')}
-            ${stat('Avg session', `${r.avg_session_min || 0} min`)}
-            ${stat('Unique IPs', n(t.visitors_ip))}
-            ${stat('Total events', n(t.events), `last ${d.range_days} days`, 'text-emerald-300')}
-        </div>
-
-        ${groupHead('Traffic')}
-        <div class="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            ${bars('Top pages', d.by_path)}
-            ${bars('Most clicked', d.by_click)}
-            ${bars('Referrers', d.by_referrer, (k) => { try { return new URL(k).hostname; } catch { return k; } })}
-            ${bars('Countries', d.by_country)}
-            ${heat}
-        </div>
-
-        ${groupHead('Audience')}
-        <div class="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            ${bars('Browsers', d.by_browser)}
-            ${bars('Devices', d.by_device)}
-            ${bars('Operating systems', d.by_os)}
-            ${bars('Screen sizes', d.by_screen)}
-        </div>
-
-        ${groupHead('Live feed')}
-        <div class="rounded-xl border border-gray-700/60 bg-gray-800/40 p-4">
-            <div class="overflow-x-auto custom-scroll">
-                <table class="min-w-full text-left text-xs">
-                    <thead class="text-[10px] uppercase tracking-wider text-gray-500">
-                        <tr class="border-b border-gray-700/60">
-                            <th class="px-3 py-2 font-medium">Time</th><th class="px-3 py-2 font-medium">Event</th>
-                            <th class="px-3 py-2 font-medium">Path</th><th class="px-3 py-2 font-medium">Label</th>
-                            <th class="px-3 py-2 font-medium">IP</th>
-                            <th class="px-3 py-2 font-medium">Location</th><th class="px-3 py-2 font-medium">Client</th>
-                        </tr>
-                    </thead>
-                    <tbody>${recent || '<tr><td colspan="7" class="px-3 py-10 text-center text-gray-600">No events yet.</td></tr>'}</tbody>
-                </table>
-            </div>
-        </div>`;
-};
-
 
 // --- Event Listeners ---
 loginForm.addEventListener('submit', handleLogin);
@@ -1032,16 +759,10 @@ document.getElementById('cancel-order-btn')?.addEventListener('click', loadProje
 modalClose.addEventListener('click', closeModal);
 modalCancel.addEventListener('click', closeModal);
 projectForm.addEventListener('submit', handleFormSubmit);
-refreshLogsButton.addEventListener('click', loadVisitorLogs);
 refreshAnalyticsButton.addEventListener('click', loadBlogAnalytics);
 
 // Tab switching
-tabLogs.addEventListener('click', () => switchTab('logs'));
-tabProjects.addEventListener('click', () => switchTab('projects'));
-tabAnalytics.addEventListener('click', () => switchTab('analytics'));
-tabClicks?.addEventListener('click', () => switchTab('clicks'));
-document.getElementById('clicksRange')?.addEventListener('change', loadClicks);
-document.getElementById('refresh-clicks-button')?.addEventListener('click', loadClicks);
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
 projectsList.addEventListener('click', (e) => {
     const btn = e.target.closest('button');

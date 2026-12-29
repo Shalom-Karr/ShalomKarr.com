@@ -97,5 +97,6 @@ document.addEventListener('phonewallpaper', e => { const s = document.documentEl
 await mount(document.getElementById('phone'));
 if (matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches) openPhone();
 </script>
+<script type="module">if (/(^|\.)shalomkarr\.com$/.test(location.hostname)) import("/analytics.js").then(m => m.initAnalytics());</script>
 </body>
 </html>

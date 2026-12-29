@@ -98,21 +98,23 @@ page=f'''<!DOCTYPE html>
 <meta name="description" content="{M}">
 <meta name="author" content="Shalom Karr">
 {icons}
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://shalomkarr.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shalomkarr.com/">
 <meta property="og:title" content="{T}">
 <meta property="og:description" content="{M}">
-<meta property="og:image" content="https://shalomkarr.com/img/opt/karr-street.jpg">
+<meta property="og:image" content="https://shalomkarr.com/img/share/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A 3D street of small shops with a yellow car, and the name Shalom Karr">
+<meta property="og:image:alt" content="Shalom Karr: I build websites, apps and Windows tools in Cleveland, Ohio. Beside it, two websites he built">
 <meta property="og:site_name" content="Shalom Karr">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{T}">
 <meta name="twitter:description" content="{M}">
-<meta name="twitter:image" content="https://shalomkarr.com/img/opt/karr-street.jpg">
+<meta name="twitter:image" content="https://shalomkarr.com/img/share/home.jpg">
+<meta name="twitter:image:alt" content="Shalom Karr: I build websites, apps and Windows tools in Cleveland, Ohio. Beside it, two websites he built">
 {_ld()}
 <script>
 if (location.hostname === 'shalomkarr.netlify.app') location.replace(location.href.replace('shalomkarr.netlify.app', 'shalomkarr.com'));
