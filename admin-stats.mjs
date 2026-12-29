@@ -92,3 +92,20 @@ export function clickTable(list) {
     }
     return [...m.values()].map(r => ({ ...r, people: r.who.size, where: [...r.pages].sort((a, b) => b[1] - a[1]).map(x => x[0]) })).sort((a, b) => b.n - a.n);
 }
+
+const clicksOf = list => list.flatMap(p => p.acts.filter(e => e.event !== 'interact' && e.href).map(e => ({ ...e, who: p.key })));
+const tally = (rows, more) => ({ ...more, n: rows.length, people: new Set(rows.map(e => e.who)).size, last: Math.max(0, ...rows.map(e => e.t)) });
+const byUse = (a, b) => b.n - a.n || b.people - a.people || a.name.localeCompare(b.name);
+
+// How often each project was opened. projects: [{ name, url }], every one of them, so the ones nobody opened show too.
+export function projectTable(list, projects, keyOf) {
+    const groups = Map.groupBy(clicksOf(list).filter(e => /^https?:/.test(e.href)), e => keyOf(e.href));
+    return [...new Map(projects.map(p => [keyOf(p.url), p]))].map(([key, p]) => tally(groups.get(key) || [], p)).sort(byUse);
+}
+
+// How often each style was picked, and how long people stay on the home page in it. styles: [{ key, name }]
+export function styleTable(list, styles) {
+    const picks = Map.groupBy(clicksOf(list), e => new URLSearchParams(e.href.split('?')[1]?.split('#')[0]).get('style') || '');
+    const seen = list.flatMap(p => p.visits.flatMap(v => v.pages.filter(g => g.path === '/' && g.style).map(g => ({ ...g, who: p.key }))));
+    return styles.map(s => { const used = seen.filter(g => g.style === s.key); return tally(picks.get(s.key) || [], { ...s, seen: new Set(used.map(g => g.who)).size, typical: median(used.map(g => g.secs)) }); }).sort(byUse);
+}

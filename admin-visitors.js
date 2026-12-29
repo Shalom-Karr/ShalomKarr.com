@@ -1,7 +1,8 @@
 // The visitor screens of the admin page: who came, how long they stayed and what they did.
 // Reads site_events as the signed-in admin and works everything out here, so a new question needs no database change.
 import { supabase } from './supabase-client.js';
-import { people, between, totals, pageTable, clickTable, count, reached } from './admin-stats.mjs';
+import { people, between, totals, pageTable, clickTable, projectTable, styleTable, count, reached } from './admin-stats.mjs';
+import { allProjects, projectKey } from './cards.mjs';
 
 const DAY = 864e5, PAGE = 1000, MOST = 40000, LIVE_MS = 2 * 60e3 + 15e3;
 const COLUMNS = 'id,created_at,event,path,referrer,ip,country,city,region,user_agent,browser,os,device,screen,session,visitor,label,href,section,duration_s,meta';
@@ -44,6 +45,7 @@ async function refresh() {
     const days = state.days, first = state.loaded !== days;
     if (first) $('v-body').innerHTML = '<p class="v-empty">Loading visitors…</p>';
     try {
+        await named;
         if (first) { const got = await load(); if (days !== state.days) return; Object.assign(state, got, { loaded: days }); }
         else {
             const top = state.rows.reduce((n, r) => Math.max(n, r.id), 0);
@@ -56,6 +58,16 @@ async function refresh() {
     } catch (e) { $('v-body').innerHTML = `<p class="v-empty">The visitors couldn’t be loaded: ${esc(e.message)}</p>`; }
     finally { state.busy = false; if (days !== state.days) refresh(); }
 }
+
+// The names of every project and style, asked for once.
+const names = { projects: [], styles: [] };
+const named = (async () => {
+    const [web, home] = await Promise.all([supabase.from('profile_websites').select('title,url'), fetch('/').then(r => r.text()).catch(() => '')]);
+    const page = new DOMParser().parseFromString(home, 'text/html');
+    const repos = [...page.querySelectorAll('.open li')].map(li => ({ name: li.querySelector('h3')?.textContent, url: li.querySelector('.repo a')?.href })).filter(r => r.name && /^https?:/.test(r.url));
+    names.projects = [...repos, ...allProjects(web.data || []).map(p => ({ name: p.title, url: p.url }))];
+    names.styles = [...page.querySelectorAll('[data-style-pick]')].map(a => ({ key: a.dataset.stylePick, name: a.querySelector('b').textContent }));
+})().catch(e => console.warn('Names of projects and styles:', e));
 
 const mine = p => state.mine.includes(p.key);
 function pick() {
@@ -94,6 +106,8 @@ ${card(day ? 'People each hour' : 'People each day', 'Point at a bar for its num
 <details><summary>Show the numbers as a table</summary><div class="v-scroll"><table class="v-table"><thead><tr><th>${day ? 'Hour' : 'Day'}</th><th class="n">People</th><th class="n">Typical stay</th></tr></thead><tbody>${slots.map(s => `<tr><td>${s.name}</td><td class="n">${s.n}</td><td class="n">${s.n ? long(s.typical) : ''}</td></tr>`).join('')}</tbody></table></div></details>`, true)}
 ${card('How long visits last', 'Time the page was open and in use.', `<ul class="v-list">${stay.map(s => `<li style="--w:${s.n / most * 100}%"><span>${s.key}</span><b>${num(s.n)}</b></li>`).join('')}</ul>`)}
 ${card('Where they came from', 'The site or link that brought each visit.', bars(count(visits, v => v.from || 'Typed the address, or unknown')))}
+${card('Projects opened most', 'How many times each project was opened.', bars(projectTable(now, names.projects, projectKey).filter(p => p.n).map(p => ({ key: p.name, n: p.n })), 'Nobody opened a project in these days.'))}
+${card('Styles picked most', 'How many times each style was chosen.', bars(styleTable(now, names.styles).filter(s => s.n).map(s => ({ key: s.name, n: s.n })), 'Nobody picked a style in these days.'))}
 ${card('Where they are', 'People in each place, worked out from their internet address.', bars(count(now, nameOf)))}
 ${card('What they use', 'People on each kind of device and browser.', bars(count(now, p => `${({ mobile: 'Phone', tablet: 'Tablet', desktop: 'Computer' })[p.device] || 'Unknown'}, ${p.browser}`)))}
 </div>`;
@@ -132,8 +146,13 @@ function peopleView(got) {
 }
 function clicksView({ now }) {
     const all = clickTable(now), rowsOf = (list, none) => list.length ? `<div class="v-scroll"><table class="v-table stack"><thead><tr><th>What</th><th class="n">Times</th><th class="n">People</th><th>On which page</th><th class="n">Last time</th></tr></thead><tbody>${list.slice(0, 40).map(c => `<tr><td>${esc(c.label)}${c.href && !/^[#/]/.test(c.href) ? `<small>${esc(c.href)}</small>` : ''}</td><td class="n" data-h="Times">${num(c.n)}</td><td class="n" data-h="People">${num(c.people)}</td><td data-h="On which page">${esc(c.where[0] === '/' ? 'Home page' : c.where[0])}${c.where.length > 1 ? ` and ${c.where.length - 1} more` : ''}</td><td class="n" data-h="Last time">${when(c.last)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="v-empty">${none}</p>`;
-    const of = k => all.filter(c => c.kind === k);
-    return `<div class="v-grid">${card('Trying to reach you', 'Calls, emails, texts and forms.', rowsOf(of('contact'), 'Nobody yet in these days.'), true)}${card('Projects and links they opened', 'Links that left your site.', rowsOf(of('out'), 'Nothing yet.'), true)}${card('Buttons and links on your site', 'What people press while they look around.', rowsOf(of('site'), 'Nothing yet.'), true)}${card('Other things they did', 'Forms, searches, copying and videos. What they typed is never saved.', rowsOf(of('did'), 'Nothing yet.'), true)}</div>`;
+    const projects = projectTable(now, names.projects, projectKey), styles = styleTable(now, names.styles), known = new Set(names.projects.map(p => projectKey(p.url)));
+    const of = k => all.filter(c => c.kind === k && !(k === 'out' && known.has(projectKey(c.href))) && !(k === 'site' && /[?&]style=/.test(c.href)));
+    const never = (list, what) => { const none = list.filter(x => !x.n); return none.length ? `<details><summary>${some(none.length, what)} nobody ${what === 'style' ? 'picked' : 'opened'} in these days</summary><p>${none.map(x => esc(x.name)).join(', ')}</p></details>` : ''; };
+    const table = (heads, rows, none) => rows.length ? `<div class="v-scroll"><table class="v-table stack"><thead><tr>${heads.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td class="n" data-h="${heads[i]}">${c}</td>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="v-empty">${none}</p>`;
+    return `<div class="v-grid">${card('Trying to reach you', 'Calls, emails, texts and forms.', rowsOf(of('contact'), 'Nobody yet in these days.'), true)}${card('Projects they opened', 'Every way of opening a project counts, from any page.', table(['Project', 'Times', 'People', 'Last time'], projects.filter(p => p.n).map(p => [`${esc(p.name)}<small>${esc(p.url)}</small>`, num(p.n), num(p.people), when(p.last)]), 'Nobody opened a project in these days.') + never(projects, 'project'), true)}
+${card('Styles they picked', 'Used by also counts people who only saw the home page in that style, such as Studio, the first one. That and the typical stay count from December 28, 2026.', table(['Style', 'Times picked', 'People who picked it', 'Used by', 'Typical stay'], styles.filter(s => s.n || s.seen).map(s => [esc(s.name), num(s.n), num(s.people), some(s.seen, 'person', 'people'), s.seen ? long(s.typical) : '']), 'Nobody picked a style in these days.') + never(styles.filter(s => !s.seen), 'style'), true)}
+${card('Other links they opened', 'Links that left your site and aren’t in your project list.', rowsOf(of('out'), 'Nothing yet.'), true)}${card('Buttons and links on your site', 'What people press while they look around.', rowsOf(of('site'), 'Nothing yet.'), true)}${card('Other things they did', 'Forms, searches, copying and videos. What they typed is never saved.', rowsOf(of('did'), 'Nothing yet.'), true)}</div>`;
 }
 function pagesView({ now }) {
     const list = pageTable(now), parts = Object.entries(list.find(p => p.path === '/')?.sections || {}).map(([key, n]) => ({ key, n })).sort((a, b) => b.n - a.n).slice(0, 10);

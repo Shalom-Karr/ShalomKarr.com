@@ -1,6 +1,7 @@
 // node tests/admin-stats.test.mjs
 import assert from 'node:assert/strict';
-import { people, between, totals, pageTable, clickTable, reached, sourceOf, median } from '../admin-stats.mjs';
+import { projectKey } from '../cards.mjs';
+import { projectTable, styleTable, people, between, totals, pageTable, clickTable, reached, sourceOf, median } from '../admin-stats.mjs';
 const T = Date.parse('2026-12-28T12:00:00Z'); let id = 0;
 const e = (min, event, more = {}) => ({ id: ++id, created_at: new Date(T + min * 60e3).toISOString(), event, path: '/', visitor: 'a', session: 's1', ip: '1.1.1.1', country: 'US', region: 'Ohio', city: 'Cleveland', browser: 'Chrome', device: 'mobile', ...more });
 const rows = [
@@ -21,4 +22,13 @@ const t = totals(all.filter(p => !p.bot)); assert.equal(t.people, 3); assert.equ
 const home = pageTable(all).find(p => p.path === '/'); assert.equal(home.people, 5); assert.equal(home.read, 60);
 assert.deepEqual(clickTable(all).find(c => c.label === 'Call').where, ['/work/']); assert.equal(clickTable(all).find(c => c.label === 'Call').kind, 'contact');
 assert.equal(reached({ event: 'interact', label: 'Pressed send on a form' }), 'sent a form'); assert.equal(sourceOf('not a url'), ''); assert.equal(median([]), 0); assert.equal(median([1, 3]), 2);
+const more = people([
+    e(200, 'view', { visitor: 'g', session: 's6', meta: { pv: 'q1', style: 'bold' } }), e(200, 'outbound', { visitor: 'g', session: 's6', label: 'SK Tools long text', href: 'https://sk-tools.pages.dev/', meta: { pv: 'q1' } }),
+    e(201, 'outbound', { visitor: 'g', session: 's6', label: 'Open', href: 'https://tools.shalomkarr.com', meta: { pv: 'q1' } }), e(201, 'click', { visitor: 'g', session: 's6', label: 'Bold', href: '?style=bold', meta: { pv: 'q1' } }),
+    e(202, 'click', { visitor: 'h', session: 's7', label: 'Kids', href: '/?style=kids#x' }), e(203, 'click', { visitor: 'g', session: 's6', label: 'Kids', href: '?style=kids', meta: { pv: 'q1' } }), e(204, 'exit', { visitor: 'g', session: 's6', duration_s: 40, meta: { pv: 'q1' } }),
+]);
+const tools = projectTable(more, [{ name: 'SK Tools', url: 'https://tools.shalomkarr.com/' }, { name: 'Quiet one', url: 'https://example.com' }], projectKey);
+assert.deepEqual(tools.map(p => [p.name, p.n, p.people]), [['SK Tools', 2, 1], ['Quiet one', 0, 0]]);
+const worn = styleTable(more, [{ key: 'studio', name: 'Studio' }, { key: 'bold', name: 'Bold' }, { key: 'kids', name: 'Kids' }]);
+assert.deepEqual(worn.map(s => [s.name, s.n, s.people, s.seen, s.typical]), [['Kids', 2, 2, 0, 0], ['Bold', 1, 1, 1, 40], ['Studio', 0, 0, 0, 0]]);
 console.log('admin-stats: all checks passed');
