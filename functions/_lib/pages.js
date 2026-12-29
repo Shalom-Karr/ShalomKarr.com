@@ -1,0 +1,27 @@
+// Pages listed in the sitemap besides the home page and the blog. scripts/prerender.js rewrites this file.
+export const PAGES = [
+    "/services/aba-therapy-website-design",
+    "/services/ai-integration",
+    "/services/business-phone-systems",
+    "/services/custom-apps",
+    "/services/",
+    "/services/shul-website-design",
+    "/services/web-design-cleveland",
+    "/services/website-security-testing",
+    "/services/workflow-automation",
+    "/work/addressit-led",
+    "/work/baltimore-community-resource-network",
+    "/work/camp-movie-maker",
+    "/work/every-child-aba",
+    "/work/",
+    "/work/khal-yereim",
+    "/work/luach-shul-display",
+    "/work/new-bridges-aba",
+    "/work/on-target-aba",
+    "/work/shalomkarr-filter",
+    "/work/silverblue-connections",
+    "/work/sk-music",
+    "/work/torah-life-kollel",
+    "/work/ys-handymen",
+    "/device/"
+];

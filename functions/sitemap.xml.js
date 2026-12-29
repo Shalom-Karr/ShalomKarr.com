@@ -9,6 +9,7 @@
 // scripts/inject-env.js (see _lib/supabase-config.js). We fall back
 // to context.env for environments where the build hasn't run.
 
+import { PAGES } from './_lib/pages.js';
 import { SUPABASE_URL as BUILT_URL, SUPABASE_ANON_KEY as BUILT_KEY } from './_lib/supabase-config.js';
 
 function xmlEscape(s) {
@@ -73,6 +74,7 @@ export async function onRequest(context) {
     { loc: `${origin}/blog/`,         lastmod: today, changefreq: 'daily',   priority: '0.9' },
     { loc: `${origin}/blog/about/`,   lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { loc: `${origin}/blog/contact/`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
+    ...PAGES.map(path => ({ loc: origin + path, lastmod: today, changefreq: 'monthly', priority: '0.9' })),
     ...posts.map(p => ({
       loc: `${origin}/blog/post/${encodeURIComponent(p.slug)}`,
       lastmod: (p.created_at || today + 'T00:00:00Z').slice(0, 10),

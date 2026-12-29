@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Shalom Karr</title>
+<!-- Preview: remove this robots line when the option goes live. -->
+<meta name="robots" content="noindex">
+<meta name="description" id="seo-description" content="Things Shalom Karr built, how he built them, and guides so you can too.">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Rubik:ital,wght@0,400..900;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="e.css">
+<link rel="modulepreload" href="props.js"><link rel="modulepreload" href="scenes.js"><link rel="modulepreload" href="core.js">
+<script type="module" src="stage.js" blocking="render"></script>
+</head>
+<body>
+<a class="skip" href="#all" data-open>Skip to the list of all posts</a>
+<header class="bar">
+<a class="brand" href="/"><img src="/img/opt/avatar-160.webp" width="44" height="44" alt="">Shalom Karr</a>
+<button class="burger" type="button" popovertarget="menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main"><a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500V14h-5v6.500H5a1 1 0 0 1-1-1z"/></svg>Home</a><a href="/services/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4 4 0 0 1 5-1.500l-2.800 2.800.9 1.700 1.700.2L21 8a4.200 4.200 0 0 1-6 4.800L8 19.800a2 2 0 0 1-3-3l7-6.800a4 4 0 0 1 2.500-3.500z"/></svg>Services</a><a href="/work/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Work</a><a href="index.html" aria-current=page><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>Blog</a><a href="about.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 21c.5-4.500 3.500-6.500 7.500-6.500s7 2 7.500 6.500"/></svg>About</a><a href="contact.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></nav>
+</header>
+<main id="main">
+<h1 class="vh">Shalom Karr’s blog</h1>
+<section class="stage" data-stage aria-roledescription="carousel" aria-label="Posts, newest first"></section>
+<div class="deck" data-deck>
+<button class="btn" type="button" data-open><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4" width="7.500" height="7" rx="1.500"/><rect x="13" y="4" width="7.500" height="7" rx="1.500"/><rect x="3.500" y="13" width="7.500" height="7" rx="1.500"/><rect x="13" y="13" width="7.500" height="7" rx="1.500"/></svg><span data-count>All posts</span></button>
+<div class="road" data-road><input type="range" min="0" max="0" value="0" step="1" aria-label="Drive through the posts"></div>
+<div class="step"><button class="btn lt" type="button" data-newer><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Newer</button><button class="btn lt" type="button" data-older>Older<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+</div>
+<p class="vh" role="status" data-now></p>
+<section class="all" id="all" aria-label="All posts" hidden>
+<form class="find" data-find role="search">
+<label class="q"><span class="vh">Search posts</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input type="search" name="q" placeholder="Search posts" autocomplete="off"></label>
+<label><span class="vh">Topic</span><select name="tag"><option value="">Every topic</option></select></label>
+<label class="d"><span class="vh">Month</span><select name="date"><option value="">Any month</option></select></label>
+<label><span class="vh">Order</span><select name="sort"><option value="">Newest first</option><option value="old">Oldest first</option><option value="liked">Most liked</option><option value="read">Most read</option><option value="short">Quickest to read</option></select></label>
+<button class="btn" type="button" data-close><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+</form>
+<div class="top"><h2 data-status role="status">All posts</h2><button type="button" data-clear hidden>Show every post</button></div>
+<div class="topics" data-topics></div>
+<div class="grid" data-grid></div>
+</section>
+</main>
+<noscript><p style="padding:20px">This page needs JavaScript to load the posts.</p></noscript>
+</body>
+</html>

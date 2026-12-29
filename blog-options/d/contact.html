@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Shalom Karr</title>
+<!-- Preview: remove this robots line when the design goes live. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Write, call or text Shalom Karr in Cleveland, Ohio.">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<meta name="theme-color" content="#101c46">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Limelight&amp;family=Shrikhand&amp;family=Alfa+Slab+One&amp;family=Yeseva+One&amp;family=Courier+Prime:wght@700&amp;family=Abril+Fatface&amp;family=Righteous&amp;family=Oleo+Script:wght@700&amp;family=UnifrakturCook:wght@700&amp;text=%20%26BCDFIKLNORSTVabcdefghiklmnopqrstuwy&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Bangers&amp;family=Bodoni+Moda:opsz,wght@6..96,700..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="contact.css">
+<script type="module" src="contact.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the letter</a>
+<header class="top">
+<a class="plate" href="/">Shalom Karr</a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav id="nav" aria-label="Main"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="index.html">Blog</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</header>
+<main>
+<section class="street" aria-label="The postbox beside the kiosk">
+<div data-back></div>
+<div class="corner">
+<div id="main" tabindex="-1"><h1>Drop me a letter</h1><p class="lead">Friends, questions and new projects are all welcome. I usually answer within 24 to 48 hours.</p>
+<form id="contact-form" class="letter">
+<div class="addr"><p>To Shalom Karr<br>The newsstand, Karr Street<br>Cleveland, Ohio</p><div class="stamp"></div></div>
+<div class="two"><label>Your name<input type="text" name="from_name" required autocomplete="name"></label><label>Your email<input type="email" name="from_email" required autocomplete="email"></label></div>
+<label>Subject <small>(you can leave this out)</small><input type="text" name="subject"></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<div class="send"><button class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg>Post the letter</button><p>This is a preview. The letter won’t be sent.</p><p id="contact-status" role="status" aria-live="polite"></p></div>
+</form></div>
+<div class="box"></div>
+</div>
+<canvas class="fx" aria-hidden="true"></canvas>
+</section>
+<section class="paperpage"><h2>Classifieds</h2><p><span>Six more ways to reach me</span><span>Cleveland, Ohio</span><span>In a hurry? Email me directly</span></p>
+<ul class="ads"><li><a href="mailto:shalomkarr@gmail.com"><i data-ad="email"></i><div><strong>Letters answered</strong><span>Email <u>shalomkarr@gmail.com</u></span></div></a></li><li><a href="tel:+12164516698"><i data-ad="call"></i><div><strong>Phone, still works</strong><span>Call <u>216-451-6698</u></span></div></a></li><li><a href="sms:+12164516698"><i data-ad="text"></i><div><strong>Few words? Text</strong><span>Send a text to <u>216-451-6698</u></span></div></a></li><li><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener"><i data-ad="github"></i><div><strong>Code, free to good home</strong><span>See it on <u>GitHub</u></span></div></a></li><li><a href="https://forums.jtechforums.org/u/Shalom_Karr" target="_blank" rel="noopener"><i data-ad="forum"></i><div><strong>Phone trouble? Ask</strong><span>Find me on <u>JTech Forums</u></span></div></a></li><li><a href="https://groupme.com/join_group/104645931/ycyf6NC1" target="_blank" rel="noopener"><i data-ad="group"></i><div><strong>Company wanted</strong><span>Join the chat on <u>GroupMe</u></span></div></a></li></ul>
+<div class="also"><div><h3>Wanted</h3><ul><li>Freelance projects</li><li>Collaborations</li><li>Job opportunities</li><li>Technical discussions</li><li>Feedback and ideas</li></ul></div><div><h3>Lost</h3><p>One yellow car, last seen on the cover of a magazine. If you find it on <a href="index.html">the racks</a>, please leave it where it is.</p></div><div><h3>For hire</h3><p>Websites, AI that does real work, security tests and phone systems. See <a href="/services/">what I can build for you</a>.</p></div></div>
+</section>
+</main>
+<footer class="foot">
+<div data-foot></div>
+<h2>Thanks for stopping at the box.</h2>
+<p>While you’re here, take something to read.</p>
+<ul><li><a href="contact.html">Write to me</a></li><li><a href="index.html">The racks</a></li><li><a href="about.html">Who runs this</a></li><li><a href="/work/">My work</a></li><li><a href="/services/">What I can build for you</a></li><li><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">GitHub</a></li><li><button type="button" data-keys>Keyboard shortcuts</button></li></ul>
+</footer>
+<noscript><p style="padding:20px">This page needs JavaScript to load.</p></noscript>
+</body>
+</html>

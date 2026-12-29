@@ -1,0 +1,56 @@
+/* Covers. Everything is sized from the cover's own width, so one drawing works on the rack, in the hand and on the post. */
+.cv{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--g);color:var(--h);border-radius:2px;text-align:left;line-height:1;font-family:Archivo,system-ui,sans-serif;font-stretch:88%;letter-spacing:-.01em;isolation:isolate;-webkit-font-smoothing:antialiased}
+.cv *{pointer-events:none}.cv>span{display:block}.cv .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;font-family:Archivo,sans-serif}
+.cv .mh{position:absolute;z-index:1;color:var(--t);white-space:nowrap;line-height:.9}
+.cv .tg{position:absolute;font-size:3.1cqw;font-weight:600;color:var(--t);letter-spacing:0}
+.cv .no{position:absolute;font-size:3.1cqw;font-weight:600;letter-spacing:0;color:var(--t);display:flex!important;gap:2cqw}
+.cv .wd{position:absolute;display:flex!important;flex-direction:column;gap:2.4cqw}
+.cv strong{font-weight:800;text-wrap:balance;overflow-wrap:break-word;letter-spacing:-.025em;font-size:var(--fs)}
+.z1{--fs:13.4cqw}.z2{--fs:11cqw}.z3{--fs:9.2cqw}.z4{--fs:7.8cqw}
+.cv .dk{font-size:4.700cqw;font-weight:500;line-height:1.18;text-wrap:balance;letter-spacing:0}
+.cv .ln{display:none;font-size:3.7cqw;font-weight:600;line-height:1.2}
+.cv .tg,.cv .no{display:none!important}
+@container (min-width:236px){.cv .no{display:flex!important}.cv .tg{display:block!important}}
+@container (min-width:300px){.cv .ln{display:flex;flex-wrap:wrap;gap:1cqw 4cqw}.cv .ln span{display:flex;align-items:center;gap:1.8cqw}.cv .ln span:before{content:"";width:1.7cqw;height:1.7cqw;border-radius:50%;background:var(--a)}}
+/* paper: a spine, a sheen and a little grain */
+.cv .gl{position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,#0004 0,#fff5 1.2%,#fff0 2.6%,#0002 4%,#fff0 6%),linear-gradient(112deg,#fff0 38%,#ffffff1f 50%,#fff0 62%);box-shadow:inset -1px 0 #ffffff40,inset 0 1px #ffffff40}
+.cv .gl:after{content:"";position:absolute;inset:0;background:var(--grain);background-size:180px;opacity:.2;mix-blend-mode:overlay}
+
+/* Each title has its own lettering */
+.t-robots .mh{font:400 11.700cqw/.9 "Dela Gothic One",sans-serif;letter-spacing:-.03em}
+.t-night .mh{font:400 15.600cqw/.9 Limelight,serif}
+.t-flip .mh{font:400 27cqw/.86 Shrikhand,serif}
+.t-lock .mh{font:400 14.900cqw/.9 "Alfa Slab One",serif;letter-spacing:-.01em}
+.t-sundown .mh{font:400 19cqw/.9 "Yeseva One",serif;letter-spacing:-.02em}
+.t-rows .mh{font:700 11.800cqw/.95 "Courier Prime",monospace;letter-spacing:-.07em}
+.t-door .mh{font:400 17.400cqw/.9 "Abril Fatface",serif;letter-spacing:-.02em}
+.t-cloud .mh{font:400 18.200cqw/.9 Righteous,sans-serif;letter-spacing:-.01em}
+.t-vanilla .mh{font:700 22cqw/.9 "Oleo Script",cursive}
+.t-bold .mh{font:900 13.700cqw/.9 "Bodoni Moda",serif;letter-spacing:-.03em}
+.t-square .mh{font:700 17.400cqw/.9 UnifrakturCook,serif}
+.t-step .mh{font-size:16.800cqw;font-weight:900;font-stretch:125%;letter-spacing:-.075em}
+.t-corner .mh{font:400 18.400cqw/.9 "Rozha One",serif}
+
+/* Full picture, words over the ground */
+.f-full .mh{left:6cqw;top:5.5cqw}.f-full .no,.f-full .tg{color:var(--h);bottom:4.600cqw;z-index:1}.f-full .tg{left:6cqw}.f-full .no{right:6cqw}
+.f-full .wd{left:0;right:0;bottom:0;padding:17cqw 6cqw 6cqw;background:linear-gradient(transparent,color-mix(in srgb,var(--k) 80%,transparent) 14cqw,var(--k) 25cqw)}
+@container (min-width:236px){.f-full .wd{padding-bottom:11cqw}}
+.f-full .ln span:nth-child(3){display:none}
+/* Picture in a mount */
+.f-frame .art{inset:23cqw 5cqw auto;width:90cqw;height:68cqw}.f-frame .mh{left:5cqw;top:5cqw}.f-frame .wd{left:5cqw;right:5cqw;top:95cqw;gap:1.8cqw}.f-frame strong{font-size:calc(var(--fs)*.84);font-weight:750}.f-frame .dk{font-size:4.200cqw}.f-frame .tg{left:5cqw;bottom:3.200cqw}.f-frame .no{right:5cqw;bottom:3.200cqw}.f-frame .ln{display:none!important}
+.f-frame.t-flip .mh{top:1.500cqw}.f-frame.t-flip .art{inset-block-start:29cqw;height:62cqw}
+/* Words first, picture rising from the foot */
+.f-top .art{inset:auto 0 0;height:78cqw}.f-top .mh{left:6cqw;top:5cqw}.f-top .wd{left:6cqw;right:6cqw;top:25cqw;gap:1.6cqw}.f-top strong{font-size:calc(var(--fs)*.88);font-weight:850;font-stretch:78%}.f-top .dk{font-size:4.200cqw}.f-top .tg,.f-top .ln{display:none!important}.f-top .no{right:5cqw;bottom:4cqw;padding:1.4cqw 2.4cqw;background:var(--k);color:var(--w)}
+.f-top.t-flip .mh{top:2cqw}.f-top.t-flip .wd{top:30cqw}
+/* Paperback */
+.f-pocket{aspect-ratio:5/8}.f-pocket .art{inset:auto 0 0;height:98cqw}.f-pocket .mh{left:0;right:0;top:0;padding:3.600cqw 6cqw;background:var(--k);color:var(--w);font-size:9.400cqw!important;line-height:1.100!important;letter-spacing:0!important}.f-pocket .wd{left:6cqw;right:6cqw;top:20cqw;gap:2cqw}.f-pocket strong{font:700 calc(var(--fs)*.94)/1 "Bodoni Moda",serif;letter-spacing:-.02em}.f-pocket .dk{font-size:4.800cqw}.f-pocket .no{right:5cqw;bottom:4cqw;color:var(--w);text-shadow:0 0 4px var(--k),0 0 10px var(--k)}.f-pocket .tg,.f-pocket .ln{display:none!important}.f-pocket .gl{background:linear-gradient(90deg,#0004 0,#fff4 2%,#fff0 4%,#0003 7%,#fff0 9%),linear-gradient(112deg,#fff0 38%,#ffffff1f 50%,#fff0 62%)}
+/* Comic */
+.f-comic{aspect-ratio:27/40;background:#fff}.f-comic .art{inset:4cqw;width:92cqw;height:calc(100% - 8cqw);background:var(--k)}.f-comic:after{content:"";position:absolute;inset:4cqw;border:1.1cqw solid var(--k);background:radial-gradient(circle,var(--k) 26%,transparent 30%) 0 0/2.4cqw 2.4cqw;-webkit-mask:linear-gradient(200deg,transparent 48%,#0005 100%);mask:linear-gradient(200deg,transparent 48%,#0005 100%);z-index:0}
+.f-comic .no,.f-comic .mh{z-index:1}.f-comic.t-robots .mh{font-size:16.400cqw!important}
+.f-comic .mh{left:4cqw;right:4cqw;top:4cqw;padding:4cqw 4.500cqw 4.500cqw;background:var(--g);border:1.1cqw solid var(--k);color:var(--t);transform:skewY(-1.500deg);transform-origin:0 0;font-family:Bangers,sans-serif!important;font-size:18.400cqw!important;line-height:.8!important;letter-spacing:.01em!important}
+.f-comic .wd{left:8cqw;right:8cqw;bottom:8cqw;z-index:2;padding:3.500cqw 4cqw;background:#fff;color:#14141c;border:.9cqw solid var(--k);box-shadow:1.600cqw 1.600cqw 0 var(--k);transform:rotate(-1deg);gap:1.5cqw}.f-comic strong{font:400 calc(var(--fs)*.92)/.95 Bangers,sans-serif;letter-spacing:.01em}.f-comic .dk{font-size:4.300cqw}.f-comic .ln,.f-comic .tg{display:none!important}.f-comic .no{right:7cqw;top:27cqw;padding:1.500cqw 2.500cqw;background:var(--b);color:#fff;background:var(--k);transform:rotate(3deg)}
+/* Folded map */
+.f-map{aspect-ratio:3/5}.f-map .art{inset:auto 0 0;height:108cqw}.f-map .mh{left:7cqw;top:7cqw;font-size:15cqw!important}.f-map.t-robots .mh{font-size:11.200cqw!important}.f-map .wd{left:7cqw;right:7cqw;top:25cqw;gap:2cqw}.f-map strong{font-size:calc(var(--fs)*.9);font-weight:700}.f-map .tg,.f-map .ln{display:none!important}.f-map .no{left:7cqw;bottom:5cqw;padding:1.500cqw 2.500cqw;background:var(--a);color:var(--oa)}
+.f-map .gl{background:linear-gradient(90deg,transparent 33%,#0003 33.3%,#fff3 33.8%,#fff0 38%,transparent 66.300%,#fff3 66.500%,#0003 67%,transparent 74%),linear-gradient(transparent 49.800%,#0004 50%,#fff4 50.400%,transparent 56%)}
+/* Tabloid */
+.f-paper .mh{left:0;right:0;top:3cqw;text-align:center}.f-paper .art{inset:62cqw 5cqw auto;width:90cqw;height:64cqw}.f-paper .wd{left:5cqw;right:5cqw;top:23cqw;padding-top:3cqw;border-top:.7cqw solid;gap:2cqw}.f-paper strong{font:900 calc(var(--fs)*.94)/.92 "Bodoni Moda",serif;letter-spacing:-.03em}.f-paper .dk{font-size:4.200cqw}.f-paper .ln,.f-paper .tg{display:none!important}.f-paper .no{left:5cqw;right:5cqw;bottom:1.700cqw;justify-content:space-between}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The newsstand · Shalom Karr’s blog</title>
+<!-- Preview: remove this robots line when the design goes live. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Every post on Shalom Karr’s blog, each with its own cover. Things he built, how he built them, and guides so you can too.">
+<link rel="icon" href="/favicons/favicon.ico" type="image/x-icon">
+<meta name="theme-color" content="#101c46">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Limelight&amp;family=Shrikhand&amp;family=Alfa+Slab+One&amp;family=Yeseva+One&amp;family=Courier+Prime:wght@700&amp;family=Abril+Fatface&amp;family=Righteous&amp;family=Oleo+Script:wght@700&amp;family=UnifrakturCook:wght@700&amp;text=%20%26BCDFIKLNORSTVabcdefghiklmnopqrstuwy&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Bangers&amp;family=Bodoni+Moda:opsz,wght@6..96,700..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="index.css">
+<script type="module" src="index.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the racks</a>
+<header class="top">
+<a class="plate" href="/">Shalom Karr</a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav id="nav" aria-label="Main"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="index.html" aria-current="page">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="street" aria-label="The kiosk">
+<div data-back></div>
+<button type="button" class="wx" data-weather><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.500 5.500 0 0 1 10.500 1.500A3.500 3.500 0 0 1 17 15zM8 19l-.5 1.500M12 18.500l-.5 1.500M16 19l-.5 1.500"/></svg><span>Make it rain</span></button>
+<div class="kiosk">
+<div class="fascia"><h1>Karr Street Newsstand</h1></div>
+<div data-awning></div>
+<div class="hatch"><ul class="now" aria-label="The six newest posts"><li class="keeper"><a href="about.html" class="kp"><div data-keeper></div><span>Who runs this?</span></a></li></ul></div>
+<div class="ledge"></div>
+<div class="front"><p>Things I built, how I built them, and guides so you can too. Every post has its own cover.</p><div><a class="btn" href="#main">Browse the racks</a><button type="button" class="btn line bell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500h17M5 15.500a7 7 0 0 1 14 0zM12 8.500V6M10 5.500h4"/></svg>Ring for a surprise</button></div></div>
+<div class="side l" data-car></div>
+<div class="side r"><a href="contact.html" data-post aria-label="The postbox: write to me"></a><div data-lamp></div></div>
+</div>
+<canvas class="fx" aria-hidden="true"></canvas>
+</section>
+<section class="racks" id="main" tabindex="-1">
+<form class="find" role="search" data-filters>
+<h2>Every issue</h2>
+<div class="row"><label class="wide"><span class="off">Search posts</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" name="q" placeholder="Search posts" autocomplete="off" enterkeyhint="search"></label><label><span class="off">Topic</span><select name="tag"><option value="">Every topic</option></select></label><label><span class="off">Month</span><select name="date"><option value="">Any month</option></select></label><label><span class="off">Order</span><select name="sort"><option value="recent">Newest first</option><option value="old">Oldest first</option><option value="liked">Most liked</option><option value="short">Quickest reads</option><option value="long">Longest reads</option></select></label><input type="hidden" name="title"></div>
+<div class="titles" role="group" aria-label="Pick a magazine"></div>
+<p class="state"><span data-status role="status">Unpacking the covers…</span><span data-hunt></span><button type="button" data-clear hidden>Put everything back</button><button type="button" class="view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Show a plain list</span></button></p>
+</form>
+<div class="shelves" data-list><ul class="shelf"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul></div>
+</section>
+</main>
+<dialog class="hand"><div class="hold"></div></dialog>
+<footer class="foot">
+<div data-foot></div>
+<h2>That’s the last rack.</h2>
+<p>Got a question about something you read here? Write to me. I like hearing from people.</p>
+<ul><li><a href="contact.html">Write to me</a></li><li><a href="index.html">The racks</a></li><li><a href="about.html">Who runs this</a></li><li><a href="/work/">My work</a></li><li><a href="/services/">What I can build for you</a></li><li><a href="https://github.com/Shalom-Karr" target="_blank" rel="noopener">GitHub</a></li><li><button type="button" data-keys>Keyboard shortcuts</button></li></ul>
+</footer>
+<noscript><p style="padding:20px">This page needs JavaScript to load.</p></noscript>
+</body>
+</html>
