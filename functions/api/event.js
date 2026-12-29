@@ -12,14 +12,15 @@
 const SUPABASE_URL = 'https://qvoxpfigbukidlmshiei.supabase.co';
 
 function parseUa(ua = '') {
+  // Bots first: most of them also carry a Chrome or Safari token.
   const browser =
+    /bot\b|crawl|spider|slurp|headless|facebookexternalhit|preview|lighthouse|python|curl|wget/i.test(ua) ? 'Bot' :
     /Firefox\//.test(ua) ? 'Firefox' :
     /SamsungBrowser/.test(ua) ? 'Samsung Internet' :
     /OPR\/|Opera/.test(ua) ? 'Opera' :
     /Edg\//.test(ua) ? 'Edge' :
     /Chrome\//.test(ua) ? 'Chrome' :
-    /Safari\//.test(ua) ? 'Safari' :
-    /bot|crawl|spider/i.test(ua) ? 'Bot' : 'Unknown';
+    /Safari\//.test(ua) ? 'Safari' : 'Unknown';
 
   const os =
     /Android/.test(ua) ? 'Android' :
@@ -37,7 +38,13 @@ function parseUa(ua = '') {
   return { browser, os, device };
 }
 
-const ALLOWED = new Set(['view', 'click', 'outbound', 'scroll', 'exit']);
+const ALLOWED = new Set(['view', 'click', 'outbound', 'scroll', 'interact', 'ping', 'exit']);
+
+// Extra details from the page, kept small, plus the network the visitor is on.
+function metaOf(e, cf) {
+  const m = e.meta && typeof e.meta === 'object' && JSON.stringify(e.meta).length < 3000 ? e.meta : {};
+  return { ...m, org: cf.asOrganization || undefined };
+}
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -78,15 +85,15 @@ export async function onRequestPost(context) {
     region: cf.region || null,
     user_agent: ua.slice(0, 500),
     browser, os, device,
-    screen: e.screen || null,
-    viewport: e.viewport || null,
-    session: e.session || null,
-    visitor: e.visitor || null,
+    screen: e.screen ? String(e.screen).slice(0, 20) : null,
+    viewport: e.viewport ? String(e.viewport).slice(0, 20) : null,
+    session: e.session ? String(e.session).slice(0, 64) : null,
+    visitor: e.visitor ? String(e.visitor).slice(0, 64) : null,
     label: e.label ? String(e.label).slice(0, 200) : null,
     href: e.href ? String(e.href).slice(0, 500) : null,
-    section: e.section || null,
+    section: e.section ? String(e.section).slice(0, 80) : null,
     duration_s: Number.isFinite(e.duration_s) ? Math.min(e.duration_s, 86400) : null,
-    meta: e.meta || null,
+    meta: metaOf(e, cf),
   }));
 
   // ?debug=1 reports whether the insert actually succeeded. Normal requests stay

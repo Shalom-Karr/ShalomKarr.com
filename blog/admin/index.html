@@ -441,13 +441,20 @@
     }
 
     async function showDashboard() {
+      const { myRole } = await import('/admin-role.js'), role = await myRole(window.supabaseClient);
+      if (!role.can('blog') && !role.can('messages')) {
+        await window.supabaseClient.auth.signOut();
+        alert('This login has no access here. Ask Shalom to add you.');
+        return;
+      }
       document.getElementById('login-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('dashboard-section').classList.add('flex');
 
       const controls = document.getElementById('user-controls');
       controls.classList.remove('hidden');
-      document.getElementById('user-mode-label').innerText = 'Admin';
+      document.getElementById('user-mode-label').innerText = role.admin ? 'Admin' : 'Team';
+      document.getElementById('tab-editor').classList.toggle('!hidden', !role.can('blog')); document.getElementById('tab-analytics').hidden = !role.can('blog'); document.getElementById('tab-inbox').hidden = !role.can('messages');
 
       // Initialize EasyMDE now that the editor view is actually visible
       // (CodeMirror needs real layout dimensions to wire up).
@@ -456,6 +463,7 @@
       await loadPosts();
       await loadInbox();
       await fetchSettings();
+      if (!role.can('blog')) switchTab('inbox');
     }
 
     function switchTab(tab) {
@@ -586,7 +594,7 @@
       // Recent views (last 50)
       const { data: recent } = await sb
         .from('blog_post_views')
-        .select('post_slug,created_at,view_duration_seconds,scroll_depth_percent,device_type,referrer,ip_address')
+        .select('post_slug,created_at,view_duration_seconds,scroll_depth_percent,device_type,referrer')
         .order('created_at', { ascending: false })
         .limit(50);
       const recentEl = document.getElementById('recent-views-table');
@@ -603,7 +611,7 @@
               <span class="col-span-1 text-gray-500">${fmtDuration(r.view_duration_seconds)}</span>
               <span class="col-span-1 text-gray-500">${(r.scroll_depth_percent || 0)}%</span>
               <span class="col-span-1 text-gray-500 capitalize">${escape(r.device_type || '—')}</span>
-              <span class="col-span-2 font-mono text-gray-500 truncate" title="${escape(r.ip_address || '')}">${escape(r.ip_address || '—')}</span>
+              <span class="col-span-2"></span>
               <span class="col-span-2 text-gray-500 truncate" title="${escape(host)}">${escape(host)}</span>
             </div>`;
         }).join('');

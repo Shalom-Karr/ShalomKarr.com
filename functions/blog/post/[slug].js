@@ -7,6 +7,7 @@
 // Everything from the database is escaped by blog/shared/page.js; safeText() only ever writes its own tags.
 // We ask ASSETS for /blog/post, not /blog/post.html: the .html form answers with a redirect.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../_lib/supabase-config.js';
+import { CARDS } from '../../_lib/share-cards.js';
 import { dress, esc, json, safeText, seoOf, seoHTML, canonical, SITE } from '../../../blog/shared/page.js';
 import { postHTML, castOf, artSet, shareOf, MISSING, BIG } from '../../../blog/g/cast.js';
 
@@ -43,7 +44,7 @@ export async function onRequest(context) {
   if (post) {
     dress(post);
     const early = json(castOf(post).map(artSet));
-    html = put(html, 'head', seoHTML(seoOf(post, shareOf(post))));
+    html = put(html, 'head', seoHTML(seoOf(post, CARDS.has(post.slug) ? `/img/share/blog/${post.slug}.jpg` : shareOf(post))));
     html = put(html, 'data', `<script>blogLook.early(${early}, ${json(BIG)})</script>\n<script type="application/json" id="post-data">${json(Object.fromEntries(FIELDS.split(',').map(k => [k, post[k] ?? null])))}</script>`);
     html = put(html, 'main', postHTML(post, safeText(post.content_md, post.title)));
   } else if (post === null) {

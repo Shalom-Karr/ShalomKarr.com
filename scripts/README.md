@@ -33,3 +33,13 @@ SUPABASE_URL=your_url SUPABASE_ANON_KEY=your_key npm run generate-sitemap
 - The current `sitemap.xml` contains static pages only
 - Run this script whenever you publish new blog posts to update the sitemap
 - The script will work without Supabase credentials, generating a static-only sitemap
+
+## build-share.py
+
+Draws the picture shown when a page or blog post is shared (`img/share/`) and points the page's tags at it. Run it after adding a post, a service page or a work page:
+
+```bash
+python scripts/build-share.py only-new
+```
+
+Leave out `only-new` to redraw every picture. Needs `pip install playwright pillow`.
