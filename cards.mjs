@@ -20,6 +20,8 @@ const REBUILT = {
     'https://pdf.shalomkarr.com': { title: 'Visual PDF Editor', description: 'Merge, reorder, mark up and sign PDFs and pictures in your browser. Your files stay on your device.' },
 };
 const bare = url => url.replace(/\/+$/, '').toLowerCase();
+// One name for a project's address, whichever address it had when somebody pressed it.
+export const projectKey = url => bare(MOVED[bare(url)] || url).replace(/^https?:\/\/(www\.)?/, '');
 export const allProjects = rows => { const list = rows.map(p => { const url = MOVED[bare(p.url)] || p.url; return { ...p, url, ...REBUILT[url] }; }); return [...EXTRA.filter(x => !list.some(p => bare(p.url) === bare(x.url))), ...list.filter(p => !GONE.some(g => bare(g) === bare(p.url)))]; };
 
 // Projects with a picture come first; the order set in the admin holds within each half.
