@@ -441,13 +441,20 @@
     }
 
     async function showDashboard() {
+      const { myRole } = await import('/admin-role.js'), role = await myRole(window.supabaseClient);
+      if (!role.can('blog') && !role.can('messages')) {
+        await window.supabaseClient.auth.signOut();
+        alert('This login has no access here. Ask Shalom to add you.');
+        return;
+      }
       document.getElementById('login-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('dashboard-section').classList.add('flex');
 
       const controls = document.getElementById('user-controls');
       controls.classList.remove('hidden');
-      document.getElementById('user-mode-label').innerText = 'Admin';
+      document.getElementById('user-mode-label').innerText = role.admin ? 'Admin' : 'Team';
+      document.getElementById('tab-editor').classList.toggle('!hidden', !role.can('blog')); document.getElementById('tab-analytics').hidden = !role.can('blog'); document.getElementById('tab-inbox').hidden = !role.can('messages');
 
       // Initialize EasyMDE now that the editor view is actually visible
       // (CodeMirror needs real layout dimensions to wire up).
@@ -456,6 +463,7 @@
       await loadPosts();
       await loadInbox();
       await fetchSettings();
+      if (!role.can('blog')) switchTab('inbox');
     }
 
     function switchTab(tab) {

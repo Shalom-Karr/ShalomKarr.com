@@ -52,7 +52,7 @@ function honk() {
     }
 }
 if (STYLE !== 'street') { $('.foot-end h2').textContent = 'Thanks for looking around.'; $('.fe-do [data-go]').lastChild.data = 'Back to the top'; }
-if (rides && STYLE !== 'street') $('.first [data-go]').textContent = 'See the work';
+if (STYLE === 'street' || !rides) $('.first [data-go]').textContent = 'Take the drive';
 if (!rides) for (const a of $$('.first [data-go]')) { a.href = '?style=street'; a.removeAttribute('data-go'); }
 if (rides) {
     let queued = false;

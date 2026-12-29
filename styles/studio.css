@@ -79,3 +79,9 @@
 @media(max-width:480px){:root[data-style=studio] form{grid-template-columns:minmax(0,1fr)}:root[data-style=studio] form>label:nth-child(-n+2){grid-column:1}:root[data-style=studio] form .btn{width:100%}}
 @media(max-height:560px) and (min-width:821px){:root[data-style=studio] .first p{margin:12px 0 16px}:root[data-style=studio] .first h1{font-size:15vh}}
 @media(prefers-reduced-motion:reduce){:root[data-style=studio] *,:root[data-style=studio] :before,:root[data-style=studio] :after{animation:none!important;transition:none!important}}
+
+/* While the page loads: the pictures wait until studio.js has given each its place, and the name plate until it has its portrait. */
+:root[data-style=studio].js .stage .shot{visibility:hidden}
+:root[data-style=studio].js .stage .shot>img{animation:studio-show .5s}
+:root[data-style=studio].js .plate:not(:has(i)){opacity:0;animation:studio-late 0s 4s forwards}
+@keyframes studio-show{from{opacity:0}}@keyframes studio-late{to{opacity:1}}

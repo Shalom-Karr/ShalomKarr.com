@@ -1,6 +1,8 @@
 // admin.js
 import { supabase } from './supabase-client.js';
 import { showVisitors } from './admin-visitors.js';
+import { showTeam } from './admin-team.js';
+import { myRole, PARTS } from './admin-role.js';
 
 // --- DOM Elements ---
 const loginSection = document.getElementById('login-section');
@@ -43,23 +45,14 @@ let selectedTechnologies = [];
 
 // --- Authentication ---
 
+let role = { admin: false, can: () => false };
 const verifyAdmin = async (user) => {
     if (!user) return false;
-
-    const { data, error } = await supabase
-        .from('admin_users')
-        .select('email')
-        .eq('email', user.email)
-        .single();
-
-    if (error || !data) {
-        console.error('Authorization failed:', error);
-        await supabase.auth.signOut();
-        loginError.textContent = 'Access Denied: You are not an authorized admin.';
-        return false;
-    }
-
-    return true;
+    role = await myRole(supabase);
+    if (role.admin || Object.keys(PARTS).some(p => role.can(p))) return true;
+    await supabase.auth.signOut();
+    loginError.textContent = 'This login has no access here. Ask Shalom to add you.';
+    return false;
 };
 
 const handleLogin = async (event) => {
@@ -741,13 +734,20 @@ const handleAddNewTech = async (event) => {
 // --- Tab Switching ---
 const VISITOR_TABS = ['overview', 'people', 'clicks', 'pages'];
 const switchTab = (tab) => {
-    if (!document.getElementById(`tab-${tab}`)) tab = 'overview';
+    const needs = t => t === 'team' ? role.admin : role.can(t === 'projects' ? 'projects' : t === 'analytics' ? 'blog' : 'visitors');
+    const tabs = [...document.querySelectorAll('[data-tab]')];
+    tabs.forEach(b => { b.hidden = !needs(b.dataset.tab); });
+    document.querySelectorAll('[data-needs]').forEach(a => { a.hidden = !a.dataset.needs.split(' ').some(p => role.can(p)); });
+    document.getElementById('content-projects').classList.toggle('look-only', !role.can('projects', true));
+    if (!tabs.some(b => b.dataset.tab === tab && !b.hidden)) tab = tabs.find(b => !b.hidden)?.dataset.tab;
+    if (!tab) { document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden')); return; }
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
     const shown = VISITOR_TABS.includes(tab) ? 'visitors' : tab;
     document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('hidden', c.id !== `content-${shown}`));
     history.replaceState(null, '', `#${tab}`);
     if (shown === 'visitors') showVisitors(tab);
     if (tab === 'analytics') loadBlogAnalytics();
+    if (tab === 'team') showTeam();
 };
 
 // --- Event Listeners ---

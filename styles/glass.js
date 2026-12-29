@@ -4,8 +4,8 @@ const SOLID = 'a[href$="#contact"]';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 function dress() {
-    if (document.getElementById('glass-css')) return;
-    document.head.append(Object.assign(document.createElement('link'), { id: 'glass-css', rel: 'stylesheet', href: '/styles/glass.css' }));
+    if (document.getElementById('glass-bend')) return;
+    if (!document.querySelector('link[href="/styles/glass.css"]')) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/styles/glass.css' }));
     document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="glass-bend" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" numOctaves="1" seed="7"/><feGaussianBlur stdDeviation="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
 }
 

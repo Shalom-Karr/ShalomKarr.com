@@ -60,7 +60,9 @@ document.documentElement.classList.add('js');
   if (!all.includes(s)) s = 'studio';
   if (s === 'old') { location.replace('/old/'); return; }
   var d = document.documentElement, m = new Date().getMonth(); d.dataset.style = s; if (m === 11 || m < 2) d.classList.add('winter');
-  ['base', s, 'footer'].forEach(function (n) { document.write('<link rel="stylesheet" href="/styles/' + n + '.css">'); });
+  ['base', s, 'footer'].concat(s === 'studio' ? 'glass' : []).forEach(function (n) { document.write('<link rel="stylesheet" href="/styles/' + n + '.css">'); });
+  // The main style asks early for what its first screen needs, so nothing jumps while it loads.
+  if (s === 'studio') document.write('<link rel="modulepreload" href="/styles/studio.js"><link rel="modulepreload" href="/styles/glass.js"><link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>' + ['aba', 'silver'].map(function (n) { return '<link rel="preload" as="image" imagesrcset="/img/work/' + n + '-700.webp 700w, /img/work/' + n + '.webp 1400w" imagesizes="(max-width:820px) 92vw, 60vw">'; }).join(''));
 })();
 </script>
 <noscript><link rel="stylesheet" href="/styles/base.css"><link rel="stylesheet" href="/styles/footer.css"></noscript>
@@ -80,7 +82,7 @@ document.documentElement.classList.add('js');
 <div class="stage at-0">
 <canvas aria-hidden="true"></canvas>
 <ol>
-<li class="stop first on" data-stop="home"><h1>Shalom Karr</h1><p>I build websites, apps and Windows tools in Cleveland, Ohio. Come in and look around. It’s all stuff I made.</p><div class="go"><a class="btn" href="#stop-aba" data-go="1">Take the drive</a><a class="btn line" href="#projects">See everything I’ve built</a></div></li>
+<li class="stop first on" data-stop="home"><h1>Shalom Karr</h1><p>I build websites, apps and Windows tools in Cleveland, Ohio. Come in and look around. It’s all stuff I made.</p><div class="go"><a class="btn" href="#stop-aba" data-go="1">See the work</a><a class="btn line" href="#projects">See everything I’ve built</a></div></li>
 <li class="stop" id="stop-aba" data-stop="aba"><figure class="shot"><img src="/img/work/aba-700.webp" srcset="/img/work/aba-700.webp 700w, /img/work/aba.webp 1400w" sizes="(max-width:820px) 92vw, 60vw" width="1400" height="875" alt="On Target ABA home page" loading="lazy" decoding="async"></figure><h2>On Target ABA</h2><p>For a parent looking for autism services, the first question is often “What’s near me?” So the center finder is right on the first page.</p><a class="btn" href="https://beta.ontargetaba.com/" target="_blank" rel="noopener">Visit On Target ABA</a></li>
 <li class="stop" id="stop-silver" data-stop="silver"><figure class="shot"><img src="/img/work/silver-700.webp" srcset="/img/work/silver-700.webp 700w, /img/work/silver.webp 1400w" sizes="(max-width:820px) 92vw, 60vw" width="1400" height="875" alt="Silverblue Connections home page" loading="lazy" decoding="async"></figure><h2>Silverblue Connections</h2><p>A quiet welcome to a therapy practice. Visitors start with who they are or what’s on their mind, then book a first call.</p><a class="btn" href="https://silverblueconnections.com/" target="_blank" rel="noopener">Visit Silverblue</a></li>
 <li class="stop" id="stop-music" data-stop="music"><figure class="shot"><img src="/img/work/music-700.webp" srcset="/img/work/music-700.webp 700w, /img/work/music.webp 1400w" sizes="(max-width:820px) 92vw, 60vw" width="1400" height="875" alt="SK Music home page" loading="lazy" decoding="async"></figure><h2>SK Music</h2><p>A filtered music player. The search understands Hebrew typed in English letters, and it runs entirely in your browser.</p><a class="btn" href="https://skmusic.shalomkarr.com" target="_blank" rel="noopener">Play some music</a></li>

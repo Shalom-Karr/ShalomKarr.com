@@ -74,7 +74,7 @@ STYLES=[("studio","Studio","Clean and polished, with big pictures of the work. T
 STYLES=[x for x in STYLES if x[0]=="old" or os.path.exists(R+"styles/"+x[0]+".css")] # a style is offered once its files exist
 def stop(i,s):
     k,t,p,u,b=s
-    if i==0: return f'''<li class="stop first on" data-stop="home"><h1>Shalom Karr</h1><p>{D}</p><div class="go"><a class="btn" href="#stop-aba" data-go="1">Take the drive</a><a class="btn line" href="#projects">See everything I’ve built</a></div></li>'''
+    if i==0: return f'''<li class="stop first on" data-stop="home"><h1>Shalom Karr</h1><p>{D}</p><div class="go"><a class="btn" href="#stop-aba" data-go="1">See the work</a><a class="btn line" href="#projects">See everything I’ve built</a></div></li>'''
     if not u: return f'<li class="stop" id="stop-{k}" data-stop="{k}"><h2>{t}</h2><p>{p}</p></li>'
     ext='' if u[0]=="#" else ' target="_blank" rel="noopener"'
     return f'<li class="stop{" end" if k=="lot" else ""}" id="stop-{k}" data-stop="{k}">{shot(k,t)}<h2>{t}</h2><p>{p}</p><a class="btn" href="{u}"{ext}>{b}</a></li>'
@@ -127,7 +127,9 @@ document.documentElement.classList.add('js');
   if (!all.includes(s)) s = 'studio';
   if (s === 'old') {{ location.replace('/old/'); return; }}
   var d = document.documentElement, m = new Date().getMonth(); d.dataset.style = s; if (m === 11 || m < 2) d.classList.add('winter');
-  ['base', s, 'footer'].forEach(function (n) {{ document.write('<link rel="stylesheet" href="/styles/' + n + '.css">'); }});
+  ['base', s, 'footer'].concat(s === 'studio' ? 'glass' : []).forEach(function (n) {{ document.write('<link rel="stylesheet" href="/styles/' + n + '.css">'); }});
+  // The main style asks early for what its first screen needs, so nothing jumps while it loads.
+  if (s === 'studio') document.write('<link rel="modulepreload" href="/styles/studio.js"><link rel="modulepreload" href="/styles/glass.js"><link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>' + ['aba', 'silver'].map(function (n) {{ return '<link rel="preload" as="image" imagesrcset="/img/work/' + n + '-700.webp 700w, /img/work/' + n + '.webp 1400w" imagesizes="(max-width:820px) 92vw, 60vw">'; }}).join(''));
 }})();
 </script>
 <noscript><link rel="stylesheet" href="/styles/base.css"><link rel="stylesheet" href="/styles/footer.css"></noscript>
