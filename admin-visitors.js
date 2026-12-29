@@ -129,7 +129,7 @@ function visitHTML(v) {
 function person(p) {
     if (!p) return '<p class="v-empty">Pick a person to see everything they did.</p>';
     return `<button type="button" class="v-back" data-back>${I.back}All people</button><h2>Visitor from ${esc(nameOf(p))}</h2>
-${p.reached.map(r => `<span class="v-tag hot">${esc(r[0].toUpperCase() + r.slice(1))}</span>`).join(' ')} <span class="v-tag">${p.before ? 'Came back' : p.visits.length > 1 ? some(p.visits.length, 'visit') : 'First visit'}</span>${p.bot ? ' <span class="v-tag">Probably a robot</span>' : ''}
+${p.reached.map(r => `<span class="v-tag hot">${esc(r[0].toUpperCase() + r.slice(1))}</span>`).join(' ')} <span class="v-tag">${p.before ? 'Came back' : p.visits.length > 1 ? some(p.visits.length, 'visit') : 'First visit'}</span>${p.bot ? ' <span class="v-tag">Probably a robot, or a tab nobody looked at</span>' : ''}
 <dl class="v-facts"><div><dt>Total time</dt><dd>${long(p.secs)}</dd></div><div><dt>Pages opened</dt><dd>${num(p.pages)}</dd></div><div><dt>Things pressed</dt><dd>${num(p.acts.length)}</dd></div><div><dt>Device</dt><dd>${esc([p.browser, p.os].filter(Boolean).join(' on '))}${p.screen ? `, ${esc(p.screen)}` : ''}</dd></div>${p.org ? `<div><dt>Internet company</dt><dd>${esc(p.org)}</dd></div>` : ''}${p.lang ? `<div><dt>Language</dt><dd>${esc(p.lang)}</dd></div>` : ''}<div><dt>Internet address</dt><dd>${esc(p.ip || 'Unknown')}</dd></div></dl>
 <button type="button" class="v-act" data-mine="${esc(p.key)}">${mine(p) ? 'This isn’t me' : 'This is me, hide my visits'}</button>
 ${[...p.visits].reverse().map(visitHTML).join('')}`;

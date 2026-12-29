@@ -31,4 +31,7 @@ const tools = projectTable(more, [{ name: 'SK Tools', url: 'https://tools.shalom
 assert.deepEqual(tools.map(p => [p.name, p.n, p.people]), [['SK Tools', 2, 1], ['Quiet one', 0, 0]]);
 const worn = styleTable(more, [{ key: 'studio', name: 'Studio' }, { key: 'bold', name: 'Bold' }, { key: 'kids', name: 'Kids' }]);
 assert.deepEqual(worn.map(s => [s.name, s.n, s.people, s.seen, s.typical]), [['Kids', 2, 2, 0, 0], ['Bold', 1, 1, 1, 40], ['Studio', 0, 0, 0, 0]]);
+const quiet = [e(300, 'view', { visitor: 'z', session: 's9', meta: { pv: 'z1' } })], at = T + 300 * 60e3;
+assert.ok(people(quiet, at + 6 * 60e3)[0].bot); assert.ok(!people(quiet, at + 60e3)[0].bot);
+assert.ok(!people([...quiet, e(301, 'exit', { visitor: 'z', session: 's9', duration_s: 0, meta: { pv: 'z1' } })], at + 6 * 60e3)[0].bot);
 console.log('admin-stats: all checks passed');

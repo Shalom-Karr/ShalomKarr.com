@@ -26,6 +26,7 @@ export const CARDS = new Set([
   "embracing-ai-software-engineering",
   "engineering-healthcare-corporate-operations",
   "engineering-spincycle-rentals-vanilla-js",
+  "file-converter-that-never-uploads",
   "first-github-repo-and-bio",
   "free-zoho-email-on-cloudflare-domain",
   "git-github-vs-code-beginners",
@@ -46,9 +47,12 @@ export const CARDS = new Set([
   "live-server-vs-code",
   "luach-shul-display-board",
   "mastering-markdown-bbcode-forum-formatting",
+  "measuring-visitors-without-recording-what-they-type",
   "nest-thermostat-via-groupme",
   "new-bridges-aba",
   "noshnet-kosher-restaurant-discovery",
+  "one-website-nineteen-outfits",
+  "powershell-add-content-loop-973-times-slower",
   "reverse-engineering-field-guide-decompiling-apis-cipher",
   "routeme-groupme-google-voice",
   "scheduled-groupme-bot-good-morning",
@@ -58,6 +62,7 @@ export const CARDS = new Set([
   "step-by-step-creating-your-first-groupme-bot",
   "what-is-a-callback-url",
   "why-i-built-blog-from-scratch-ai",
+  "why-i-built-my-own-task-manager",
   "windows-locked-asking-for-pin-recovery",
   "youtube-to-kosher-flip-phone-pipeline-infinity-v64"
 ]);

@@ -4,6 +4,10 @@ const BOT = /bot\b|crawl|spider|slurp|headless|facebookexternalhit|preview|light
 const HOSTING = /amazon|google cloud|digitalocean|hetzner|ovh|linode|akamai|vultr|contabo|m247|datacamp|leaseweb|alibaba|tencent|hosting|data ?cent(er|re)/i;
 const HOW = { 'tel:': 'called', 'mailto:': 'emailed', 'sms:': 'texted' };
 
+// Opened a page and then nothing: no second of use, no click, not even the message a page sends when it is left.
+// Real visits send that message, so this is a robot or a tab nobody looked at. Rows without pv are from an older recorder.
+const silent = (ev, now) => ev.every(e => e.event === 'view' && e.meta?.pv) && now - ev.at(-1).t > 5 * 60e3;
+
 // How a person tried to reach Shalom with this event, or ''.
 export const reached = e => e.event === 'interact' && e.label === 'Pressed send on a form' ? 'sent a form'
     : HOW[Object.keys(HOW).find(k => e.href?.startsWith(k))] || (/(wa\.me|whatsapp\.com)\//.test(e.href || '') ? 'opened WhatsApp' : '');
@@ -21,7 +25,7 @@ export function sourceOf(url, campaign) {
     } catch { return ''; }
 }
 
-export function people(rows) {
+export function people(rows, now = Date.now()) {
     const byPerson = new Map();
     for (const e of [...rows].sort((a, b) => a.id - b.id)) {
         const key = e.visitor || e.ip || e.session; if (!key) continue;
@@ -55,7 +59,7 @@ export function people(rows) {
             browser: last.browser, os: last.os, device: last.device, screen: last.screen, lang: ev.findLast(e => e.meta?.lang)?.meta.lang || '',
             secs: visits.reduce((n, v) => n + v.secs, 0), pages: visits.reduce((n, v) => n + v.pages.length, 0),
             from: visits.map(v => v.from).find(Boolean) || '', reached: [...new Set(acts.map(reached).filter(Boolean))],
-            bot: last.browser === 'Bot' || BOT.test(last.user_agent || '') || HOSTING.test(org),
+            bot: last.browser === 'Bot' || BOT.test(last.user_agent || '') || HOSTING.test(org) || silent(ev, now),
         };
     }).sort((a, b) => b.last - a.last);
 }
